@@ -147,7 +147,8 @@ export function initCampaign(C){
   });
 
   // minimapa: všechny žetony
-  { const _dm=C.fn.drawMini; C.fn.drawMini=function(){ _dm(); if(C.mini.style.display==='none') return; const g=C.mini.getContext('2d'), S=300, M=C.MM, Xp=x=>(x-M.cx+M.half)/(2*M.half)*S, Zp=z=>(z-M.cz+M.half)/(2*M.half)*S;
+  { const _dm=C.fn.drawMini; C.fn.drawMini=function(){ const keep=DM.party; DM.party=null; try{ _dm(); } finally { DM.party=keep; }   // žetony kreslí smyčka níže, která ctí i „skrytý“
+      if(C.mini.style.display==='none') return; const g=C.mini.getContext('2d'), S=300, M=C.MM, Xp=x=>(x-M.cx+M.half)/(2*M.half)*S, Zp=z=>(z-M.cz+M.half)/(2*M.half)*S;
       for(const tk of allToks()){ const v=VIS.get(tk.id); if(!v||!v.g.visible) continue; g.fillStyle=tk.color; g.strokeStyle='#fff'; g.lineWidth=2; g.beginPath(); g.arc(Xp(v.g.position.x),Zp(v.g.position.z),tk.id===DM.tokA?6:4.5,0,7); g.fill(); g.stroke(); } }; }
 
   // ---------------------------------------------------------------- seznam žetonů v panelu DM
@@ -292,9 +293,10 @@ export function initCampaign(C){
       let enc=''; if(Math.random()<0.2) enc=' Setkání: '+C.rollEnc([p.x,p.z]);
       C.logJ(w.name+' – '+cz(miles,1)+' mil.'+enc); if(miles<1e-4) break; }
     const e=at(done); a.x=e.x; a.z=e.z; pushParty(); dmSave();
-    C.logJ('Družina dorazila: '+R.name+' za '+pl(days,'den','dny','dní')+'. Spotřeba jídla: '+pl(days*cf.people,'porce','porce','porcí')+'.');
-    travel={tok:a, at:(f)=>at(tot*f), t0:performance.now(), dur:Math.min(9000,1500+days*450)};
-    C.fn.updRing(); C.fn.drawCal(); $('tcRes').innerHTML=`<p class="note">Cesta trvala ${pl(days,'den','dny','dní')}. Kalendář, deník i žeton jsou posunuté.</p>`; };
+    const arrived=done>=tot-0.01;
+    C.logJ((arrived?'Družina dorazila: ':'Cesta nedokončena ('+Math.round(done)+' z '+Math.round(tot)+' mil): ')+R.name+' za '+pl(days,'den','dny','dní')+'. Spotřeba jídla: '+pl(days*cf.people,'porce','porce','porcí')+'.');
+    travel={tok:a, at:(f)=>at(done*f), t0:performance.now(), dur:Math.min(9000,1500+days*450)};
+    C.fn.updRing(); C.fn.drawCal(); $('tcRes').innerHTML=`<p class="note">${arrived?'':'<b class="bad">Do cíle družina nedošla</b> – ušla '+Math.round(done)+' z '+Math.round(tot)+' mil. '}Cesta trvala ${pl(days,'den','dny','dní')}. Kalendář, deník i žeton jsou posunuté.</p>`; };
 
   // ================================================================ start
   pushParty(); refresh(); qSync(); tlShow(); drawTL(); calc();
