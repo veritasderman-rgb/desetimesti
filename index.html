@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/ui.css">
 <style>
   :root{ --glass: rgba(10,18,32,0.78); --line: rgba(190,220,255,0.16); --text:#e9f0f8; --muted:#9fb2c8; --ice:#9fd4ff; --warm:#ffb46b; }
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -164,10 +165,10 @@
     <button class="btn" id="btnDale">Desetiměstí</button>
     <button class="btn" id="btnRegion">Celé pobřeží</button>
     <button class="btn" id="btnTop">Shora</button>
-    <button class="btn" id="btnMeasure">📏 Měřit</button>
-    <button class="btn" id="btnSound">🔇 Zvuk</button>
-    <button class="btn" id="btnMaps">🗺 2D mapy</button>
-    <button class="btn" id="btnFilm">🎬 Film</button>
+    <button class="btn" id="btnMeasure" data-ic="ruler">Měřit</button>
+    <button class="btn" id="btnSound" data-ic="mute">Zvuk</button>
+    <button class="btn" id="btnMaps" data-ic="map">2D mapy</button>
+    <button class="btn" id="btnFilm" data-ic="film">Film</button>
     <select class="btn" id="places" aria-label="Skočit na místo"><option value="">Místa…</option></select>
   </div>
 </header>
@@ -185,7 +186,7 @@
   <p id="infoDesc"></p>
   <ul id="infoPoi"></ul>
   <div class="dist" id="infoDist"></div>
-  <button class="btn" id="map2dBtn" style="margin-top:10px;width:100%">🗺 2D plán města</button>
+  <button class="btn" id="map2dBtn" style="margin-top:10px;width:100%" data-ic="map">2D plán města</button>
 </section>
 
 <section id="panel" class="glass">
@@ -194,7 +195,7 @@
       <div class="wxname"><span id="wxName"></span></div>
       <div class="wxmeta"><b id="wxTemp"></b> · <span id="wxRoll"></span> · efekty<span class="chev">▾</span></div>
     </div>
-    <button class="roll" id="btnRoll">🎲 <span class="die" id="die">d20</span></button>
+    <button class="roll" id="btnRoll" data-ic="die"><span class="die" id="die">d20</span></button>
   </div>
   <ul class="wxrules" id="wxRules"></ul>
   <div class="chips" id="chips"></div>
@@ -255,6 +256,9 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { initFx } from './js/fx.js';
+import { initCampaign } from './js/campaign.js';
+import { initUi } from './js/ui.js';
 
 // ================================================================ noise
 function hash(ix, iy){ let h = Math.imul(ix,374761393) ^ Math.imul(iy,668265263); h = Math.imul(h ^ (h>>>13), 1274126177); h ^= h>>>16; return (h>>>0)/4294967295; }
@@ -291,13 +295,12 @@ function inPoly(x,z,p){ let c=false; for(let i=0,j=p.length-1;i<p.length;j=i++){
 
 // ---------------------------------------------------------------- Desetiměstí: plánky měst (souřadnice v pixelech proměřených plánků; ipf = pixelů na stopu)
 const TEN = [
-  {id:'bryn-shander', name:'Bryn Shander', x:0, z:0, pop:1200, r:0.45, big:true, sub:'Hlavní město Desetiměstí · 1 200 obyvatel',
+  {id:'bryn-shander', name:'Bryn Shander', x:0, z:0, pop:1200, r:0.45, big:true,
    plan:{o:[0,0], ipf:1, ell:[1395,1305], gates:[[-122,-1307,'Severní brána'],[1390,-251,'Východní brána'],[-1073,1037,'Jihozápadní brána']], plaza:[-20,-385,125],
      fill:{d0:95,step:112,n:12,sp:64,block:330},
      poi:[['The Northlook',-178,-1215,90,60],['Blackiron Blades',-68,-520,80,55],['Radnice',17,-215,120,80],['Dům Jitřního pána',932,-817,70,50],['Stáje',-1150,570,130,50],['Síň rady',-459,915,110,80]]},
-   desc:'Největší z deseti měst stojí na kopci na konci Desáté stezky. Chrání ho kruhová hradba ze dvou řad kůlů vysypaných sutí se třemi branami. Jako jediné město nežije z rybolovu, ale z obchodu, a zasedá tu rada mluvčích.',
    poi:['The Northlook – hostinec hned za Severní branou','Blackiron Blades – kovárna severně od tržiště','Radnice – jižně od tržiště','Dům Jitřního pána – svatyně u severovýchodní hradby','Síň rady mluvčích – na jihozápadě města']},
-  {id:'targos', name:'Targos', x:-2.96, z:-2.06, pop:1000, r:0.42, sub:'Maer Dualdon · jižní břeh · 1 000 obyvatel',
+  {id:'targos', name:'Targos', x:-2.96, z:-2.06, pop:1000, r:0.42,
    plan:{o:[500,650], ipf:.3204, rev:1,
      shore:'(75,315)(250,380)(330,420)(390,450)(450,490)(490,510)(520,560)(545,600)(550,650)(545,700)(550,760)(570,810)(600,850)(650,865)(720,860)(790,840)(830,825)(890,720)(930,640)(960,560)(1000,480)',
      wall:'(487,352)(255,412)(152,575)(101,713)(150,845)(250,944)(292,944)(432,937)(707,953)(812,830)(876,731)(916,622)(872,527)(803,437)(707,381)(590,354)', gate:[271,944],
@@ -305,77 +308,68 @@ const TEN = [
      built:'(270,430)(390,450)(520,560)(545,650)(548,770)(600,850)(700,870)(700,940)(300,935)(160,840)(115,715)(165,580)',
      piers:['(400,460)(440,430)','(455,487)(525,435)','(495,512)(580,490)','(535,610)(605,565)','(545,660)(615,625)','(548,720)(610,695)','(552,770)(612,745)','(640,850)(675,740)','(735,828)(715,790)','(790,815)(765,785)','(850,740)(815,690)','(885,650)(835,615)'],
      poi:[['Radnice',418,592,110,80],['Triglio',300,710,80,55],['Three Flags Sailing',500,625,80,55],['The Luskan Arms',578,845,100,60]]},
-   desc:'Jediné další opevněné město. Mnohoúhelníková palisáda obepíná i přístav a vybíhá do jezera, takže flotila kotví za hradbou. Vjezd je jedinou branou na jihozápadě. Targos má největší rybářskou flotilu v údolí.',
    poi:['The Luskan Arms – nejstarší hostinec v Desetiměstí, u jižního nábřeží','Three Flags Sailing – rybářská krčma u přístavu','Triglio – obchod se smíšeným zbožím','Radnice']},
-  {id:'bremen', name:'Bremen', x:-4.44, z:-3.66, pop:150, r:0.24, sub:'Maer Dualdon · jihozápadní břeh · 150 obyvatel',
+  {id:'bremen', name:'Bremen', x:-4.44, z:-3.66, pop:150, r:0.24,
    plan:{o:[420,620], ipf:.504, rev:1, shore:'(705,95)(740,180)(765,260)(775,340)(770,420)(760,480)(740,530)(715,600)(690,680)(650,760)',
      guide:'(190,1110)(300,1040)(380,990)(470,940)(540,890)(600,830)(650,760)(690,680)(715,600)', fill:{d0:110,step:118,n:7,sp:82,block:380},
      built:'(110,500)(200,360)(330,340)(470,360)(650,340)(730,420)(735,520)(700,620)(600,680)(480,720)(440,800)(330,840)(200,900)(100,940)(95,780)(110,620)',
      piers:['(750,440)(850,425)','(735,535)(845,570)'],
      poi:[['Five-Tavern Center',355,525,80,60],['Radnice',245,570,90,70],['Buried Treasures',140,920,90,50]], extra:[[610,255,90,70]]},
-   desc:'Ospalé městečko na západním břehu v místě, kde z jezera vytéká řeka Shaengarne. Domy stojí v řadách souběžných s řekou, v přístavu jsou jen dvě mola. Stezka do Targosu vede přes zamrzlé ústí řeky.',
    poi:['Five-Tavern Center – pět krčem kolem jednoho náměstíčka','Buried Treasures – hostinec na jihozápadním konci','Radnice']},
-  {id:'termalaine', name:'Termalaine', x:4.03, z:-7.07, pop:600, r:0.5, sub:'Maer Dualdon · východní břeh · 600 obyvatel',
+  {id:'termalaine', name:'Termalaine', x:4.03, z:-7.07, pop:600, r:0.5,
    plan:{o:[540,640], ipf:.3155,
      shore:'(60,250)(85,330)(100,380)(130,450)(165,500)(180,545)(215,600)(270,640)(330,665)(400,690)(440,720)(445,780)(430,850)(400,930)(380,1000)(350,1080)', fill:{d0:85,step:108,n:32,sp:66,block:300},
      built:'(150,430)(200,360)(280,310)(380,275)(520,285)(640,320)(760,370)(880,410)(950,480)(950,600)(910,720)(900,790)(800,870)(680,950)(560,1070)(400,1070)(395,930)(440,800)(440,720)(330,665)(215,600)(165,500)',
      piers:['(150,455)(110,450)','(165,490)(120,492)','(230,600)(175,605)','(265,640)(195,655)','(300,650)(215,710)(145,720)','(405,700)(270,738)','(440,780)(345,775)','(435,810)(400,805)','(425,870)(315,855)','(400,935)(260,885)(200,900)','(380,1000)(320,985)'],
      poi:[['The Blue Clam',190,480,80,55],['Radnice',530,560,110,80],['The Eastside',880,520,90,60]],
      trees:[['(330,255)(520,265)(650,300)(960,330)(960,90)(360,90)',200]]},
-   desc:'Nejmalebnější z měst, ze severu lemované vysokými borovicemi. Nábřeží s jedenácti moly se táhne po celé délce města. Kromě rybolovu žije z drahokamového dolu, ke kterému vede cesta na severovýchod.',
    poi:['The Blue Clam – krčma na severním konci nábřeží','The Eastside – hostinec na východním okraji','Radnice – uprostřed města','Drahokamový důl – cestou na severovýchod']},
-  {id:'lonelywood', name:'Lonelywood', x:2.16, z:-8.48, pop:100, r:0.26, sub:'Maer Dualdon · severovýchodní břeh · 100 obyvatel',
+  {id:'lonelywood', name:'Lonelywood', x:2.16, z:-8.48, pop:100, r:0.26,
    plan:{o:[480,620], ipf:.5046,
      shore:'(830,60)(800,130)(740,190)(650,240)(560,290)(480,330)(420,380)(390,440)(370,500)(355,580)(345,650)(340,730)(350,800)(375,860)(410,920)(470,980)(550,1030)', fill:{d0:95,step:170,n:5,sp:125,block:520,skip:0.35},
      built:'(430,400)(520,330)(620,270)(760,170)(880,130)(900,250)(820,400)(800,560)(760,760)(680,780)(600,1000)(500,960)(400,880)(370,760)(375,560)(400,450)',
      piers:['(480,330)(445,300)','(415,395)(300,355)','(385,465)(205,430)(185,385)','(350,615)(255,612)','(345,680)(250,680)','(345,740)(165,740)','(160,690)(165,790)','(345,795)(265,810)','(355,850)(315,858)'],
      poi:[['The Lucky Liar',575,335,70,45],['The Happy Scrimshander',460,485,70,50],['Dům mluvčího',520,675,80,55],['Ramshackle',400,835,80,55]],
      trees:[['(540,330)(760,170)(900,110)(970,400)(970,1010)(600,1020)(440,900)(430,760)(480,560)(480,420)',330]]},
-   desc:'Osada rybářů, dřevorubců a řezbářů do kosti. Domy stojí roztroušeně mezi stromy za nábřežím s osmi moly. Usazují se tu lidé, kteří nechtějí být nalezeni.',
    poi:['The Lucky Liar – krčma na severním konci nábřeží','The Happy Scrimshander – řezbářský krámek','Ramshackle – hostinec na jižním konci','Dům mluvčího']},
-  {id:'caer-dineval', name:'Caer-Dineval', x:13.93, z:-3.56, pop:100, r:0.3, sub:'Lac Dinneshere · západní břeh · 100 obyvatel',
+  {id:'caer-dineval', name:'Caer-Dineval', x:13.93, z:-3.56, pop:100, r:0.3,
    plan:{o:[330,600], ipf:.4274,
      shore:'(470,1090)(460,1000)(450,940)(440,880)(430,820)(420,760)(405,700)(400,640)(410,600)(440,580)(480,580)(520,620)(560,680)(600,720)(680,760)(760,800)(800,840)(820,890)(850,900)(880,850)(920,790)(980,750)',
      rows:['(105,735)(145,640)(185,560)(235,480)(285,420)(335,375)(385,345)(450,338)(520,345)','(200,720)(215,630)(240,560)','(350,440)(440,430)(540,455)','(355,735)(380,795)(410,860)','(100,795)(160,800)(225,835)(280,875)(340,890)'], sp:95,
      piers:['(420,765)(490,765)','(428,828)(495,832)','(445,895)(530,905)'],
      poi:[['The Uphill Climb',745,460,90,55],["Dinev's Rest",380,885,80,50]],
      caer:'(770,625)(880,628)(895,660)(835,715)(775,700)', keep:[805,675], ruin:[[430,965,'Zřícená strážní věž']], hills:[[820,660,.075,.07],[300,560,.1,.04]]},
-   desc:'Domy stojí v půlkruhu na svahu nad zátokou se třemi moly. Na ostrohu na protější straně zátoky stojí kamenný hrádek (caer) s pěti věžemi. Po zrušení přívozu z Easthavenu je město odříznuté.',
    poi:['The Caer – hrádek na ostrohu nad jezerem','The Uphill Climb – krčma na svahu pod hrádkem',"Dinev's Rest – zavřený hostinec u přístavu",'Zřícená strážní věž – na jižním cípu přístavu']},
-  {id:'caer-konig', name:'Caer-Konig', x:16.37, z:-6.96, pop:150, r:0.3, sub:'Lac Dinneshere · severní břeh · 150 obyvatel',
+  {id:'caer-konig', name:'Caer-Konig', x:16.37, z:-6.96, pop:150, r:0.3,
    plan:{o:[420,560], ipf:.376,
      shore:'(545,1090)(540,1010)(500,950)(475,900)(455,820)(442,740)(447,690)(480,650)(540,632)(620,630)(700,640)(735,690)(770,740)(800,765)(850,745)(900,715)(960,690)',
      rows:['(290,355)(360,330)(450,345)(520,350)(580,370)(640,410)(690,470)(715,530)','(135,520)(120,610)(140,700)(165,780)(220,845)(285,895)(345,940)(410,965)(470,990)','(215,525)(205,600)(215,690)(255,765)(305,815)(360,850)','(440,650)(385,700)(380,780)(395,850)(415,905)(450,960)','(830,480)(865,520)(885,590)(900,650)(880,700)','(745,680)(780,720)(810,760)'], sp:88,
      piers:['(650,685)(598,718)','(765,770)(705,825)','(490,935)(550,905)'],
      poi:[['Dům mluvčího',245,410,90,70],['Frozenfar Expeditions',635,300,90,60],['Hook, Line, and Sinker',700,530,90,60],['The Northern Light',870,515,85,55]],
      ruin:[[180,340,'Zřícenina hrádku',1]], hills:[[330,600,.1,.06]]},
-   desc:'Domky sestupují v podkově kolem zátoky, uprostřed podkovy je terasovitý pahorek. Nad severozápadním koncem leží trosky hrádku, který dal městu jméno. Za městem se zvedá Kelvinova mohyla.',
    poi:['Hook, Line, and Sinker – krčma u přístavu','The Northern Light – hostinec na východním konci','Frozenfar Expeditions – výstroj pro výpravy, nahoře nad městem','Zřícenina hrádku – na severozápadním okraji']},
-  {id:'easthaven', name:'Easthaven', x:13.6, z:1.68, pop:750, r:0.6, sub:'Lac Dinneshere · jižní cíp · 750 obyvatel',
+  {id:'easthaven', name:'Easthaven', x:13.6, z:1.68, pop:750, r:0.6,
    plan:{o:[560,380], ipf:.199, rev:1,
      shore:'(20,245)(120,275)(210,310)(290,345)(300,365)(380,335)(440,290)(480,240)(505,215)(545,185)(590,150)(640,125)(700,108)(760,110)(830,100)(980,110)', fill:{d0:85,step:108,n:24,sp:64,block:320},
      built:'(160,470)(210,395)(300,370)(440,295)(500,220)(590,155)(700,112)(860,120)(900,200)(940,330)(930,430)(880,520)(780,560)(700,600)(560,620)(420,610)(300,590)(200,540)',
      piers:['(300,365)(295,345)','(365,345)(360,330)','(400,312)(350,272)(318,292)','(450,280)(395,235)','(505,215)(425,172)(385,195)','(545,185)(455,105)(400,115)','(455,105)(480,85)','(590,150)(545,115)','(710,105)(705,75)','(750,108)(748,85)','(795,105)(793,88)'], ferry:[318,292], breakwater:'(700,105)(600,42)',
      poi:[['Radnice',492,302,120,80],['The White Lady Inn',378,358,90,60],['The Wet Trout',800,128,85,55],['Stáje',318,560,120,50]], extra:[[90,505,110,90],[115,400,70,50]]},
-   desc:'Rozlehlé obchodní město na konci Východní cesty. Nábřeží s řadou dlouhých mol se stáčí k severovýchodu, kde přístav kryje kamenný vlnolam. Přívoz do Caer-Dinevalu a Caer-Konigu stojí zamrzlý u mola na západním konci.',
    poi:['Radnice – u nábřeží uprostřed města','Přívoz – mimo provoz, molo západně od radnice','The White Lady Inn – hostinec u západního nábřeží','The Wet Trout – hlučná krčma na severovýchodním konci']},
-  {id:'good-mead', name:'Good Mead', x:6.34, z:3.97, pop:100, r:0.24, sub:'Rudé vody · severozápadní břeh · 100 obyvatel',
+  {id:'good-mead', name:'Good Mead', x:6.34, z:3.97, pop:100, r:0.24,
    plan:{o:[450,750], ipf:.545,
      shore:'(120,1035)(250,1030)(380,1020)(480,1010)(560,995)(630,955)(690,900)(735,850)(770,790)(810,715)(840,650)(880,560)(920,480)',
      rows:['(150,750)(215,690)(285,625)(335,565)(420,500)(495,440)','(280,745)(340,690)(400,630)(450,595)','(540,530)(590,570)(640,620)(665,650)','(90,995)(195,985)(370,975)(440,940)'], sp:92,
      piers:['(700,850)(790,915)','(745,935)(805,885)'],
      poi:[['Medovinová síň',550,760,190,115],['Svatyně Plamenného meče',725,690,60,60],['Dům mluvčího',265,985,90,60]], extra:[[600,880,230,70,-0.6]],
      trees:[['(30,80)(400,80)(400,400)(250,480)(120,700)(30,800)',230],['(250,780)(380,780)(380,900)(250,900)',40],['(400,620)(500,620)(500,720)(400,720)',25]]},
-   desc:'Osada u jehličnatého lesa, známá medovinou, kterou vozí do celého Desetiměstí. Domy stojí podél jediné ulice šikmo k jezeru. Městu dominuje velká medovinová síň nad přístavem s jedním molem.',
    poi:['Medovinová síň – největší budova ve městě','Svatyně Plamenného meče (Tempus) – u břehu východně od síně','Dům mluvčího – na jižním okraji u vody']},
-  {id:'dougans-hole', name:"Dougan's Hole", x:2.55, z:6.03, pop:50, r:0.2, sub:'Rudé vody · jihozápadní cíp · 50 obyvatel',
+  {id:'dougans-hole', name:"Dougan's Hole", x:2.55, z:6.03, pop:50, r:0.2,
    plan:{o:[480,620], ipf:.518, rev:1,
      shore:'(920,430)(915,520)(890,590)(850,640)(790,670)(720,690)(660,700)(610,720)(560,770)(530,820)(520,880)(515,950)(500,1010)(480,1070)',
      rows:['(130,580)(215,500)(270,470)(330,460)(410,385)(520,400)(600,355)(615,410)','(120,665)(235,635)(290,580)(355,570)(445,620)(410,690)(360,695)','(245,745)(450,765)(500,715)','(560,500)(610,560)(660,545)(700,460)(750,490)(780,570)(830,510)(700,600)'], sp:999,
      piers:['(470,520)(520,590)(600,690)','(680,685)(715,735)','(570,755)(655,830)'],
      poi:[['Dům mluvčího',440,495,90,65]], extra:[[540,640,170,55,-0.9]],
      stones:[215,940,203,'Dvacet kamenů Thruunových'], hills:[[215,940,.05,.035]]},
-   desc:'Nejmenší a nejuzavřenější z měst. Od domu mluvčího vede dřevěný chodník dolů ke dvěma molům. Na pahorku jihozápadně od osady stojí kruh dvaceti menhirů.',
    poi:['Dvacet kamenů Thruunových – kruh menhirů na pahorku za osadou','Dům mluvčího – nahoře nad chodníkem k molům']},
 ];
 const tg = (t,p) => [t.x+(p[0]-t.plan.o[0])/t.plan.ipf*FT, t.z+(p[1]-t.plan.o[1])/t.plan.ipf*FT];
@@ -586,230 +580,120 @@ const roadD=(x,z)=>{ let m=1e9; for(const s of DALE_SEGS){ if(Math.abs(x-s[0][0]
 
 // ---------------------------------------------------------------- města mimo Desetiměstí
 const CITIES = [
-  {id:'hundelstone', name:'Hundelstone', x:-17.8, z:30.8, s:1.6, r:0.6, n:16, minor:true, sub:'Páteř světa · na Desáté stezce',
-   desc:'Hornické městečko gnómů, trpaslíků a lidí v průsmyku. Končí tu Severní stezka z Luskanu a karavany tu naposledy doplňují zásoby před cestou do Bryn Shanderu.'},
-  {id:'ironmaster', name:'Ironmaster', x:-53, z:10, s:2.2, r:0.8, n:14, stone:true, sea:true, minor:true, sub:'Pobřeží · ústí řeky Shaengarne',
-   desc:'Uzavřené trpasličí město v údolí u moře. Netrpaslíky sem nepouštějí. Železná stezka, která ho spojuje s Desátou stezkou, v zimě prakticky mizí.'},
-  {id:'fireshear', name:'Fireshear', x:-51, z:87, s:2.6, r:1.0, n:18, sea:true, piers:3, minor:true, sub:'Pobřeží · jižní konec Desáté stezky',
-   desc:'Hornický přístav na mrazivém pobřeží, kde začíná Desátá stezka. Lodí je to z Luskanu rychlejší než po souši.'},
-  {id:'luskan', name:'Luskan', x:73.5, z:125, s:5, r:2.2, n:72, wall:{r:2.55,stone:true}, sea:true, piers:5, big:true, sub:'Město plachet · ústí řeky Mirar',
-   desc:'Pirátský přístav ovládaný pěti vrchními kapitány a Tajemným bratrstvem z Hostitelské věže. Poslední velké město před cestou na sever – odsud vyrážejí karavany do Desetiměstí.'},
-  {id:'mirabar', name:'Mirabar', x:229, z:53.5, s:5, r:2.0, n:56, wall:{r:2.3,stone:true}, stone:true, sub:'Hornické město · úpatí Páteře světa',
-   desc:'Nejbohatší hornické město Severu. Lidé žijí na povrchu, trpaslíci v podzemní části u dolů. Začíná tu Dlouhá cesta do Hlubiny a Blackfordská cesta do Luskanu.'},
-  {id:'xantharl', name:"Xantharl's Keep", x:241, z:101, s:3, r:0.6, n:5, keep:{dx:0,dz:-0.2}, minor:true, sub:'Pevnůstka · Dlouhá cesta',
-   desc:'Opevněná ves na Dlouhé cestě na okraji Lurkwoodu, první zastávka karavan z Mirabaru.'},
-  {id:'port-llast', name:'Port Llast', x:92.4, z:225, s:3.2, r:1.1, n:15, sea:true, piers:2, minor:true, sub:'Pobřeží mečů · Vysoká cesta',
-   desc:'Malý přístav mezi útesy severně od Letohradu, známý kameníky a lomy.'},
-  {id:'neverwinter', name:'Letohrad', en:'Neverwinter', x:114, z:266, s:5.6, r:2.6, n:92, wall:{r:3.0,stone:true}, sea:true, piers:5, big:true, sub:'Neverwinter · Klenot Severu',
-   desc:'Město na řece, která díky teplu hory Hotenow nikdy nezamrzá – proto je tu i v lednu mírněji než jinde na Severu. Po zkáze způsobené výbuchem sopky se znovu staví pod vládou lorda Neverembera.'},
-  {id:'phandalin', name:'Phandalin', x:181, z:334, s:3, r:1.0, n:13, minor:true, sub:'Triboarská stezka · podhůří Mečových hor',
-   desc:'Znovuosídlená hornická osada na troskách staršího města, východisko mnoha dobrodružství.'},
-  {id:'leilon', name:'Leilon', x:153, z:340, s:3, r:1.0, n:12, sea:true, minor:true, sub:'Pobřeží mečů · Vysoká cesta',
-   desc:'Obnovované městečko na Vysoké cestě severně od Močálu mrtvých.'},
-  {id:'longsaddle', name:'Longsaddle', x:286.5, z:210, s:3.2, r:1.1, n:13, minor:true, sub:'Dlouhá cesta',
-   desc:'Ospalá ves podél Dlouhé cesty, sídlo čarodějného rodu Harpellů a jejich Břečťanového sídla.'},
-  {id:'triboar', name:'Triboar', x:333, z:308, s:4.2, r:1.5, n:24, sub:'Křižovatka Dlouhé cesty a Evermoorské cesty',
-   desc:'Rušné tržní město karavan, kovářů a koňských handlířů na nejdůležitější křižovatce Severu.'},
-  {id:'yartar', name:'Yartar', x:393, z:305, s:4.2, r:1.4, n:22, wall:{r:1.65,stone:true}, minor:true, sub:'Soutok Surbrinu a Dessarinu',
-   desc:'Opevněné město u mostu přes Dessarin, věčný obchodní rival Triboaru.'},
-  {id:'red-larch', name:'Red Larch', x:323, z:388, s:3, r:1.0, n:13, minor:true, sub:'Dlouhá cesta · údolí Dessarinu',
-   desc:'Zastávka karavan na Dlouhé cestě pod Sumber Hills, známá lomy a pekárnami. Odbočuje tu Mohylová cesta k Womfordu.'},
-  {id:'womford', name:'Womford', x:346, z:411, s:2.8, r:0.9, n:10, minor:true, sub:'Dessarin · Bargewright Inn',
-   desc:'Vesnice u brodu a přívozu přes Dessarin, hned vedle opevněného hostince Bargewright Inn. Začíná tu Železná cesta na východ.'},
-  {id:'goldenfields', name:'Goldenfields', x:332, z:426, s:3.2, r:1.2, n:16, wall:{r:3.4,stone:true}, minor:true, sub:'Opevněný klášter-statek · obilnice Severu',
-   special:[{dx:0.1,dz:0.05,w:0.16,l:0.3,h:0.12,col:0xb9a57a,roof:0xc9a94e},{dx:-0.25,dz:0.1,w:0.12,l:0.12,h:0.16,col:0xa89872,roof:0xc9a94e},{dx:-0.2,dz:-0.2,w:0.12,l:0.12,h:0.16,col:0xa89872,roof:0xc9a94e}],
-   desc:'Obrovský opevněný statek zasvěcený Chauntee, bohyni úrody, na západním břehu Dessarinu. Za hradbami leží přes dvacet čtverečních mil polí a sýpek, které živí Hlubinu i půlku Severu. Díky požehnání bohyně tu zlátne obilí i tehdy, když je všude kolem sníh.'},
-  {id:'amphail', name:'Amphail', x:295, z:448, s:3, r:1.0, n:13, minor:true, sub:'Dlouhá cesta · severně od Hlubiny',
-   desc:'Městečko chovatelů koní, kde mají statky hlubinské šlechtické rody.'},
-  {id:'thornhold', name:'Thornhold', x:259, z:439, s:4, r:0.6, n:3, keep:{dx:-0.3,dz:0}, minor:true, sub:'Pevnost na útesu · Vysoká cesta',
-   desc:'Šedá kamenná pevnost na útesu nad mořem na jižním konci Močálu mrtvých, dnes v rukou trpaslíků klanu Kamenná šachta.'},
-  {id:'waterdeep', name:'Hlubina', en:'Waterdeep', x:296.5, z:475, s:6.5, r:3.7, n:0, custom:true, sea:true, big:true, sub:'Waterdeep · Město nádhery',
-   desc:'Největší město Pobřeží mečů. Táhne se od severu k jihu mezi mořem a hradbou Trollwall, na jihozápadě ho kryje hora Hlubina s hradem a pod ní leží Velký přístav chráněný ostrovem Deepwater. Na východě je za zdí hřbitov Město mrtvých.',
+  {id:'hundelstone', name:'Hundelstone', x:-17.8, z:30.8, s:1.6, r:0.6, n:16, minor:true},
+  {id:'ironmaster', name:'Ironmaster', x:-53, z:10, s:2.2, r:0.8, n:14, stone:true, sea:true, minor:true},
+  {id:'fireshear', name:'Fireshear', x:-51, z:87, s:2.6, r:1.0, n:18, sea:true, piers:3, minor:true},
+  {id:'luskan', name:'Luskan', x:73.5, z:125, s:5, r:2.2, n:72, wall:{r:2.55,stone:true}, sea:true, piers:5, big:true},
+  {id:'mirabar', name:'Mirabar', x:229, z:53.5, s:5, r:2.0, n:56, wall:{r:2.3,stone:true}, stone:true},
+  {id:'xantharl', name:"Xantharl's Keep", x:241, z:101, s:3, r:0.6, n:5, keep:{dx:0,dz:-0.2}, minor:true},
+  {id:'port-llast', name:'Port Llast', x:92.4, z:225, s:3.2, r:1.1, n:15, sea:true, piers:2, minor:true},
+  {id:'neverwinter', name:'Letohrad', en:'Neverwinter', x:114, z:266, s:5.6, r:2.6, n:92, wall:{r:3.0,stone:true}, sea:true, piers:5, big:true},
+  {id:'phandalin', name:'Phandalin', x:181, z:334, s:3, r:1.0, n:13, minor:true},
+  {id:'leilon', name:'Leilon', x:153, z:340, s:3, r:1.0, n:12, sea:true, minor:true},
+  {id:'longsaddle', name:'Longsaddle', x:286.5, z:210, s:3.2, r:1.1, n:13, minor:true},
+  {id:'triboar', name:'Triboar', x:333, z:308, s:4.2, r:1.5, n:24},
+  {id:'yartar', name:'Yartar', x:393, z:305, s:4.2, r:1.4, n:22, wall:{r:1.65,stone:true}, minor:true},
+  {id:'red-larch', name:'Red Larch', x:323, z:388, s:3, r:1.0, n:13, minor:true},
+  {id:'womford', name:'Womford', x:346, z:411, s:2.8, r:0.9, n:10, minor:true},
+  {id:'goldenfields', name:'Goldenfields', x:332, z:426, s:3.2, r:1.2, n:16, wall:{r:3.4,stone:true}, minor:true,
+   special:[{dx:0.1,dz:0.05,w:0.16,l:0.3,h:0.12,col:0xb9a57a,roof:0xc9a94e},{dx:-0.25,dz:0.1,w:0.12,l:0.12,h:0.16,col:0xa89872,roof:0xc9a94e},{dx:-0.2,dz:-0.2,w:0.12,l:0.12,h:0.16,col:0xa89872,roof:0xc9a94e}]},
+  {id:'amphail', name:'Amphail', x:295, z:448, s:3, r:1.0, n:13, minor:true},
+  {id:'thornhold', name:'Thornhold', x:259, z:439, s:4, r:0.6, n:3, keep:{dx:-0.3,dz:0}, minor:true},
+  {id:'waterdeep', name:'Hlubina', en:'Waterdeep', x:296.5, z:475, s:6.5, r:3.7, n:0, custom:true, sea:true, big:true,
    poi:['Mořská čtvrť (severozápad) – vily šlechty a chrámy, aréna Pole triumfu','Severní čtvrť (severovýchod) – klidné sídlo bohatých rodů','Hradní čtvrť (střed) – Tržiště, hrad Hlubina na svahu hory, hostinec Yawning Portal','Obchodní čtvrť (východ) – cechy a obchody podél Vysoké cesty','Čtvrť doků (jihozápad) – přístav, sklady a krčmy','Jižní čtvrť (jihovýchod) – karavany a stáje u Jižní brány','Město mrtvých – obezděný hřbitov a park']},
-  {id:'daggerford', name:'Daggerford', x:341, z:507, s:4, r:1.3, n:20, wall:{r:1.55,stone:true}, keep:{dx:0.12,dz:-0.1}, minor:true, sub:'Obchodní cesta · řeka Delimbiyr',
-   desc:'Opevněné městečko u brodu přes Delimbiyr na Obchodní cestě na jih, pod ochranou vévodského hradu.'},
-  {id:'secomber', name:'Secomber', x:447, z:479, s:3, r:1.0, n:12, minor:true, sub:'Delimbiyr · brána do Vysokého hvozdu',
-   desc:'Městečko zahradníků, rybářů a průvodců na soutoku Delimbiyru a Unicorn Run, na konci Železné cesty.'},
+  {id:'daggerford', name:'Daggerford', x:341, z:507, s:4, r:1.3, n:20, wall:{r:1.55,stone:true}, keep:{dx:0.12,dz:-0.1}, minor:true},
+  {id:'secomber', name:'Secomber', x:447, z:479, s:3, r:1.0, n:12, minor:true},
 ];
 CITIES.push(
-  {id:'auckney', name:"Auckney", x:-81, z:73.5, s:2.4, r:0.5, n:7, sea:true, piers:1, keep:{dx:0.3,dz:-0.2}, minor:true, site:true, sub:"Léno na pobřeží · západní konec Páteře světa",
-   desc:"Malé odlehlé panství na skalnatém pobřeží severně od Fireshearu, sevřené mezi horami a mořem. Žije z rybolovu a pár políček a cizince tu vidí zřídka."},
-  {id:'golden-cove', name:"Golden Cove", x:-68.6, z:38.4, s:2.4, r:0.5, n:5, sea:true, piers:1, minor:true, site:true, sub:"Zátoka na pobřeží · Cold Run",
-   desc:"Osada v chráněné zátoce na mrazivém pobřeží mezi Ironmasterem a Auckney."},
-  {id:'aurilssbarg', name:"Aurilssbarg", x:-177, z:57, s:2.4, r:0.5, n:8, sea:true, piers:2, minor:true, site:true, sub:"Ostrov Ice Peak",
-   desc:"Největší osada na ostrově Ice Peak v Moři pohyblivého ledu, domov drsných seveřanů, lovců a rybářů."},
-  {id:'svardborg', name:"Svardborg", x:-155, z:-10, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0}, minor:true, site:true, sub:"Ledovec v Moři pohyblivého ledu",
-   desc:"Pevnost mrazivých obrů vytesaná do obřího plovoucího ledovce, sídlo jarla Storvalda."},
-  {id:'evermelt', name:"Evermelt", x:79.5, z:-47, s:2.4, r:0.5, n:0, minor:true, site:true, sub:"Reghedský ledovec",
-   desc:"Teplé jezírko uprostřed ledovce, které nikdy nezamrzá. Reghedi ho mají za posvátné místo."},
-  {id:'frost-keep', name:"Frost Keep", x:42, z:28.6, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0}, minor:true, site:true, sub:"Páteř světa",
-   desc:"Osamělá tvrz v horách východně od průsmyku."},
-  {id:'raven-rock', name:"Raven Rock", x:145, z:23, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Páteř světa · posvátné místo Uthgardtů",
-   desc:"Skalní mohyla předků uthgardtského kmene Černého havrana vysoko v horách."},
-  {id:'mines-mirabar', name:"Doly Mirabaru", x:216, z:25, s:2.4, r:0.5, n:3, stone:true, minor:true, site:true, sub:"Páteř světa · severně od Mirabaru",
-   desc:"Rozsáhlé doly v horách nad městem, zdroj kovů a drahokamů pro celý Sever."},
-  {id:'eye-allfather', name:"Oko Všeotce", x:337, z:-27.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0}, minor:true, site:true, sub:"Páteř světa · chrám obrů",
-   desc:"Prastarý chrám obrů ukrytý v horách, kde věštba odpovídá na otázky těm, kdo se k ní dostanou."},
-  {id:'great-worm', name:"Great Worm Cavern", x:396, z:-14.6, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Páteř světa · Uthgardti",
-   desc:"Jeskyně v horách, posvátné místo a zimoviště uthgardtského kmene Velkého červa."},
-  {id:'morgurs-mound', name:"Morgurova mohyla", x:186, z:138, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Skaliska · posvátné místo Uthgardtů",
-   desc:"Mohyla předků kmene Hromového zvířete uprostřed pahorků Skalisek."},
-  {id:'gauntlgrym', name:"Gauntlgrym", x:147.5, z:189, s:2.4, r:0.5, n:0, stone:true, keep:{dx:0,dz:0}, minor:true, site:true, sub:"Trpasličí město pod horami",
-   desc:"Znovudobyté prastaré trpasličí město hluboko pod zemí nedaleko hory Hotenow, kde je v Kovárně spoutaný ohnivý primordiál."},
-  {id:'tower-twilight', name:"Věž soumraku", x:228, z:205, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0}, minor:true, site:true, sub:"Okraj Letohradského hvozdu",
-   desc:"Věž čaroděje Malchora Harpella na ostrůvku v jezírku."},
-  {id:'grunwald', name:"Grunwald", x:268, z:123, s:2.4, r:0.5, n:6, minor:true, site:true, sub:"Dlouhá cesta · okraj Lurkwoodu",
-   desc:"Srubová osada uthgardtského kmene Hromového zvířete na okraji lesa."},
-  {id:'blasingdell', name:"Blasingdell", x:169, z:30, s:2.6, r:0.6, n:8, minor:true, site:true, sub:"Ves · podhůří Páteře světa",
-   desc:"Malá ves severozápadně od Mirabaru, třicet mil jižně od hory Kamenný zub. Je nejbližším sídlem k tajné trpasličí pevnosti Khundrukar."},
-  {id:'stone-tooth', name:"Kamenný zub", en:"Stone Tooth", x:180, z:4, s:2.4, r:0.5, n:0, minor:true, site:true, sub:"Stone Tooth · hora v Páteři světa",
-   desc:"Štít na jihu Páteře světa, v jehož nitru leží tajná trpasličí pevnost Khundrukar s bájnou Kovárnou hněvu. Na úpatí se rozkládá močál Dark Mere."},
-  {id:'dungeon-ruins', name:"Dungeon of the Ruins", x:442, z:114.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Zřícenina · trpasličí pevnost a netherská škola",
-   desc:"Opuštěná trpasličí pevnost, později netherská škola magie, zhruba v půli cesty mezi Mithralovou síní a Nesmé. V jejích sklepeních byl téměř dva tisíce let vězněn slaadský pán Bazim-Gorag."},
-  {id:'icewolf', name:"Icewolf", x:-162, z:45.5, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Osada · Ice Peak",
-   desc:"Malá pobřežní osada rybářů a lovců kožešin na ostrově Ice Peak. Místní žijí z ryb, tuleňů a velryb."},
-  {id:'bjorns-hold', name:"Bjorn's Hold", x:-153, z:52, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Osada · Ice Peak",
-   desc:"Malá pobřežní osada rybářů a lovců kožešin na východě ostrova Ice Peak."},
-  {id:'kuldahar-pass', name:"Kuldaharský průsmyk", x:13.9, z:15.0, s:2.0, r:0.4, n:0, minor:true, site:true, sub:"Brána do Páteře světa · jižně od Easthavenu",
-   desc:"Úzké sedlo, kterým stezka z Easthavenu vstupuje do hor. Odtud se cesta vine soutěskami na východ ke Kuldaharu."},
-  {id:'kuldahar', name:"Kuldahar", x:17.4, z:16.3, s:2.4, r:0.5, n:7, minor:true, site:true, sub:"Horská osada · Páteř světa",
-   desc:"Horská ves v chráněném údolí Páteře světa, vyrostlá kolem obrovského posvátného dubu. Teplo stromu drží údolí zelené uprostřed mrazivého kraje."},
-  {id:'iceflow', name:"Iceflow", x:11, z:68, s:2.4, r:0.5, n:0, minor:true, site:true, sub:"Přechod přes řeku Iceflow",
-   desc:"Místo, kde Severní stezka překonává řeku Iceflow. Ta teče ledovou soutěskou z Páteře světa do moře a pro mrazivý prudký proud je nesplavná."},
-  {id:'molinas-keep', name:"Molina's Keep", x:315, z:44.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Zřícenina · údolí Khedrun",
-   desc:"Zřícenina tvrze v údolí Khedrun u řeky Mirar na severním okraji Lurkwoodu. Vypálili ji githyankiové, když pátrali po ukradeném stříbrném meči."},
-  {id:'whispering-caverns', name:"Whispering Caverns", x:165, z:120, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Vstup do Podtemna · Skaliska",
-   desc:"Rozlehlá síť jeskyní v Podtemnu hluboko pod Skalisky. Jméno jim dal tajemný šepot, kvůli kterému je zdejší duergaři mají za prokleté."},
-  {id:'new-leaf', name:"New Leaf", x:151, z:199, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Dřevařské městečko · pod horou Hotenow",
-   desc:"Malé, ale prosperující městečko dřevařů a truhlářů v podhůří hory Hotenow na břehu Letohradské řeky. Vyváží vzácné dřevo zalantar."},
-  {id:'ember', name:"Ember", x:145.5, z:216, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Vesnice · pod horou Hotenow",
-   desc:"Malá vesnice severně od Letohradu, na úpatí hory Hotenow."},
-  {id:'new-sharandar', name:"New Sharandar", x:180, z:222, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Elfské město · Letohradský hvozd a Feywild",
-   desc:"Město elfů a eladrinů o dvou polovinách: jedna leží v Letohradském hvozdu, druhá ve Feywildu a spojuje je portál. Jeho obyvatelé jsou potomci elfů z Iliyanbruenu."},
-  {id:'vellosk', name:"Vellosk", x:232, z:227, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Tábor Uthgardtů · kmen Šedého vlka",
-   desc:"Dočasný tábor uthgardtského kmene Šedého vlka ze stanů a přístřešků na východním okraji Letohradského hvozdu. Jeho středem je Totemová jáma, místo modliteb, obětí a obřadních soubojů."},
-  {id:'gothaladreum', name:"Gothaladreum", x:110, z:221, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Zpustlý hřbitov · u Port Llastu",
-   desc:"Prastarý hřbitov, kam kdysi pohřbívali lidé z Port Llastu, na okraji Letohradského hvozdu. Dávno je opuštěný a zarostlý, hrobky se rozpadají a straší tu nemrtví; leží tu i lord Adreum VI."},
-  {id:'windycliffs', name:"Windycliffs", x:117, z:248.5, s:2.4, r:0.5, n:6, minor:true, site:true, sub:"Kupecké městečko · Vysoká cesta",
-   desc:"Malé kupecké městečko a klidná zastávka karavan na Vysoké cestě severně od Letohradu. Jméno má podle silných větrů, které do něj buší pod nevelkým útesem."},
-  {id:'nightsedge', name:"Nightsedge", x:146, z:260.4, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Ves · okraj Letohradského hvozdu",
-   desc:"Malá ves na severním břehu Letohradské řeky na okraji Letohradského hvozdu, naproti Floodblestu. Blízkost lesa jí často přináší nebezpečí, hlavně nájezdy orků."},
-  {id:'loggers-camp', name:"Tábor dřevorubců", x:192, z:256, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Tibor Wester's loggers camp",
-   desc:"Dřevorubecký tábor na řece v Letohradském hvozdu, který vede Tibor Wester."},
-  {id:'circle-thunder', name:"Kruh hromu", x:235, z:256.5, s:2.4, r:0.5, n:0, minor:true, site:true, sub:"Circle of Thunder",
-   desc:"Kamenný kruh na vrcholu kopce v jihozápadní části Letohradského hvozdu. Půlorčí vyznavači boha bouří Talose tu krvavými oběťmi přivolávali bouře."},
-  {id:'falcons-lodge', name:"Falconův lovecký srub", x:214, z:265, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Falcon's hunting lodge",
-   desc:"Opevněný lovecký srub starého lovce Falcona uprostřed Letohradského hvozdu."},
-  {id:'xinlenal', name:"Xinlenal", x:236, z:267, s:2.4, r:0.5, n:0, minor:true, site:true, sub:"Zříceniny · padlé netherské město",
-   desc:"Trosky prvního z létajících měst říše Netheril. Při pádu říše se zřítilo do jihovýchodní části Letohradského hvozdu."},
-  {id:'floodblest', name:"Floodblest", x:140, z:265.8, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Zemědělská ves · Letohradská řeka",
-   desc:"Malá zemědělská ves na jižním břehu Letohradské řeky východně od Letohradu. Žije hlavně z polí a slouží pocestným jako zastávka na cestě podél řeky."},
-  {id:'shrine-swords', name:"Shrine of Swords", x:132, z:271, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Svatyně Tempa · jižně od Letohradu",
-   desc:"Svatyně boha bitev Tempa v lesní rokli východně od Vysoké cesty. Kdo daruje zbraň, dostane přístřeší; svatyni střeží oživlé meče, které napadnou každého, kdo tu prolije krev mimo obřad."},
-  {id:'vilnask', name:"Vilnask", x:121, z:287, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Hornické městečko · Vysoká cesta",
-   desc:"Malé hornické městečko a zastávka karavan na Vysoké cestě mezi Letohradem a Leilonem. Těží se tu stříbro, železo a mithral a pracují tu kováři."},
-  {id:'cragmaw-castle', name:"Hrad Cragmaw", x:166, z:302, s:2.4, r:0.5, n:0, minor:true, site:true, sub:"Cragmaw Castle · zřícenina",
-   desc:"Polorozpadlá kamenná pevnost, kterou kdysi postavil lidský čaroděj z říše Phalorm. Dnes ji drží goblinoidi, kteří jí dali jméno svého kmene."},
-  {id:'silverymoon', name:'Silverymoon', x:636, z:191, s:5, r:2.0, n:54, wall:{r:2.3,stone:true}, stone:true, sub:'Klenot Severu · řeka Rauvin',
-   desc:"Klenot Severu: město proslulé magií a učeností, které stálo v čele Konfederace Stříbrných pochodů. Po staletí mu vládla čarodějka Alustriel Stříbroruká, jedna ze Sedmi sester."},
-  {id:'everlund', name:'Everlund', x:645, z:231, s:4.4, r:1.5, n:30, wall:{r:1.75,stone:true}, minor:true, sub:'Obchodní město · řeka Rauvin',
-   desc:"Opevněné město na řece Rauvin, kde žije pospolu několik národů. Po staletí mu vládne Rada starších v čele s Prvním starším; vychází odtud Cesta Věčnými blaty k Yartaru a Triboaru."},
-  {id:'rivermoot', name:"Rivermoot", x:492, z:140, s:2.4, r:0.5, n:8, minor:true, site:true, sub:"Městečko na pilotech · soutok Surbrinu a Rauvinu",
-   desc:"Maličké městečko mezi řekami Rauvin a Surbrin na úpatí Mrazivých kopců. Kvůli jarním povodním stojí většina domů na pilotech tři metry nad zemí; z východu je chrání palisáda."},
-  {id:'castle-illusion', name:"Castle of Illusion", x:521, z:83.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Tvrz gnómského iluzionisty · Fell Pass",
-   desc:"Odlehlá tvrz na východním konci průsmyku Fell Pass v Mrazivých kopcích. Postavil ji gnómský iluzionista Fitzmilliyun Sparkledrim a chránil ji iluzemi, pastmi a hádankami; později ji s orky obsadil čaroděj MacBec Maclyon."},
-  {id:'dark-arrow', name:"Dark Arrow Keep", x:552, z:10.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Orčí pevnost · Páteř světa",
-   desc:"Opevněné hlavní město orčího Království mnoha šípů na úpatí Páteře světa v horním údolí Surbrinu. Po Válce Stříbrných pochodů ji trpaslíci strhli, aby ji orkové už nemohli obsadit."},
-  {id:'mithral-hall', name:"Mithralová síň", x:575, z:118, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Mithral Hall · trpasličí pevnost",
-   desc:"Jedna z nejznámějších trpasličích pevností Faerûnu, pod horou Fourthpeak v Mrazivých kopcích. Původně mithralový důl klanu Battlehammerů, později útočiště mnoha trpasličích rodů."},
-  {id:'settlestone', name:"Settlestone", x:548, z:124, s:2.4, r:0.5, n:6, minor:true, site:true, sub:"Osada pod Mithralovou síní",
-   desc:"Horská ves pod Mithralovou síní, zvaná též Trosky. Založili ji trpaslíci jako obchodní stanici, později zpustla a usadili se v ní barbaři z Údolí ledového větru, spojenci Mithralové síně."},
-  {id:'winter-edge', name:"Winter Edge", x:561, z:109.5, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Osada · u Mithralové síně",
-   desc:"Osada mezi řekou Surbrin a Měsíčním hvozdem nedaleko Mithralové síně, založená bývalými vojáky ze Zhentilské tvrze. Když Obouldovi orkové ohrožovali Mithralovou síň, tábořilo tu vojsko z Citadely Felbarr."},
-  {id:'quaervarr', name:"Quaervarr", x:604, z:145, s:2.4, r:0.5, n:8, minor:true, site:true, sub:"Dřevařská ves · okraj Měsíčního hvozdu",
-   desc:"Nevelká lesní obec na jihu Měsíčního hvozdu. Vyrostla z dřevorubeckého tábora v městečko, které o okolní les pečlivě pečuje."},
-  {id:'claw-hollow', name:"Claw Hollow", x:616, z:72, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Úkryt Lidu černé krve · Měsíční hvozd",
-   desc:"Divoká rokle na severu Měsíčního hvozdu, útočiště a shromaždiště lykantropů z Lidu černé krve. Své území značí krvavým vínem."},
-  {id:'one-stone', name:"One Stone", x:643.5, z:117.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Mohyla Uthgardtů · Měsíční hvozd",
-   desc:"Mohyla předků uthgardtského kmene Nebeského poníka na východě Měsíčního hvozdu. Místo oltářního pahorku tu leží jediný obří balvan pokrytý rytinami, na jehož vrchol vedou vytesané schody."},
-  {id:'mouth-song', name:"Mouth of Song", x:606.5, z:114.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Svatyně Eilistraee · Měsíční hvozd",
-   desc:"Skromná svatyně bohyně Eilistraee v jeskyni pod holým kopcem, den cesty severně od Quaervarru. Na vrcholu kopce tančívají její věřící za svitu měsíce."},
-  {id:'methegrist', name:"Methegrist", x:642, z:139, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Zřícenina · sídlo paladinů Helma",
-   desc:"Zaniklé sídlo Měsíčních strážců, paladinů boha Helma, kteří chránili Měsíční země. Padlo poté, co ďábel lstí přiměl jednoho z rytířů udeřit na spolubratra."},
-  {id:'rauvinwatch', name:"Rauvinwatch Keep", x:608, z:180, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Tvrz Stříbrné legie · řeka Rauvin",
-   desc:"Hlavní stan Stříbrné legie, společného vojska měst Stříbrných pochodů, asi patnáct mil západně od Silverymoonu. Posádku tvoří kolem čtyř set vojáků."},
-  {id:'olostins-hold', name:"Olostin's Hold", x:622.5, z:259.5, s:2.4, r:0.5, n:7, minor:true, site:true, sub:"Opevněná osada · okraj Vysokého hvozdu",
-   desc:"Opevněná tvrz na severozápadním okraji Vysokého hvozdu u Cesty Věčnými blaty. Žije tu asi dvě stě lidí, kteří chrání okolní farmáře a chovatele dobytka."},
-  {id:'calling-horns', name:"Calling Horns", x:513, z:293, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Zájezdní hostinec · Cesta Věčnými blaty",
-   desc:"Zájezdní hostinec, z něhož vyrostla malá osada, jižně od Věčných blat na Cestě Věčnými blaty. Jméno nese po bitvě, v níž lidé a trpaslíci porazili poslední trollí vojsko; odbočuje tu stezka Jundarův průsmyk na jih."},
-  {id:'dead-horse-ford', name:"Dead Horse Ford", x:510, z:298.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Brod přes Dessarin · Jundarův průsmyk",
-   desc:"Brod, kterým stezka Jundarův průsmyk z Calling Horns do Beliardu překonává řeku Dessarin."},
-  {id:'noanars-hold', name:"Noanar's Hold", x:535.5, z:311.5, s:2.4, r:0.5, n:6, minor:true, site:true, sub:"Lovecká osada · okraj Vysokého hvozdu",
-   desc:"Lovecká ves na okraji Vysokého hvozdu, která vyrostla kolem slavné lovecké chaty. Vládne jí pětice tajemných Pánů lovu a nejznámější hostinec je U Bílého jelena."},
-  {id:'trollbridge', name:"Trollbridge", x:514, z:323, s:2.4, r:0.5, n:6, minor:true, site:true, sub:"Ves · okraj Vysokého hvozdu",
-   desc:"Malá ves u Vysokého hvozdu jižně od Cesty Věčnými blaty a brodu Dead Horse Ford. Necelé dva dny odtud ústí tunel do Podtemna, kterým sem podnikají nájezdy drowové."},
-  {id:'wave-echo', name:"Jeskyně vlnové ozvěny", x:196, z:333, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Wave Echo Cave · Mečové hory",
-   desc:"Rozlehlý jeskynní komplex v hlubokých údolích severních Mečových hor, patnáct mil východně od Phandalinu. Skrývá Kovárnu kouzel a ložiska mithralu a platiny."},
-  {id:'icespire-hold', name:"Icespire Hold", x:203, z:357, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Pevnost · Icespire Peak",
-   desc:"Kamenná pevnost na severovýchodním výběžku Icespire Peaku, nejvyšší hory Mečových hor, obklopená strmými ledovými srázy. Od Phandalinu je to přes třicet mil."},
-  {id:'gnawbone', name:"Doupě Staré Hryzalky", x:284, z:366, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Kryptgarden · zelená dračice",
-   desc:"Hluboko v Kryptgardenu sídlí prastará zelená dračice Claugiyliamatar, zvaná Stará Hryzalka."},
-  {id:'feathergale', name:"Feathergale Spire", x:334, z:372, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Věž · Sumber Hills",
-   desc:"Štíhlá věž na okraji Vzdychajícího údolí, sídlo Rytířů pírka, kteří létají na hipogryfech a obřích supech."},
-  {id:'sacred-stone', name:"Klášter Posvátného kamene", x:350, z:387, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Sacred Stone Monastery · Sumber Hills",
-   desc:"Odlehlý klášter v kopcích, jehož mniši nosí masky chrličů a nevítají návštěvy."},
-  {id:'rivergard', name:"Rivergard Keep", x:361, z:371, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Tvrz · řeka Dessarin",
-   desc:"Opravená tvrz na břehu Dessarinu, kterou obsadila žoldnéřská družina vybírající poplatky od říčních lodí."},
-  {id:'scarlet-moon', name:"Scarlet Moon Hall", x:352, z:364, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Věž · Sumber Hills",
-   desc:"Polorozpadlá věž na vrcholu kopce, kde se scházejí druidové k obřadu Proutěného obra."},
-  {id:'grandfather-tree', name:"Děd strom", x:603, z:300, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Grandfather Tree · Vysoký hvozd",
-   desc:"Obrovitý prastarý dub na severu Vysokého hvozdu, posvátné místo uthgardtského kmene Stromového ducha."},
-  {id:'shadowtop', name:"Shadowtop Cathedral", x:587, z:292, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Háj · Vysoký hvozd",
-   desc:"Háj obrovských stínovrchů, kde se schází Smaragdová enkláva."},
-  {id:'heralds-holdfast', name:"Herald's Holdfast", x:618, z:168, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Archiv Heroldů · u Silverymoonu",
-   desc:"Opevněná knihovna Heroldů západně od Silverymoonu, kde se uchovávají erby, rodokmeny a dějiny Severu."},
-  {id:'griffons-nest', name:"Griffon's Nest", x:352, z:158, s:2.4, r:0.5, n:6, minor:true, site:true, sub:"Surbrin Hills · Uthgardti",
-   desc:"Opevněná osada uthgardtského kmene Gryfa v pahorkatině."},
-  {id:'dungeon-death', name:"Dungeon of Death", x:390, z:89, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Lurkwood",
-   desc:"Opuštěné trpasličí doly hluboko v lese, o kterých se vyprávějí jen zlé věci."},
-  {id:'shining-white', name:"Shining White", x:382, z:133, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Posvátné místo Uthgardtů",
-   desc:"Mohyla předků na okraji Lurkwoodu."},
-  {id:'mornbryns', name:"Mornbryn's Shield", x:394, z:221, s:2.4, r:0.5, n:7, minor:true, site:true, sub:"Řeka Surbrin · okraj Věčných blat",
-   desc:"Vesnice na západním okraji Věčných blat, zastávka lovců a říčních lodí."},
-  {id:'nesme', name:"Nesmé", x:469, z:179, s:2.4, r:0.5, n:10, wall:{r:0.75,stone:true}, minor:true, site:true, sub:"Okraj Věčných blat",
-   desc:"Opevněné obchodní město u Věčných blat, věčně ohrožované trolly."},
-  {id:'flint-rock', name:"Flint Rock", x:425, z:248, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Posvátné místo Uthgardtů",
-   desc:"Skalnatý pahorek, mohyla předků kmene Losa."},
-  {id:'helms-hold', name:"Helm's Hold", x:127, z:276, s:2.4, r:0.5, n:8, wall:{r:0.75,stone:true}, minor:true, site:true, sub:"Opevněný klášter · jihovýchodně od Letohradu",
-   desc:"Opevněné klášterní město zasvěcené Helmovi, s katedrálou a špitálem."},
-  {id:'thundertree', name:"Thundertree", x:157, z:264, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Zřícenina · Letohradský hvozd",
-   desc:"Vesnice zničená výbuchem hory Hotenow, dnes zarostlé trosky."},
-  {id:'agatha', name:"Agathino doupě", x:245, z:282, s:2.4, r:0.5, n:0, minor:true, site:true, sub:"Letohradský hvozd · u Conyberry",
-   desc:"Doupě banshee Agathy ukryté v lese severozápadně od Conyberry."},
-  {id:'conyberry', name:"Conyberry", x:262, z:290, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Triboarská stezka",
-   desc:"Opuštěná vesnice na Triboarské stezce."},
-  {id:'beruns-hill', name:"Berunův kopec", x:296, z:264, s:2.4, r:0.5, n:0, minor:true, site:true, sub:"Dlouhá cesta",
-   desc:"Osamělý kopec s výhledem daleko do kraje, pojmenovaný po hraničáři Berunovi."},
-  {id:'old-owl-well', name:"Old Owl Well", x:282, z:316, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true, sub:"Zřícenina strážní věže",
-   desc:"Trosky prastaré strážní věže u studny v pahorkatině jižně od Triboarské stezky."},
-  {id:'westbridge', name:"Westbridge", x:326, z:350, s:2.4, r:0.5, n:7, minor:true, site:true, sub:"Dlouhá cesta · poloha přibližně",
-   desc:"Ves na Dlouhé cestě mezi Triboarem a Red Larchem."},
-  {id:'beliard', name:"Beliard", x:368, z:352, s:2.4, r:0.5, n:7, minor:true, site:true, sub:"Údolí Dessarinu · poloha přibližně",
-   desc:"Tržní ves dobytkářů východně od Kamenného mostu."},
-  {id:'stone-bridge', name:"Kamenný most", x:365, z:362, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0}, minor:true, site:true, sub:"Řeka Dessarin · poloha přibližně",
-   desc:"Obrovský trpasličí kamenný most klenoucí se vysoko nad Dessarinem."},
-  {id:'kheldell', name:"Kheldell", x:302, z:392, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Okraj Westwoodu · poloha přibližně",
-   desc:"Dřevařská osada na okraji lesa západně od Red Larche."},
-  {id:'rassalantar', name:"Rassalantar", x:292, z:461, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Dlouhá cesta · poloha přibližně",
-   desc:"Zemědělská osada mezi Hlubinou a Amphailem."},
-  {id:'nightstone', name:"Nightstone", x:318, z:487, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Jižně od Ardeepu · poloha přibližně",
-   desc:"Opevněná osada na ostrůvku kousek od Obchodní cesty."},
-  {id:'julkoun', name:"Julkoun", x:372, z:503, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Řeka Delimbiyr · poloha přibližně",
-   desc:"Vesnice na Delimbiyru východně od Daggerfordu."},
-  {id:'uluvin', name:"Uluvin", x:385, z:422, s:2.4, r:0.5, n:5, minor:true, site:true, sub:"Železná cesta · poloha přibližně",
-   desc:"Osada na Železné cestě mezi Womfordem a Secomberem."},
-  {id:'carnath', name:"Carnath Roadhouse", x:212, z:397, s:2.4, r:0.5, n:2, minor:true, site:true, sub:"Vysoká cesta · Močál mrtvých · poloha přibližně",
-   desc:"Opevněný zájezdní hostinec na Vysoké cestě uprostřed močálu."},
+  {id:'auckney', name:"Auckney", x:-81, z:73.5, s:2.4, r:0.5, n:7, sea:true, piers:1, keep:{dx:0.3,dz:-0.2}, minor:true, site:true},
+  {id:'golden-cove', name:"Golden Cove", x:-68.6, z:38.4, s:2.4, r:0.5, n:5, sea:true, piers:1, minor:true, site:true},
+  {id:'aurilssbarg', name:"Aurilssbarg", x:-177, z:57, s:2.4, r:0.5, n:8, sea:true, piers:2, minor:true, site:true},
+  {id:'svardborg', name:"Svardborg", x:-155, z:-10, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0}, minor:true, site:true},
+  {id:'evermelt', name:"Evermelt", x:79.5, z:-47, s:2.4, r:0.5, n:0, minor:true, site:true},
+  {id:'frost-keep', name:"Frost Keep", x:42, z:28.6, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0}, minor:true, site:true},
+  {id:'raven-rock', name:"Raven Rock", x:145, z:23, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'mines-mirabar', name:"Doly Mirabaru", x:216, z:25, s:2.4, r:0.5, n:3, stone:true, minor:true, site:true},
+  {id:'eye-allfather', name:"Oko Všeotce", x:337, z:-27.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0}, minor:true, site:true},
+  {id:'great-worm', name:"Great Worm Cavern", x:396, z:-14.6, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'morgurs-mound', name:"Morgurova mohyla", x:186, z:138, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'gauntlgrym', name:"Gauntlgrym", x:147.5, z:189, s:2.4, r:0.5, n:0, stone:true, keep:{dx:0,dz:0}, minor:true, site:true},
+  {id:'tower-twilight', name:"Věž soumraku", x:228, z:205, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0}, minor:true, site:true},
+  {id:'grunwald', name:"Grunwald", x:268, z:123, s:2.4, r:0.5, n:6, minor:true, site:true},
+  {id:'blasingdell', name:"Blasingdell", x:169, z:30, s:2.6, r:0.6, n:8, minor:true, site:true},
+  {id:'stone-tooth', name:"Kamenný zub", en:"Stone Tooth", x:180, z:4, s:2.4, r:0.5, n:0, minor:true, site:true},
+  {id:'dungeon-ruins', name:"Dungeon of the Ruins", x:442, z:114.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'icewolf', name:"Icewolf", x:-162, z:45.5, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'bjorns-hold', name:"Bjorn's Hold", x:-153, z:52, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'kuldahar-pass', name:"Kuldaharský průsmyk", x:13.9, z:15.0, s:2.0, r:0.4, n:0, minor:true, site:true},
+  {id:'kuldahar', name:"Kuldahar", x:17.4, z:16.3, s:2.4, r:0.5, n:7, minor:true, site:true},
+  {id:'iceflow', name:"Iceflow", x:11, z:68, s:2.4, r:0.5, n:0, minor:true, site:true},
+  {id:'molinas-keep', name:"Molina's Keep", x:315, z:44.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'whispering-caverns', name:"Whispering Caverns", x:165, z:120, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'new-leaf', name:"New Leaf", x:151, z:199, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'ember', name:"Ember", x:145.5, z:216, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'new-sharandar', name:"New Sharandar", x:180, z:222, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'vellosk', name:"Vellosk", x:232, z:227, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'gothaladreum', name:"Gothaladreum", x:110, z:221, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'windycliffs', name:"Windycliffs", x:117, z:248.5, s:2.4, r:0.5, n:6, minor:true, site:true},
+  {id:'nightsedge', name:"Nightsedge", x:146, z:260.4, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'loggers-camp', name:"Tábor dřevorubců", x:192, z:256, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'circle-thunder', name:"Kruh hromu", x:235, z:256.5, s:2.4, r:0.5, n:0, minor:true, site:true},
+  {id:'falcons-lodge', name:"Falconův lovecký srub", x:214, z:265, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'xinlenal', name:"Xinlenal", x:236, z:267, s:2.4, r:0.5, n:0, minor:true, site:true},
+  {id:'floodblest', name:"Floodblest", x:140, z:265.8, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'shrine-swords', name:"Shrine of Swords", x:132, z:271, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'vilnask', name:"Vilnask", x:121, z:287, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'cragmaw-castle', name:"Hrad Cragmaw", x:166, z:302, s:2.4, r:0.5, n:0, minor:true, site:true},
+  {id:'silverymoon', name:'Silverymoon', x:636, z:191, s:5, r:2.0, n:54, wall:{r:2.3,stone:true}, stone:true},
+  {id:'everlund', name:'Everlund', x:645, z:231, s:4.4, r:1.5, n:30, wall:{r:1.75,stone:true}, minor:true},
+  {id:'rivermoot', name:"Rivermoot", x:492, z:140, s:2.4, r:0.5, n:8, minor:true, site:true},
+  {id:'castle-illusion', name:"Castle of Illusion", x:521, z:83.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'dark-arrow', name:"Dark Arrow Keep", x:552, z:10.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'mithral-hall', name:"Mithralová síň", x:575, z:118, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'settlestone', name:"Settlestone", x:548, z:124, s:2.4, r:0.5, n:6, minor:true, site:true},
+  {id:'winter-edge', name:"Winter Edge", x:561, z:109.5, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'quaervarr', name:"Quaervarr", x:604, z:145, s:2.4, r:0.5, n:8, minor:true, site:true},
+  {id:'claw-hollow', name:"Claw Hollow", x:616, z:72, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'one-stone', name:"One Stone", x:643.5, z:117.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'mouth-song', name:"Mouth of Song", x:606.5, z:114.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'methegrist', name:"Methegrist", x:642, z:139, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'rauvinwatch', name:"Rauvinwatch Keep", x:608, z:180, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'olostins-hold', name:"Olostin's Hold", x:622.5, z:259.5, s:2.4, r:0.5, n:7, minor:true, site:true},
+  {id:'calling-horns', name:"Calling Horns", x:513, z:293, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'dead-horse-ford', name:"Dead Horse Ford", x:510, z:298.5, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'noanars-hold', name:"Noanar's Hold", x:535.5, z:311.5, s:2.4, r:0.5, n:6, minor:true, site:true},
+  {id:'trollbridge', name:"Trollbridge", x:514, z:323, s:2.4, r:0.5, n:6, minor:true, site:true},
+  {id:'wave-echo', name:"Jeskyně vlnové ozvěny", x:196, z:333, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'icespire-hold', name:"Icespire Hold", x:203, z:357, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'gnawbone', name:"Doupě Staré Hryzalky", x:284, z:366, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'feathergale', name:"Feathergale Spire", x:334, z:372, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'sacred-stone', name:"Klášter Posvátného kamene", x:350, z:387, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'rivergard', name:"Rivergard Keep", x:361, z:371, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'scarlet-moon', name:"Scarlet Moon Hall", x:352, z:364, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'grandfather-tree', name:"Děd strom", x:603, z:300, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'shadowtop', name:"Shadowtop Cathedral", x:587, z:292, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'heralds-holdfast', name:"Herald's Holdfast", x:618, z:168, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'griffons-nest', name:"Griffon's Nest", x:352, z:158, s:2.4, r:0.5, n:6, minor:true, site:true},
+  {id:'dungeon-death', name:"Dungeon of Death", x:390, z:89, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'shining-white', name:"Shining White", x:382, z:133, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'mornbryns', name:"Mornbryn's Shield", x:394, z:221, s:2.4, r:0.5, n:7, minor:true, site:true},
+  {id:'nesme', name:"Nesmé", x:469, z:179, s:2.4, r:0.5, n:10, wall:{r:0.75,stone:true}, minor:true, site:true},
+  {id:'flint-rock', name:"Flint Rock", x:425, z:248, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'helms-hold', name:"Helm's Hold", x:127, z:276, s:2.4, r:0.5, n:8, wall:{r:0.75,stone:true}, minor:true, site:true},
+  {id:'thundertree', name:"Thundertree", x:157, z:264, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'agatha', name:"Agathino doupě", x:245, z:282, s:2.4, r:0.5, n:0, minor:true, site:true},
+  {id:'conyberry', name:"Conyberry", x:262, z:290, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'beruns-hill', name:"Berunův kopec", x:296, z:264, s:2.4, r:0.5, n:0, minor:true, site:true},
+  {id:'old-owl-well', name:"Old Owl Well", x:282, z:316, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0,ruin:true}, minor:true, site:true},
+  {id:'westbridge', name:"Westbridge", x:326, z:350, s:2.4, r:0.5, n:7, minor:true, site:true},
+  {id:'beliard', name:"Beliard", x:368, z:352, s:2.4, r:0.5, n:7, minor:true, site:true},
+  {id:'stone-bridge', name:"Kamenný most", x:365, z:362, s:2.4, r:0.5, n:0, keep:{dx:0,dz:0}, minor:true, site:true},
+  {id:'kheldell', name:"Kheldell", x:302, z:392, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'rassalantar', name:"Rassalantar", x:292, z:461, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'nightstone', name:"Nightstone", x:318, z:487, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'julkoun', name:"Julkoun", x:372, z:503, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'uluvin', name:"Uluvin", x:385, z:422, s:2.4, r:0.5, n:5, minor:true, site:true},
+  {id:'carnath', name:"Carnath Roadhouse", x:212, z:397, s:2.4, r:0.5, n:2, minor:true, site:true},
 );
 { const wp=(p)=>{ p[1]=+WZ(p[1]).toFixed(2); };
   for(const r of ROADS) r.p.forEach(wp); for(const r of RIVERS) r.p.forEach(wp);
@@ -818,6 +702,10 @@ CITIES.push(
   for(const F of FORESTS){ const f=WZF(F[1]); F[1]=WZ(F[1]); F[3]*=f; }
   for(const Q of FPOLY){ Q.pts.forEach(wp); Q.closed=Q.pts.concat([Q.pts[0]]); let z0=1e9,z1=-1e9; for(const p of Q.pts){ z0=Math.min(z0,p[1]); z1=Math.max(z1,p[1]); } Q.bb[2]=z0; Q.bb[3]=z1; }
   MERE[1]=WZ(MERE[1]); MERE[3]*=1.7; for(const p of COAST) p[0]=WZ(p[0]); for(let i=0;i<PORTS_Z.length;i++) PORTS_Z[i]=WZ(PORTS_Z[i]); }
+// texty míst (podtitul a popis) a případná další města jsou v data/places.json – úpravy textů bez zásahu do kódu
+const PLACES = await fetch('data/places.json').then(r=>r.json()).catch(e=>{ console.error('data/places.json se nenačetl', e); return {places:{}, extra:[]}; });
+for(const c of PLACES.extra||[]) if(c && c.id && c.name && isFinite(c.x) && isFinite(c.z)) CITIES.push({s:2, r:0.6, n:10, minor:true, ...c});
+for(const c of [...TEN, ...CITIES]){ const o=(PLACES.places||{})[c.id]; if(o) Object.assign(c, o); if(c.sub==null) c.sub=''; if(c.desc==null) c.desc=''; }
 const ALL = [...TEN, ...CITIES];
 const byId = Object.fromEntries(ALL.map(t=>[t.id,t]));
 
@@ -940,6 +828,7 @@ const SEASONS={
   autumn:{id:'autumn',name:'podzim',zA:160,zB:30,eA:3,eB:6,patch:0.55,green:0.1,seaA:70,seaB:10,ice:false,dale:2.5,road:20,southT:8,refT:-8,sled:false}};
 let SEASON=SEASONS.winter, paintTerrain=()=>{}, paintSea=()=>{}; const SEASON_OBJ={lakes:[],floes:null,drifts:null,iceMat:null,waterMat:null};
 const NX=XS.length, NZ=ZS.length;
+const TERRAIN={tiles:[],mat:null}, SEAX={mesh:null};   // napojení pro js/fx.js
 const HH=new Float32Array(NX*NZ);
 function findIdx(arr,v){ let lo=0, hi=arr.length-2; if(v<=arr[0]) return 0; if(v>=arr[hi+1]) return hi; while(lo<hi){ const m=(lo+hi+1)>>1; if(arr[m]<=v) lo=m; else hi=m-1; } return lo; }
 function meshH(x,z){ const i=findIdx(XS,x), j=findIdx(ZS,z); const u=clamp((x-XS[i])/(XS[i+1]-XS[i]),0,1), v=clamp((z-ZS[j])/(ZS[j+1]-ZS[j]),0,1);
@@ -979,7 +868,7 @@ const ground=(x,z)=>Math.max(meshH(x,z),0);
       for(let j=j0;j<=j1;j++) for(let i=i0;i<=i1;i++){ const h=HH[j*NX+i]; if(h<y0) y0=h; if(h>y1) y1=h; }
       const tg2=new THREE.BufferGeometry(); tg2.setAttribute('position',geo.attributes.position); tg2.setAttribute('normal',geo.attributes.normal); tg2.setAttribute('color',geo.attributes.color); tg2.setIndex(new THREE.BufferAttribute(ti,1));
       tg2.boundingBox=new THREE.Box3(new THREE.Vector3(XS[i0],y0,ZS[j0]),new THREE.Vector3(XS[i1],y1,ZS[j1])); tg2.boundingSphere=tg2.boundingBox.getBoundingSphere(new THREE.Sphere());
-      scene.add(new THREE.Mesh(tg2,tmat)); } }
+      const tm=new THREE.Mesh(tg2,tmat); scene.add(tm); TERRAIN.tiles.push(tm); } TERRAIN.mat=tmat; }
 }
 const W=B.x1-B.x0, D=B.z1-B.z0, CX=(B.x0+B.x1)/2, CZ=(B.z0+B.z1)/2;
 { const slab=new THREE.Mesh(new THREE.BoxGeometry(W,4,D), new THREE.MeshStandardMaterial({color:0x232c3d, roughness:1})); slab.position.set(CX,-2.03,CZ); scene.add(slab); }
@@ -1000,7 +889,7 @@ mist.rotation.x=-Math.PI/2; mist.position.y=-4; scene.add(mist);
   g.putImageData(img,0,0); if(tx) tx.needsUpdate=true; }; paintSea(SEASON);
   tx=new THREE.CanvasTexture(cv); tx.colorSpace=THREE.SRGBColorSpace; tx.anisotropy=4;
   const sea=new THREE.Mesh(new THREE.PlaneGeometry(W,D), new THREE.MeshStandardMaterial({map:tx, roughness:0.35, metalness:0.1}));
-  sea.rotation.x=-Math.PI/2; sea.position.set(CX,0,CZ); scene.add(sea);
+  sea.rotation.x=-Math.PI/2; sea.position.set(CX,0,CZ); scene.add(sea); SEAX.mesh=sea;
 }
 // led na jezerech: přesný obrys jako plocha nad terénem
 {
@@ -1635,16 +1524,20 @@ window.addEventListener('keydown', e=>{ if(e.target.tagName==='SELECT'||e.target
 window.addEventListener('keyup', e=>keys.delete(e.key.toLowerCase()));
 window.addEventListener('blur', ()=>keys.clear());
 const kf=new THREE.Vector3(), kr=new THREE.Vector3(), koff=new THREE.Vector3(), UP=new THREE.Vector3(0,1,0);
-function stepKeys(dt){ if(!keys.size) return;
+const kv={f:0,r:0,rot:0,z:0};
+function stepKeys(dt){
+  let fx=0, rx=0, rot=0, zm=0;
+  if(keys.has('w')||keys.has('arrowup')) fx+=1; if(keys.has('s')||keys.has('arrowdown')) fx-=1; if(keys.has('d')||keys.has('arrowright')) rx+=1; if(keys.has('a')||keys.has('arrowleft')) rx-=1;
+  if(keys.has('q')) rot+=1; if(keys.has('e')) rot-=1; if(keys.has('r')||keys.has('+')||keys.has('=')) zm-=1; if(keys.has('f')||keys.has('-')) zm+=1;
+  const k=1-Math.exp(-dt*(keys.size?9:6)); kv.f+=(fx-kv.f)*k; kv.r+=(rx-kv.r)*k; kv.rot+=(rot-kv.rot)*k; kv.z+=(zm-kv.z)*k;      // rozjezd a doznění pohybu
+  if(anim){ kv.f=kv.r=kv.rot=kv.z=0; return; }
+  if(Math.abs(kv.f)+Math.abs(kv.r)+Math.abs(kv.rot)+Math.abs(kv.z)<0.002) return;
   koff.copy(camera.position).sub(controls.target); const d=koff.length();
   kf.copy(koff).setY(0).normalize().negate(); kr.crossVectors(kf,UP);
-  const mv=d*0.9*dt; let fx=0, rx=0;
-  if(keys.has('w')||keys.has('arrowup')) fx+=1; if(keys.has('s')||keys.has('arrowdown')) fx-=1; if(keys.has('d')||keys.has('arrowright')) rx+=1; if(keys.has('a')||keys.has('arrowleft')) rx-=1;
-  if(fx||rx){ const dx=(kf.x*fx+kr.x*rx)*mv, dz=(kf.z*fx+kr.z*rx)*mv; controls.target.x+=dx; controls.target.z+=dz; camera.position.x+=dx; camera.position.z+=dz; }
-  let rot=0; if(keys.has('q')) rot+=1; if(keys.has('e')) rot-=1;
-  if(rot){ koff.applyAxisAngle(UP, rot*1.4*dt); camera.position.copy(controls.target).add(koff); }
-  let zm=0; if(keys.has('r')||keys.has('+')||keys.has('=')) zm-=1; if(keys.has('f')||keys.has('-')) zm+=1;
-  if(zm){ koff.copy(camera.position).sub(controls.target); const nd=clamp(d*Math.exp(zm*1.3*dt), controls.minDistance, controls.maxDistance); camera.position.copy(controls.target).add(koff.multiplyScalar(nd/d)); }
+  const mv=d*0.9*dt;
+  { const dx=(kf.x*kv.f+kr.x*kv.r)*mv, dz=(kf.z*kv.f+kr.z*kv.r)*mv; controls.target.x+=dx; controls.target.z+=dz; camera.position.x+=dx; camera.position.z+=dz; }
+  if(Math.abs(kv.rot)>0.001){ koff.copy(camera.position).sub(controls.target).applyAxisAngle(UP, kv.rot*1.4*dt); camera.position.copy(controls.target).add(koff); }
+  if(Math.abs(kv.z)>0.001){ koff.copy(camera.position).sub(controls.target); const d2=koff.length(), nd=clamp(d2*Math.exp(kv.z*1.3*dt), controls.minDistance, controls.maxDistance); camera.position.copy(controls.target).add(koff.multiplyScalar(nd/d2)); }
 }
 
 // ================================================================ UI
@@ -1797,8 +1690,8 @@ window.addEventListener('resize', resize); resize();
 const SND={on:false, ctx:null, g:{}};
 async function startSound(){ try{ const ctx=new (window.AudioContext||window.webkitAudioContext)(); SND.ctx=ctx; SND.master=ctx.createGain(); SND.master.gain.value=0.9; SND.master.connect(ctx.destination);
     const SRC=(await import('./sounds.js')).default;
-    for(const k of ['wind','storm','sea','ice','harbor','town','music','musicwild','musiccity']){ if(!SRC[k]) continue; const buf=await ctx.decodeAudioData(b64buf(SRC[k])); const src=ctx.createBufferSource(); src.buffer=buf; src.loop=true; const g=ctx.createGain(); g.gain.value=0; src.connect(g); g.connect(SND.master); src.start(); SND.g[k]=g; } }catch(e){ SND.on=false; $('btnSound').textContent='🔇 Zvuk'; } }
-$('btnSound').onclick=()=>{ SND.on=!SND.on; $('btnSound').textContent=SND.on?'🔊 Zvuk':'🔇 Zvuk'; $('btnSound').classList.toggle('on',SND.on); if(SND.on && !SND.ctx) startSound(); else if(SND.ctx) (SND.on?SND.ctx.resume():SND.ctx.suspend()); };
+    for(const k of ['wind','storm','sea','ice','harbor','town','music','musicwild','musiccity']){ if(!SRC[k]) continue; const buf=await ctx.decodeAudioData(b64buf(SRC[k])); const src=ctx.createBufferSource(); src.buffer=buf; src.loop=true; const g=ctx.createGain(); g.gain.value=0; src.connect(g); g.connect(SND.master); src.start(); SND.g[k]=g; } }catch(e){ SND.on=false; $('btnSound').textContent='Zvuk'; $('btnSound').dataset.ic='mute'; } }
+$('btnSound').onclick=()=>{ SND.on=!SND.on; $('btnSound').textContent='Zvuk'; $('btnSound').dataset.ic=SND.on?'sound':'mute'; $('btnSound').classList.toggle('on',SND.on); if(SND.on && !SND.ctx) startSound(); else if(SND.ctx) (SND.on?SND.ctx.resume():SND.ctx.suspend()); };
 function updateSound(){ if(!SND.on||!SND.ctx) return; const tx=controls.target.x, tz=controls.target.z, north=1-smooth(60,260,tz), close=1-smooth(120,700,camD)*0.6;
   const seaNear=smooth(26,3,Math.abs(tx-coastX(tz)))*smooth(40,110,tz), W=state.weather;
   let lakeN=0; if(dDale(tx,tz)<34) for(const L of LAKES) lakeN=Math.max(lakeN, smooth(7.5,3,Math.hypot(tx-L.cx,tz-L.cz))); let townN=0, harN=0, cityN=0, dmin=1e9; for(const c of ALL){ const d=Math.hypot(tx-c.x,tz-c.z); if(d<dmin) dmin=d; if(c.site) continue; if(!c.ten && c.z>100 && c.r>=1.3) cityN=Math.max(cityN, smooth(c.r*2.6,c.r*0.9,d)); townN=Math.max(townN, smooth(c.ten?c.r*1.6:2.2, c.ten?c.r*0.6:0.8, d)); if(c.sea) harN=Math.max(harN, smooth(5,1.5,d)); }
@@ -1909,6 +1802,7 @@ function perfStep(d){ if(d>0.4||performance.now()-PERF.t0<6000) return; PERF.acc
   else if(avg<1/52 && PERF.pr<PERF.max){ if(++PERF.good>=6){ PERF.pr=Math.min(PERF.max,PERF.pr+0.25); PERF.good=0; renderer.setPixelRatio(PERF.pr); } } else PERF.good=0; }
 window.__perf=()=>({pr:PERF.pr,fps:PERF.fps,calls:renderer.info.render.calls,tris:renderer.info.render.triangles});
 const clock=new THREE.Clock(); const fwd=new THREE.Vector3(); let t=0, frameN=0;
+let RENDER=()=>renderer.render(scene,camera); const PRE=[];   // PRE = kroky těsně před vykreslením (js/fx.js), RENDER = vykreslení (s efekty, nebo bez)
 function frame(){
   const rawdt=clock.getDelta(), dt=Math.min(0.05, rawdt); t+=dt; frameN++; perfStep(rawdt); liveStep(t,dt);
   stepAnim(performance.now()); stepKeys(dt); stepFilm(performance.now()); controls.update();
@@ -1918,7 +1812,8 @@ function frame(){
   camera.near=Math.max(0.004, camD*0.02); camera.far=camD*6+5200; camera.updateProjectionMatrix();
   sky.position.copy(camera.position); stars.position.copy(camera.position);
   const W_=state.weather, k=1-Math.exp(-dt*1.8);
-  cur.snow+=(W_.snow-cur.snow)*k; cur.wind+=(W_.wind-cur.wind)*k; cur.fog+=(W_.fog-cur.fog)*k; cur.clouds+=(W_.clouds-cur.clouds)*k; cur.night+=(Math.max(state.night?1:0,nightAmt())-cur.night)*k;
+  const kw=1-Math.exp(-dt*0.85);      // počasí se prolíná pomaleji než den a noc
+  cur.snow+=(W_.snow-cur.snow)*kw; cur.wind+=(W_.wind-cur.wind)*kw; cur.fog+=(W_.fog-cur.fog)*kw; cur.clouds+=(W_.clouds-cur.clouds)*kw; cur.night+=(Math.max(state.night?1:0,nightAmt())-cur.night)*k;
   applyLook();
   auroraMat.uniforms.uTime.value=t;
   // sníh kolem kamery, velikost oblaku podle přiblížení
@@ -1932,7 +1827,7 @@ function frame(){
   snowGeo.attributes.position.needsUpdate=true;
   snow.material.size=(0.17+cur.wind*0.06)*sc;
   for(const e of eggs){ const v=camera.position.distanceTo(e.g.position)<e.max; e.g.visible=v; if(v&&e.anim) e.anim(t); }
-  renderer.render(scene, camera);
+  for(const f of PRE) f(t,dt); RENDER();
   updateLabels(); updateProbe(); if(frameN%15===0) updateSound(); if(frameN%20===0){ updateLOD(); treeLOD(); } updateSmoke(t); if(frameN%10===0) updateScale();
   requestAnimationFrame(frame);
 }
@@ -1981,11 +1876,11 @@ const panel=el('section',{id:'dmPanel',class:'glass hidden'},`
   <div class="row"><span>Denní doba</span><input type="range" id="dmHour" min="0" max="24" step="0.25" style="flex:1;min-width:90px"><span id="dmHourT" style="min-width:44px;text-align:right"></span><label class="btn" style="white-space:nowrap"><input type="checkbox" id="dmClock" style="margin-right:6px">čas plyne</label></div>
   <div class="row"><button class="btn" id="dmNext">Další den ▸</button><button class="btn" id="dmReroll">Přehodit předpověď</button><button class="btn" id="dmDay0">Den 1</button></div>
   <h3>Družina</h3>
-  <div class="row"><button class="btn" id="dmPlace">📍 Umístit klepnutím</button><button class="btn" id="dmGo">Najít</button><button class="btn" id="dmHere">Do vybraného místa</button><button class="btn" id="dmClear">✕ Odebrat z mapy</button></div>
+  <div class="row"><button class="btn" id="dmPlace" data-ic="pin">Umístit klepnutím</button><button class="btn" id="dmGo">Najít</button><button class="btn" id="dmHere">Do vybraného místa</button><button class="btn" id="dmClear" data-ic="x">Odebrat z mapy</button></div>
   <div class="note" id="dmRange"></div>
-  <div class="row"><button class="btn" id="dmTravel">🥾 Cestovat po změřené trase</button></div>
+  <div class="row"><button class="btn" id="dmTravel" data-ic="boot">Cestovat po změřené trase</button></div>
   <h3>Náhodné setkání <span class="note">(homebrew)</span></h3>
-  <div class="row"><button class="btn" id="dmEncBtn">🎲 Hodit u družiny / ve středu pohledu</button></div>
+  <div class="row"><button class="btn" id="dmEncBtn" data-ic="die">Hodit u družiny / ve středu pohledu</button></div>
   <div id="dmEnc"></div>
   <h3>Deník výpravy</h3>
   <div id="dmJ"></div>
@@ -1995,12 +1890,12 @@ const panel=el('section',{id:'dmPanel',class:'glass hidden'},`
   <div class="row" id="dmViews"></div>
   <div class="row"><input type="text" id="dmVin" placeholder="Název pohledu…"><button class="btn" id="dmVadd">Uložit</button></div>
   <h3>Nástroje</h3>
-  <div class="row"><button class="btn" id="dmShot">📷 Snímek mapy</button><button class="btn" id="dmPlayer">Režim pro hráče</button><button class="btn" id="dmMiniBtn">Minimapa</button></div>
+  <div class="row"><button class="btn" id="dmShot" data-ic="cam">Snímek mapy</button><button class="btn" id="dmPlayer">Režim pro hráče</button><button class="btn" id="dmMiniBtn">Minimapa</button></div>
   <div class="row"><span>Hlasitost</span><input type="range" id="dmVol" min="0" max="1" step="0.05" style="flex:1"><label style="display:flex;gap:4px;align-items:center"><input type="checkbox" id="dmAuto"> hudba místa sama</label></div>
   <div class="row"><button class="btn" id="dmExp">Záloha zápisků (.json)</button><label class="btn">Obnovit<input type="file" id="dmImp" accept="application/json,.json" hidden></label></div>
   <div class="note">Zápisky, deník a pohledy se ukládají jen v tomto prohlížeči. MP3 a obrázky k místům také a do zálohy se nepřidávají.</div>`);
 document.body.appendChild(panel);
-const dmBtn=el('button',{class:'btn',id:'btnDM'},'🎒 DM'); $('btnFilm').after(dmBtn);
+const dmBtn=el('button',{class:'btn',id:'btnDM','data-ic':'pack'},'DM'); $('btnFilm').after(dmBtn);
 dmBtn.onclick=()=>{ panel.classList.toggle('hidden'); dmBtn.classList.toggle('on',!panel.classList.contains('hidden')); };
 function drawCal(){ $('dmDate').textContent=dateStr(DM.day); $('dmDayN').textContent=' · den výpravy '+(DM.day+1);
   $('dmFc').innerHTML=DM.forecast.map((r,i)=>{ const w=wxByRoll(r); return `<span title="d20: ${r}"><b>${i?'+'+(i+1)+' d':'zítra'}</b>${esc(w.name)}</span>`; }).join('');
@@ -2035,7 +1930,7 @@ $('dmHere').onclick=()=>{ if(curPlace&&!$('info').classList.contains('hidden')) 
 
 // ---------------------------------------------------------------- cesta po změřené trase: den po dni podle předpovědi
 let trav=null;
-$('dmTravel').onclick=()=>{ if(!mRoute||!mRoute.pts||mRoute.pts.length<2){ $('dmRange').innerHTML='Nejdřív zapni <b>📏 Měřit</b> a vyber dvě města – pak tudy družina půjde.'; return; }
+$('dmTravel').onclick=()=>{ if(!mRoute||!mRoute.pts||mRoute.pts.length<2){ $('dmRange').innerHTML='Nejdřív zapni <b>Měřit</b> a vyber dvě města – pak tudy družina půjde.'; return; }
   const pts=mRoute.pts, seg=[]; let tot=0; for(let i=1;i<pts.length;i++){ const L=Math.hypot(pts[i][0]-pts[i-1][0],pts[i][1]-pts[i-1][1]); seg.push(L); tot+=L; }
   const at=(d)=>{ let i=0; while(i<seg.length-1&&d>seg[i]){ d-=seg[i]; i++; } const f=seg[i]?Math.min(1,d/seg[i]):0; return [pts[i][0]+(pts[i+1][0]-pts[i][0])*f, pts[i][1]+(pts[i+1][1]-pts[i][1])*f]; };
   logJ('Výprava: '+mA.name+' → '+mB.name+' ('+Math.round(tot)+' mil).'); let done=0, days=0; const stops=[0];
@@ -2060,7 +1955,7 @@ $('dmEncBtn').onclick=()=>{ const x=DM.party?DM.party.x:controls.target.x, z=DM.
 function drawViews(){ const v=$('dmViews'); v.innerHTML=DM.views.length?'':'<span class="note">Žádný uložený pohled.</span>'; DM.views.forEach((w,i)=>{ const b=el('button',{class:'btn'},esc(w.n)+' <span style="opacity:.6">×</span>'); b.onclick=(e)=>{ if(e.target.tagName==='SPAN'){ DM.views.splice(i,1); dmSave(); drawViews(); } else flyTo(new THREE.Vector3(...w.p), new THREE.Vector3(...w.t)); }; v.appendChild(b); }); }
 $('dmVadd').onclick=()=>{ const n=$('dmVin').value.trim()||('Pohled '+(DM.views.length+1)); DM.views.push({n,p:camera.position.toArray().map(v=>+v.toFixed(3)),t:controls.target.toArray().map(v=>+v.toFixed(3))}); $('dmVin').value=''; dmSave(); drawViews(); };
 $('dmVin').addEventListener('keydown',e=>{ if(e.key==='Enter') $('dmVadd').click(); e.stopPropagation(); });
-$('dmShot').onclick=()=>{ try{ renderer.render(scene,camera); renderer.domElement.toBlob(b=>{ if(b) dl(b,'desetimesti-'+dateStr(DM.day).replace(/[^\w]+/g,'-')+'.png'); },'image/png'); }catch(e){} };
+$('dmShot').onclick=()=>{ try{ RENDER(); renderer.domElement.toBlob(b=>{ if(b) dl(b,'desetimesti-'+dateStr(DM.day).replace(/[^\w]+/g,'-')+'.png'); },'image/png'); }catch(e){} };
 function applyPlayer(){ document.body.classList.toggle('player',DM.player); $('dmPlayer').classList.toggle('on',DM.player); }
 $('dmPlayer').onclick=()=>{ DM.player=!DM.player; dmSave(); applyPlayer(); };
 const locAudio=new Audio(); locAudio.loop=true;
@@ -2071,8 +1966,8 @@ $('dmImp').onchange=async e=>{ const f=e.target.files[0]; if(!f) return; try{ co
 
 // ---------------------------------------------------------------- zápisky a vlastní média ke každému místu (karta místa)
 const box=el('div',{id:'dmBox'},`<textarea id="dmNote" placeholder="Zápisky DM k tomuto místu (NPC, tajemství, co se tu stalo)…"></textarea>
-  <div class="row"><label class="btn">♪ MP3<input type="file" id="dmMp3" accept="audio/*" hidden></label><button class="btn" id="dmPlay" style="display:none">▶ Přehrát</button><button class="btn" id="dmMp3Del" style="display:none">×</button>
-  <label class="btn">🖼 Obrázek<input type="file" id="dmImg" accept="image/*" multiple hidden></label><span class="note" id="dmSaved"></span></div><div id="dmImgs"></div>`);
+  <div class="row"><label class="btn" data-ic="note">MP3<input type="file" id="dmMp3" accept="audio/*" hidden></label><button class="btn" id="dmPlay" style="display:none">▶ Přehrát</button><button class="btn" id="dmMp3Del" style="display:none">×</button>
+  <label class="btn" data-ic="img">Obrázek<input type="file" id="dmImg" accept="image/*" multiple hidden></label><span class="note" id="dmSaved"></span></div><div id="dmImgs"></div>`);
 $('info').appendChild(box);
 const big=el('div',{id:'dmBig'},'<img alt="">'); document.body.appendChild(big); big.onclick=()=>{ big.style.display='none'; };
 let noteKey=null, noteT=0;
@@ -2207,82 +2102,10 @@ function treeLOD(){ const f=camD<320?1:camD<650?0.55:0.32; if(f===TREEM_F[0]) re
     LIVE.push((t)=>{ const vis=camD<40 && SEASON.sled, s=clamp(camD*0.012,0.02,0.22)/M.dy; for(const h of sl){ h.m.visible=vis; if(!vis) continue; const [x,z,a]=at(h.P,h.ph+t*0.12); if(!inLake(x,z)){ h.m.visible=false; continue; } h.m.position.set(x,ICE_Y+0.002,z); h.m.rotation.y=a; h.m.scale.setScalar(s); } }); }); }
 
 // ================================================================ Deník družiny: stopa výpravy, zastávky s kartami, písnička k plavbě
-const DIARY_SHIP=`3. ledna
-Vypluli jsme z Hlubiny. Loď veze zásoby pro Desetiměstí: mouku, solené maso, sudy. Kapitán kašle do rukávu a prohlíží si na něm krev.
-
-Na palubě s námi jede druid. Starého druida, který by si s morem věděl rady, prý někdo zastrašil, až zalezl a mlčí. Stojí za tím temní druidi. Nevím, jestli k nim ten náš nepatří.
-
-5. ledna
-Prohledali jsme náklad. Mezi zásobami byla bedna, která tam neměla co dělat. Blechy nakažené morem. Někdo je zabalil a poslal lidem, kteří na severu i tak hladoví.
-
-Kapitán není jediný nemocný. Kašle víc lidí.
-
-Ray vzal sud rumu a vydrhl paluby, náklad i posádku. Pak zapálil vykuřovadlo a jednoho po druhém je vyudil jako šunky. Zek se mezitím zhulil s kormidelníkem.
-
-Sleduju toho druida. Jak jí, jak se dívá na vodu, jak mluví s Niri. Na nic jsem nepřišel. Katju jsem kdysi taky neprokoukl a stálo to Fenjiho a Truxe.
-
-7. ledna
-Mor ustupuje. Rum a kouř zabraly, nikdo další neonemocněl. Ray už plánuje, jakou medovinou to oslavíme.`;
-const DIARY_FIRE=`19. ledna, Fireshear
-Na palubě už nikdo nekašle krev. Mor jsme porazili.
-
-Město hoří. Přepadli ho ledoví obři, podle všeho jen pár hodin před námi. Jejich loď jsme ještě viděli mizet na obzoru. Je obrovská, jako by se ledovec vydal na moře.
-
-Jednu pohromu jsme zastavili a druhá nás předběhla. Oslava s medovinou se odkládá.
-
-Na břeh
-Vylodili jsme se, abychom zjistili, jestli se odsud dá vypravit karavana. Loďkou nás vezl první důstojník. Šla s námi půlskřetice Bilgir, takže nás bylo pět. Nad městem ležela hustá mlha, mrzlo a dohlédli jsme sotva na padesát metrů. Krátkým vyloděním jsme se dostali ke strážní věži na molu a po molu dál. Ray ještě v přístavu rozdělával oheň, aby tam něco zůstalo hořet.
-
-Vlci
-Mezi hořícími domy vyběhl muž a za ním pět vlků a jeden obří vlk. Niri a Ray se je snažili přimět, ať to vzdají. Bilgir mezitím několik vlků rozsekala a já jsem jim taky přidal. S přírodou toho tihle vlci moc společného neměli. Pak se ozvalo další vytí. Rayovi a Niri se nakonec povedlo obřího vlka i zbytek odradit. Něco je ale žene sem a dál.
-
-Muže jsme zachránili a vyslechli. Garda Fireshearu přišla o pět set, šest set vojáků.
-
-Přístav
-V přístavu je hospoda plná žen a dětí. Vede ji starší paní, která má respekt. Několik žen chce vědět, jestli pustí jejich muže z dolů, dvojky, trojky, pětky a dalších. Slíbili jsme, že uvidíme.
-
-Dál přístavem samí mrtví vojáci. Rozdrcení, zašlápnutí, s rozbitou hrudí. Obři udeřili tvrdě.
-
-Horní město
-Z rozcestí jsme šli nahoru a narazili na trpasličí enklávu. Trpaslíci nad Fireshearem zlomili hůl a na obrněné saně nakládají všechno cenné. Zkoušeli jsme je přemluvit, ať zůstanou a pomůžou lidem. Poslali nás do háje.
-
-Dům drakorozené
-V domě, kde bydlela bílá drakorozená, házel nějaký muž do ohně dokumenty, ze kterých jsme se mohli leccos dozvědět. Zastavit bych ho mohl, jen bych na něj musel zaútočit. Nevím, kdo to je, ani jestli je to zloduch. Fireshear mi za rvačku s neznámým nestojí. Nechal jsem ho.
-
-Goliáši
-Na jihu města vykrádali banku goliáši z Losího kmene. Ray jim kázal, jestli je rozumné krást tolik. Rozhodli se to vyřešit soubojem svého nejlepšího válečníka s naším. Šel Zek. Nenápadně jsem mu podal lektvar rychlosti a Ray na něj seslal požehnání. Vyhrál, ale bylo to hodně těsné.
-
-Největší důl
-Obešli jsme největší důl. Dole stáli dva ledoví obři, žádní obyčejní: výborné zbroje, výborné zbraně. V kleci odnášeli trpaslíka. Prý jednoho z nejlepších kovářů Fireshearu, jednoho z mála na Faerûnu, kdo umí kovat mithril. Ohniví obři prý ledové porážejí právě kvalitou toho, co si ukovají, tak si ledoví shánějí vlastního kováře. Řekli jsme to trpaslíkům v enklávě. Nezajímá je to a na obry útočit nebudou. Pro nás to bylo moc velké sousto, nechali jsme je odejít.
-
-Hraničář
-Hlavní hraničář Fireshearu nám řekl, že vlky řídí zimní vlk. Magická bestie, přes několik obřích vlků ovládá celé smečky. Chvíli jsme ho stopovali a pak to vzdali. Za obry se vydal hraničář.
-
-Zpátky na loď
-Odsud karavanu nevypravíme. Město je zničené a mrtvých jsou stovky. Vrátili jsme se loďkou na loď a s kapitánem se dohodli, že poplujeme do Auckney a karavanu zkusíme vypravit odtamtud.
-
-Nemesis, snažím se být trpělivý. Ale seznam dlužníků roste.`;
-const TURGEN_STORY=`Dítě dvou nocí
-Turgen se narodil roku 1470 jako syn dvou velmi rozdílných rodičů. Otec Tamis je měňavec, zloděj a mocný mág, který zná tajemství sfér a Sigilu. Dnes slouží Chronosovi jako ochránce jeho bludiště. Matka Gatria je drowka a kněžka Eilistraee. Po otci zdědil Turgen schopnost měnit tvář, po matce temnozrak a drowí krev. Nepatří tak úplně do žádného světa.
-
-Trhov
-Vyrůstal v Trhově, městě, kde se všechno kupuje a krade. Měl dva nejlepší přátele: chytrého hobita Fenjiho a mlčenlivého trpaslíka Truxe. Všichni tři kradli, protože v Trhově to bylo snadné a protože si mysleli, že jim svět patří.
-
-Svitek a kult Masky
-Jednou našli cestu do staré pevnosti a v ní svitek z dob Netherilu. Gatria ho chlapcům vzala, schovala a zakázala jim o něm mluvit. Trhov ale šeptá. Brzy se jim ozvala Katja, vůdkyně kultu Masky, a pozvala je mezi sebe. Turgen se stal knězem Masky a s přáteli plnil jeden úkol za druhým, každý temnější než ten předchozí. Poslední zkouška byla past. Katja je zradila, Fenji a Trux zemřeli a Turgen utekl jen s holým životem.
-
-Přísaha
-Našli ho druidi ze Smaragdové enklávy, napůl mrtvého. Matka mezitím odešla se svitkem na sever, aby ho ochránila. Turgen pak v noci poklekl a přísahal službu Nemesis, bohyni pomsty: jednou se vrátí a Katja zaplatí. Nejdřív ale musí nabrat sílu a znalosti. Proto se vydal do světa.
-
-Družina
-V Hlubině se seznámil s paladinem Rayem, goliášem Zekem a elfskou druidkou Niri. V Goldenfields spolu odhalili spiknutí Zhentarimu, odrazili invazi skřetů a zachránili enta. Za odměnu dostali semena vlastních stromů. Turgen, který se dřív vyznal jen ve stínech a maskách, se tu poprvé přiblížil k ochraně přírody.
-
-Plavba na sever
-Z Hlubiny vypluli lodí se zásobami pro Desetiměstí. Na palubě propukl mor. Někdo do nákladu podstrčil bednu s nakaženými blechami a za vším stáli temní druidi. Ray zachránil posádku rumem a vykuřovadlem a Zek se mezitím zhulil s kormidelníkem. Turgen podezíral druida na lodi, jestli to není jejich člověk. V Katjině případě kdysi zradu přehlédl a podruhé už nechce. Mor porazili, ale když dopluli do Fireshearu, město hořelo. Pár hodin před nimi ho napadli ledoví obři a na obzoru ještě viděli odplouvat jejich obrovskou loď.
-
-Fireshear
-Družina se s půlskřeticí Bilgir vylodila v mlze, aby zjistila, jestli se z Fireshearu dá vypravit karavana. Zachránila muže pronásledovaného vlky, slíbila ženám v přístavu, že se poptá po jejich mužích v dolech, a viděla, jak trpaslíci balí a odjíždějí. Zek porazil v souboji nejlepšího válečníka goliášů, kteří vykrádali banku. Turgen nechal být muže, který pálil dokumenty v domě bílé drakorozené. U největšího dolu družina viděla dva ledové obry odnášet v kleci trpasličího kováře, který umí kovat mithril. Vlky podle hlavního hraničáře řídí zimní vlk. Karavana se odtud vypravit nedala, a tak se družina vrátila na loď a zamířila do Auckney.`;
-{ const W=byId['waterdeep'], G=byId['goldenfields'], F=byId['fireshear'];
+// Texty deníku, zastávky, postavy a otevřené otázky jsou v data/diary.json (nový zápis = nová položka ve "stops").
+const DIARY = await fetch('data/diary.json').then(r=>r.ok?r.json():null).catch(()=>null);
+let DIARYX=null;
+if(DIARY){ const W=byId['waterdeep'], G=byId['goldenfields'], F=byId['fireshear'];
   // trasa: Hlubina → Goldenfields → Hlubina → po moři na sever → Fireshear
   const land=[[W.x,W.z],[W.x+10,W.z-22],[W.x+20,W.z-50],[G.x-4,G.z+24],[G.x,G.z]];
   const sea=[[W.x-2,W.z],[W.x-12,W.z-4]]; for(let z=W.z-20; z>F.z+14; z-=14) sea.push([coastX(z)-9-3*Math.sin(z*0.04), z]); sea.push([F.x-7,F.z+6],[F.x-1.5,F.z]);
@@ -2290,65 +2113,13 @@ Družina se s půlskřeticí Bilgir vylodila v mlze, aby zjistila, jestli se z F
   const dots=[...dense(land,2.2),...dense(sea,2.6)], pos=new Float32Array(dots.length*3); dots.forEach((p,i)=>{ pos[i*3]=p[0]; pos[i*3+1]=Math.max(ground(p[0],p[1]),0)+0.18; pos[i*3+2]=p[1]; });
   const tg=new THREE.BufferGeometry(); tg.setAttribute('position',new THREE.BufferAttribute(pos,3));
   const trail=new THREE.Points(tg,new THREE.PointsMaterial({color:0xf2c14e,size:HQ?4.5:3.5,sizeAttenuation:false,transparent:true,opacity:0.95,depthWrite:false,fog:false})); trail.frustumCulled=false; trail.renderOrder=5; scene.add(trail);
-  const seaMid=sea[Math.floor(sea.length*0.55)];
-  const mid=land[2];
-  const STOPS=[
-    {n:'①',t:'Hlubina – verbování',sub:'Turgenův deník · 3. 12.',x:W.x+0.9,z:W.z-1.3,dy:2.6,d:9,
-     txt:"3. prosince, Hlubina\nRáno u lady Remallie Haventree. Harfeníci hledají lidi na sever a vybrali si nás čtyři: paladina Raye, goliáše Zeka, druidku Niriel, která si říká Niri, a mě.\n\nNejdřív ale Goldenfields. Schovává se tam Semile Southwille, který ze severu utekl. Máme ho najít a zjistit, co tam viděl."},
-    {n:'②',t:'Na cestě – karavana a noční návštěva',sub:'Turgenův deník · 4.–5. 12.',x:mid[0],z:mid[1],dy:1.2,d:9,
-     txt:"4. prosince\nCestou do Goldenfields jsme minuli karavanu. Vozy obyčejné, lidé kolem nich ne. Hlídali si náklad víc, než by kupci museli. Tipuju Zhentarim, ale jistý si nejsem.\n\nNoc na 5. prosince\nU tábora se objevil drow. Nikdo ho neviděl přicházet. Nepředstavil se, ale časem jsme zjistili, že to byl nejspíš Elis Dewin, majitel krčmy Crawling Spider v Hlubině. Co dělal v noci na cestě, neřekl, a odešel dřív, než jsem se stihl zeptat podruhé.\n\nMěl s sebou celkem velkou partu divných lidí."},
-    {n:'③',t:'Goldenfields – spiknutí a bitva',sub:'Turgenův deník · 5.–8. 12.',x:G.x,z:G.z,dy:1.6,d:7,
-     txt:"5. prosince, Goldenfields\nHned u brány jsme každý dostali semeno vlastního stromu. Nevím, co s ním, ale nosím ho u sebe.\n\nSemila Southwilla jsme našli. Pověděl nám, co se na severu děje, a dal nám mapu Severu a Desetiměstí.\n\nHorší zpráva: do Goldenfields se někdo dostal zevnitř, nejspíš Zhentarim. Šli jsme s tím za opatem Ellardinem Darovikem. Vyslechl nás a neudělal nic. Jeho zástupkyně Zi Liang nás brala vážně.\n\n6. prosince\nZaútočili skřeti. Obranu vedla Zi Liang, opat do toho nemluvil.\n\nPomohl nám Lifferlas, zdejší ent. Stáhl na sebe ty největší, co s sebou skřeti přivedli, a držel je, dokud jsme si neporadili se zbytkem. Bez něj bychom to měli o dost těžší.\n\nGoldenfields stojí. Poprvé mi došlo, že chránit něco, co roste, není o tolik jiné než hlídat záda přátelům.\n\nHobit Oren Yogilvy o nás složil píseň.\n\n8. prosince\nNávrat do Hlubiny."},
-    {n:'④',t:'Hlubina – zimní učení',sub:'Turgenův deník · 8. 12. – 3. 1.',x:W.x+0.9,z:W.z-1.3,dy:2.6,d:9,cls:'below',
-     txt:"8. prosince\nZpátky v Hlubině. Remallia dostala, co chtěla, a my máme čas do konce měsíce.\n\nProsinec\nKaždý se učí po svém. Niri medituje. Ray slouží ve Městě mrtvých. Zek trénuje. Mě si vzal Haldric, zrzavý půlelf, a honí mě městem po střechách a kanalizací. Střechy mi jdou líp.\n\n29. prosince\nDýchánek u Remallie. Zprávy ze severu jsou horší než před měsícem. Vyrážíme hned po svátcích.\n\n30. prosince\nOslava Nového roku.\n\n3. ledna\nNalodili jsme se. Loď veze zásoby pro Desetiměstí."},
-    {n:'⑤',t:'Cesta do Fireshearu – mor na lodi',sub:'Turgenův deník · 3.–7. 1. · s písní',x:seaMid[0],z:seaMid[1],dy:1.2,d:9,txt:DIARY_SHIP,audio:'audio/cesta-na-lodi.mp3'},
-    {n:'⑥',t:'Fireshear v plamenech',sub:'Turgenův deník · 19. 1.',x:F.x,z:F.z,dy:1.6,d:8,txt:DIARY_FIRE} ];
-  // karta deníku: papír, data jako nadpisy, ilustrace, kdo tu byl, listování a přehrání celé výpravy
-  const WHO=[['Remallia Haventree – agentka Harfeníků, zadala úkol','Ray – paladin Silvana','Zek – goliáš, válečník','Niriel „Niri“ – elfka, druidka','Turgen – měňavec, pisatel deníku'],
-    ['Neznámá karavana – možná Zhentarim','Drow, nejspíš Elis Dewin – majitel krčmy Crawling Spider','Jeho početná parta'],
-    ['Semile Southwille – uprchlík ze severu, dal družině mapu','Ellardin Darovik – opat, varování nedbal','Zi Liang – jeho zástupkyně, vedla obranu','Lifferlas – ent, probuzený strom','Oren Yogilvy – hobit, složil o družině píseň'],
-    ['Haldric „zrzek“ – půlelf, Turgenův učitel','Remallia Haventree – zprávy ze severu'],
-    ['Kapitán – nemocný morem','Druid na palubě – nejasné, ke komu patří','Kormidelník – Zekův společník u vykuřovadla'],
-    ['Bilgir – půlskřetice, šla s námi na břeh','První důstojník – převezl nás loďkou','Muž pronásledovaný vlky – zachránili jsme ho','Starší hostinská – hospoda plná žen a dětí','Trpaslíci z enklávy – odjíždějí, pomoct nechtějí','Muž v domě bílé drakorozené – pálil dokumenty','Goliáši z Losího kmene – vykrádali banku','Trpasličí kovář – odvlečen ledovými obry','Hlavní hraničář Fireshearu','Ledoví obři – vyplenili město','Zimní vlk – řídí vlčí smečky']];
-  STOPS.forEach((s,i)=>{ s.i=i; s.who=WHO[i]; s.img='diary/'+(i+1)+'.jpg'; });
-  const QUEST={t:'Otevřené otázky',sub:'Deník družiny · nitky, které ještě nikdo nerozpletl',list:[
-    'Kdo poslal na sever bednu s morovými blechami?','Kdo jsou temní druidi a co na severu chtějí?','Kde je starý druid, kterého zastrašili, až zalezl a mlčí?','Patří druid z lodi k temným druidům, nebo je to jen spolucestující?',
-    'Co dělal drow – nejspíš Elis Dewin – v noci na cestě do Goldenfields a kdo byli lidé s ním?','Patřila karavana ze 4. prosince k Zhentarimu?','Proč ledoví obři přepadli Fireshear a kam jejich loď odplula?','Kam ledoví obři odnesli trpasličího kováře a co mu chtějí dát kovat?','Kdo je muž, který pálil dokumenty v domě bílé drakorozené, a co v nich stálo?','Pustí muže z dolů za jejich ženami v přístavu?','Kde se skrývá zimní vlk?','Dohnal hraničář obry?','Co všechno je na mapě Severu od Semila Southwilla?',
-    'Kam na sever odešla Gatria se svitkem z Netherilu?','Kde je Katja?']};
-  const WIKI='https://forgottenrealms.fandom.com/wiki/';
-  const NPCS=[['Hlubina',[
-      ['Remallia Haventree','Hlubina, její sídlo · 3. a 29. 12.','Agentka Harfeníků. Naverbovala družinu kvůli dění na severu a poslala ji do Goldenfields za Semilem. Na dýchánku 29. 12. předala zprávy ze severu.','Remallia_Haventree'],
-      ['Haldric „zrzek“','Hlubina · prosinec','Zrzavý půlelf. Turgen u něj byl celý prosinec ve službě a učil se pohyb městem po střechách a kanalizací.',null]]],
-    ['Cesta do Goldenfields',[
-      ['Elis Dewin (nejspíš)','U nočního tábora · noc na 5. 12.','Drow, který se objevil u tábora a nepředstavil se. Časem vyšlo najevo, že jde asi o majitele hlubinské krčmy Crawling Spider. Měl s sebou celkem velkou partu divných lidí.','Crawling_Spider','krčma Crawling Spider'],
-      ['Lidé od karavany','Na cestě · 4. 12.','Podivná skupina s karavanou. Hlídali si náklad víc, než by kupci museli. Možná Zhentarim.',null]]],
-    ['Goldenfields',[
-      ['Semile Southwille','Goldenfields · 5. 12.','Uprchl ze severu a schovával se tu. Pověděl družině, co se na severu děje, a dal jí mapu Severu a Desetiměstí.',null],
-      ['Ellardin Darovik','Goldenfields, opatství Harvesthome · 5.–6. 12.','Opat. Varování před infiltrací vyslechl a neudělal nic.','Ellardin_Darovik'],
-      ['Zi Liang','Goldenfields · 5.–6. 12.','Opatova zástupkyně, původem z východu. Brala družinu vážně a 6. 12. vedla celou obranu.','Zi_Liang'],
-      ['Lifferlas','Goldenfields · 6. 12.','Ent, probuzený strom. V bitvě na sebe stáhl největší nepřátele a držel je.','Lifferlas'],
-      ['Oren Yogilvy','Goldenfields · po bitvě','Hobit a muzikant. Složil o družině píseň.','Oren_Yogilvy']]],
-    ['Plavba na sever',[
-      ['Kapitán','Loď z Hlubiny · 3.–19. 1.','Nemocný morem, kašlal krev už při vyplutí.',null],
-      ['Druid na palubě','Loď z Hlubiny · 3.–19. 1.','Spolucestující. Turgen ho sledoval kvůli temným druidům, ale na nic nepřišel.',null],
-      ['Kormidelník','Loď z Hlubiny · 5. 1.','Zek se s ním zhulil u vykuřovadla.',null],
-      ['První důstojník','Loď z Hlubiny · 19. 1.','Převezl družinu loďkou na břeh do Fireshearu a zpátky.',null]]],
-    ['Fireshear',[
-      ['Bilgir','Fireshear · 19. 1.','Půlskřetice z lodi. Šla s družinou na břeh a v boji s vlky jich několik rozsekala.',null],
-      ['Zachráněný muž','Fireshear, mezi hořícími domy · 19. 1.','Utíkal před pěti vlky a obřím vlkem. Řekl družině, že garda přišla o pět set, šest set vojáků.',null],
-      ['Starší hostinská','Fireshear, hospoda v přístavu · 19. 1.','Vede hospodu plnou žen a dětí. Má respekt. Ženy tam chtějí vědět, jestli pustí jejich muže z dolů.',null],
-      ['Trpaslíci z enklávy','Fireshear, horní město · 19. 1.','Nakládají cennosti na obrněné saně a odjíždějí. Pomoct městu ani jít po obrech nechtějí.',null],
-      ['Muž v domě bílé drakorozené','Fireshear · 19. 1.','Házel do ohně dokumenty. Turgen ho nechal být.',null],
-      ['Goliáši z Losího kmene','Fireshear, jih města · 19. 1.','Vykrádali banku. Jejich nejlepší válečník prohrál souboj se Zekem.',null],
-      ['Trpasličí kovář','Fireshear, největší důl · 19. 1.','Jeden z nejlepších kovářů Fireshearu, umí kovat mithril. Dva ledoví obři ho odnášeli v kleci.',null],
-      ['Hlavní hraničář Fireshearu','Fireshear · 19. 1.','Řekl družině o zimním vlkovi. Vydal se za obry.',null],
-      ['Zimní vlk','Okolí Fireshearu','Magická bestie. Přes obří vlky ovládá vlčí smečky. Družina ho zatím neviděla.','Winter_wolf']]],
-    ['Z Turgenovy minulosti',[
-      ['Katja','Trhov','Vůdkyně kultu Masky. Vlákala Turgena a jeho přátele do pasti a zradila je.',null],
-      ['Fenji a Trux','Trhov','Hobit a trpaslík, Turgenovi nejlepší přátelé. Zemřeli při Katjině zradě.',null],
-      ['Gatria','Trhov, pak sever','Turgenova matka, drowka a kněžka Eilistraee. Odešla na sever se svitkem z Netherilu.',null],
-      ['Tamis','Sigil','Turgenův otec, měňavec, zloděj a mág. Dnes slouží Chronosovi jako ochránce jeho bludiště.',null]]]];
-  const NPC={t:'Postavy, které jsme potkali',sub:'Deník družiny · kde to bylo a co o nich víme',html:NPCS.map(([g,L])=>'<h4>'+g+'</h4>'+L.map(([n,w,d,u,ul])=>'<p><b>'+n+'</b><br><span class="dwhere">'+w+'</span><br>'+d+(u?' <a href="'+WIKI+u+'" target="_blank" rel="noopener">'+(ul?'Wiki: '+ul:'Profil na wiki')+' ↗</a>':'')+'</p>').join('')).join('')};
+  const ROUTES={land,sea}, rlen=(R)=>{ const A=[0]; for(let i=1;i<R.length;i++) A.push(A[i-1]+Math.hypot(R[i][0]-R[i-1][0],R[i][1]-R[i-1][1])); return A; }, RL={land:rlen(land),sea:rlen(sea)};
+  const routeAt=(name,f)=>{ const R=ROUTES[name], A=RL[name], d=clamp(f,0,1)*A[A.length-1]; let i=1; while(i<A.length-1&&A[i]<d) i++; const k=(d-A[i-1])/Math.max(1e-6,A[i]-A[i-1]); return [R[i-1][0]+(R[i][0]-R[i-1][0])*k, R[i-1][1]+(R[i][1]-R[i-1][1])*k]; };
+  const posOf=(q)=>{ let p; if(q.place&&byId[q.place]) p=[byId[q.place].x,byId[q.place].z]; else if(q.route&&ROUTES[q.route]) p=(q.i!=null)?ROUTES[q.route][q.i].slice():routeAt(q.route,q.f||0); else p=[q.x||0,q.z||0]; return [p[0]+(q.dx||0),p[1]+(q.dz||0)]; };
+  const STOPS=DIARY.stops.map((s,i)=>{ const p=posOf(s.pos); return {n:s.n,t:s.title,sub:s.sub,x:p[0],z:p[1],dy:s.labelDy??1.6,d:s.camDist??9,cls:s.cls,txt:s.text,audio:s.audio,i,who:s.who,img:s.image,days:s.days}; });
+  const QUEST={t:DIARY.questionsCard.title,sub:DIARY.questionsCard.sub,list:DIARY.questions.map(q=>q.text)};
+  const WIKI=DIARY.wikiBase, NPCS=DIARY.npcs.map(g=>[g.group,g.list.map(n=>[n.name,n.where,n.desc,n.wiki,n.wikiLabel])]);
+  const NPC={t:DIARY.npcsCard.title,sub:DIARY.npcsCard.sub,html:NPCS.map(([g,L])=>'<h4>'+g+'</h4>'+L.map(([n,w,d,u,ul])=>'<p><b>'+n+'</b><br><span class="dwhere">'+w+'</span><br>'+d+(u?' <a href="'+WIKI+u+'" target="_blank" rel="noopener">'+(ul?'Wiki: '+ul:'Profil na wiki')+' ↗</a>':'')+'</p>').join('')).join('')};
   const st=document.createElement('style'); st.textContent=`.lbl.diary{font:700 13px/1 Inter,system-ui,sans-serif;color:#2a1c05;background:#f2c14e;border-radius:999px;padding:5px 10px;box-shadow:0 2px 8px rgba(0,0,0,.5);text-shadow:none;cursor:pointer;pointer-events:auto;white-space:nowrap} body.nodiary .lbl.diary{display:none!important} .lbl.diary.below{margin-top:30px}
   #info.diary{background:linear-gradient(180deg,#f4e8cb,#e7d5ab)!important;color:#2b2013!important;border:1px solid #b89b62!important;box-shadow:0 10px 34px rgba(0,0,0,.55),inset 0 0 40px rgba(120,84,30,.18)!important}
   #info.diary #infoName{color:#3a2408!important;font-family:"Cormorant Garamond",Georgia,serif} #info.diary #infoSub{color:#8a5a14!important} #info.diary #infoClose{color:#3a2408!important;background:rgba(90,60,20,.12)!important} #info.diary #dmBox{display:none!important}
@@ -2368,7 +2139,7 @@ Družina se s půlskřeticí Bilgir vylodila v mlze, aby zjistila, jestli se z F
   canvas.addEventListener('pointerdown',()=>stopTour());
   const esc=t=>t.replace(/&/g,'&amp;').replace(/</g,'&lt;');
   const fmt=t=>t.split('\n\n').map(b=>{ const L=b.split('\n'), h=L[0]; if(h.length<48 && !/[.!?…]$/.test(h) && (L.length>1 || /^\d|^Noc|^Prosinec/.test(h))) return '<h4>'+esc(h)+'</h4>'+(L.length>1?'<p>'+esc(L.slice(1).join(' '))+'</p>':''); return '<p>'+esc(b)+'</p>'; }).join('');
-  const TURGEN={t:'Turgenův příběh',sub:'Měňavec z Trhova · kněz Masky, dnes služebník Nemesis · s písní Stín Trhova',txt:TURGEN_STORY,audio:'audio/stin-trhova.mp3'};
+  const TURGEN={t:DIARY.story.title,sub:DIARY.story.sub,txt:DIARY.story.text,audio:DIARY.story.audio};
   const open=(s,fly)=>{ showNote(s.t,s.sub,''); $('info').classList.add('diary'); cur=s;
     $('infoDesc').innerHTML=(s.html?s.html:s.list?'<ul>'+s.list.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>':fmt(s.txt))+(s.who?'<h4>Kdo tu byl</h4><ul>'+s.who.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>':''); $('infoDesc').scrollTop=0;
     if(s.img){ img.src=s.img; img.style.display='block'; }
@@ -2378,11 +2149,11 @@ Družina se s půlskřeticí Bilgir vylodila v mlze, aby zjistila, jestli se z F
   $('dPrev').onclick=()=>{ stopTour(); if(cur&&cur.i>0) open(STOPS[cur.i-1],true); }; $('dNext').onclick=()=>{ stopTour(); if(cur&&cur.i<STOPS.length-1) open(STOPS[cur.i+1],true); };
   // přehrání výpravy: kamera projde zastávky jednu po druhé, k tomu hraje píseň z plavby
   const step=i=>{ open(STOPS[i],true); $('dPlay').textContent='⏸'; tour=setTimeout(()=>{ if(i<STOPS.length-1) step(i+1); else { stopTour(); aud.pause(); } },17000); };
-  const play=from=>{ stopTour(); tour=1; aud.src='audio/cesta-na-lodi.mp3'; aud.volume=(DM.vol??0.8)*0.6; aud.play().catch(()=>{}); step(from); };
+  const play=from=>{ stopTour(); tour=1; aud.src=DIARY.playAudio; aud.volume=(DM.vol??0.8)*0.6; aud.play().catch(()=>{}); step(from); };
   $('dPlay').onclick=()=>{ if(tour){ stopTour(); aud.pause(); } else play(cur&&cur.i!=null&&cur.i<STOPS.length-1?cur.i:0); };
   for(const s of STOPS) addLabel(s.n+' '+s.t.split(' – ')[0], s.x,s.z,s.dy,'diary'+(s.cls?' '+s.cls:''),{y:Math.max(ground(s.x,s.z),0),click:()=>{ stopTour(); open(s,false); }});
   // volba v horní liště
-  const sel=el('select',{class:'btn',id:'diarySel','aria-label':'Deník družiny'}); sel.innerHTML='<option value="">📖 Deník…</option><option value="play">▶ Přehrát výpravu</option>'+STOPS.map((s,i)=>`<option value="${i}">${s.n} ${s.t}</option>`).join('')+'<option value="npc">Postavy (NPC)</option><option value="q">Otevřené otázky</option><option value="tu">Turgenův příběh ♪</option><option value="all">Celá trasa</option><option value="tg">Skrýt / zobrazit stopu</option>'; $('places').before(sel);
+  const sel=el('select',{class:'btn',id:'diarySel','aria-label':'Deník družiny'}); sel.innerHTML='<option value="">Deník…</option><option value="play">▶ Přehrát výpravu</option>'+STOPS.map((s,i)=>`<option value="${i}">${s.n} ${s.t}</option>`).join('')+'<option value="npc">Postavy (NPC)</option><option value="q">Otevřené otázky</option><option value="tu">Turgenův příběh ♪</option><option value="all">Celá trasa</option><option value="tg">Skrýt / zobrazit stopu</option>'; $('places').before(sel);
   const setVis=v=>{ DM.diaryOff=!v; trail.visible=v; document.body.classList.toggle('nodiary',!v); for(const g of dGroups) g.userData.off=!v; }; const dGroups=[];
   sel.onchange=()=>{ const v=sel.value; sel.value=''; if(v==='tg'){ setVis(!!DM.diaryOff); dmSave(); return; } if(DM.diaryOff){ setVis(true); dmSave(); } stopTour();
     if(v==='play'){ play(0); } else if(v==='npc'){ open(NPC,false); } else if(v==='q'){ open(QUEST,false); } else if(v==='tu'){ open(TURGEN,false); } else if(v==='all'){ closeInfo(); const cx=(W.x+F.x)/2, cz=(W.z+F.z)/2; flyTo(new THREE.Vector3(cx,HQ?760:980,cz+330), new THREE.Vector3(cx,0,cz), 1800); } else if(v!=='') open(STOPS[+v],true); };
@@ -2405,6 +2176,7 @@ Družina se s půlskřeticí Bilgir vylodila v mlze, aby zjistila, jestli se z F
     const gs=ship(0xd9ecf7,0x9fc4dd); { const ix=shipGroups.indexOf(gs); if(ix>=0) shipGroups.splice(ix,1); }   // ledová loď obrů zůstává ledová (nemění se na běžný model lodi)
     egg(gs,F.x-8,F.z+6,1,500,(t)=>{ const k=(t*0.04)%1, x=F.x-8-k*36, z=F.z+6+k*10; if(ground(x,z)>0.01){ gs.visible=false; return; } gs.position.set(x,Math.sin(t*0.6)*0.05,z); gs.rotation.y=Math.atan2(-36,10); gs.scale.setScalar(clamp(camD*0.05,1.2,7)); }); }
   if(DM.diaryOff) setVis(false);
+  DIARYX={STOPS,ROUTES,RL,routeAt,posOf,open,trail,setVis,stopTour,QUEST,get cur(){return cur;}};
 }
 
 // ================================================================ rozložení: panely se nepřekrývají (počítač i telefon)
@@ -2433,7 +2205,22 @@ for(const ev of ['gesturestart','gesturechange','gestureend']) document.addEvent
 {
   document.addEventListener('touchmove',e=>{ if(e.touches.length>1 && e.target.id!=='c' && !(e.target.closest&&e.target.closest('#m2view'))) e.preventDefault(); },{passive:false});
   const vv=window.visualViewport, mv=document.querySelector('meta[name=viewport]'); if(vv&&mv){ const fix=()=>{ if(vv.scale>1.02 && !/^(INPUT|TEXTAREA|SELECT)$/.test((document.activeElement||{}).tagName||'')){ const c=mv.content; mv.content=c+', minimum-scale=1'; setTimeout(()=>{ mv.content=c; },60); } }; vv.addEventListener('resize',fix); document.addEventListener('focusout',()=>setTimeout(fix,250)); } }
-window.__ready=true;
+// ================================================================ napojení modulů: js/fx.js (grafika) a js/campaign.js (časová osa, žetony, úkoly, kalkulačka)
+const CTX={ THREE, scene, camera, renderer, controls, canvas, sun, hemi, sky, skyUniforms, stars, snow, cur, state, LOOK, DM, dmSave, HQ, B, PERF,
+  ground, meshH, inLake, coastX, forestV, clamp, smooth, fbm, vnoise, mulberry, WEATHER, WXF, WXN, wxByRoll, d20, MONTHS, SEASONS, SEASON_OBJ,
+  TERRAIN:Object.assign(TERRAIN,{XS,ZS,HH,NX,NZ}), SEAX, LIVE, PRE, glows, winMat, flyTo, addLabel, labels, byId, ALL, $, el, esc, cz, fmtH, logJ, dateStr,
+  party, ring, DIARY, DIARYX, MM, mini, pickGround, routeBetween, encKind, rollEnc, nightAmt, dayMiles, dl, auMat,
+  get SEASON(){ return SEASON; }, get camD(){ return camD; }, get measuring(){ return measuring; }, get mRoute(){ return mRoute; }, get mPts(){ return mPts; }, get mA(){ return mA; }, get mB(){ return mB; },
+  get curPlace(){ return curPlace; }, get film(){ return film; }, get anim(){ return anim; }, set anim(v){ anim=v; }, get render(){ return RENDER; }, set render(f){ RENDER=f; },
+  // funkce, které moduly obalují (stejný vzor jako výše v tomto souboru)
+  fn:Object.defineProperties({},{ setWeather:{get:()=>setWeather,set:f=>{setWeather=f;}}, showProbe:{get:()=>showProbe,set:f=>{showProbe=f;}}, updRing:{get:()=>updRing,set:f=>{updRing=f;}},
+    selectPlace:{get:()=>selectPlace,set:f=>{selectPlace=f;}}, showNote:{get:()=>showNote,set:f=>{showNote=f;}}, closeInfo:{get:()=>closeInfo,set:f=>{closeInfo=f; $('infoClose').onclick=()=>closeInfo();}},
+    applySeason:{get:()=>applySeason,set:f=>{applySeason=f;}}, nextDay:{get:()=>nextDay,set:f=>{nextDay=f;}}, drawMini:{get:()=>drawMini,set:f=>{drawMini=f;}}, drawCal:{get:()=>drawCal,set:f=>{drawCal=f;}},
+    setParty:{get:()=>setParty,set:f=>{setParty=f;}}, toggleMeasure:{get:()=>toggleMeasure,set:f=>{toggleMeasure=f;}}, drawMeasure:{get:()=>drawMeasure,set:f=>{drawMeasure=f;}}, applyLook:{get:()=>applyLook,set:f=>{applyLook=f;}} }) };
+try{ initFx(CTX); }catch(e){ console.error('fx', e); }
+try{ initCampaign(CTX); }catch(e){ console.error('campaign', e); }
+try{ initUi(CTX); }catch(e){ console.error('ui', e); }
+window.__ctx=CTX; window.__ready=true;
 </script>
 </body>
 </html>

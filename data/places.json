@@ -1,0 +1,486 @@
+{
+ "_comment": "Texty míst na mapě. 'places': podtitul (sub) a popis (desc) podle id místa; lze tu přepsat i jméno (name). 'extra': další města bez zásahu do kódu – {id, name, x, z, sub, desc} a volitelně s (velikost), n (počet domů), sea (přístav), stone (kamenné město), big/minor (velikost popisku). Souřadnice jsou v mílích: x na východ, z na jih od Bryn Shanderu (klepnutí do mapy je ukáže v panelu DM).",
+ "places": {
+  "bryn-shander": {
+   "sub": "Hlavní město Desetiměstí · 1 200 obyvatel",
+   "desc": "Největší z deseti měst stojí na kopci na konci Desáté stezky. Chrání ho kruhová hradba ze dvou řad kůlů vysypaných sutí se třemi branami. Jako jediné město nežije z rybolovu, ale z obchodu, a zasedá tu rada mluvčích."
+  },
+  "targos": {
+   "sub": "Maer Dualdon · jižní břeh · 1 000 obyvatel",
+   "desc": "Jediné další opevněné město. Mnohoúhelníková palisáda obepíná i přístav a vybíhá do jezera, takže flotila kotví za hradbou. Vjezd je jedinou branou na jihozápadě. Targos má největší rybářskou flotilu v údolí."
+  },
+  "bremen": {
+   "sub": "Maer Dualdon · jihozápadní břeh · 150 obyvatel",
+   "desc": "Ospalé městečko na západním břehu v místě, kde z jezera vytéká řeka Shaengarne. Domy stojí v řadách souběžných s řekou, v přístavu jsou jen dvě mola. Stezka do Targosu vede přes zamrzlé ústí řeky."
+  },
+  "termalaine": {
+   "sub": "Maer Dualdon · východní břeh · 600 obyvatel",
+   "desc": "Nejmalebnější z měst, ze severu lemované vysokými borovicemi. Nábřeží s jedenácti moly se táhne po celé délce města. Kromě rybolovu žije z drahokamového dolu, ke kterému vede cesta na severovýchod."
+  },
+  "lonelywood": {
+   "sub": "Maer Dualdon · severovýchodní břeh · 100 obyvatel",
+   "desc": "Osada rybářů, dřevorubců a řezbářů do kosti. Domy stojí roztroušeně mezi stromy za nábřežím s osmi moly. Usazují se tu lidé, kteří nechtějí být nalezeni."
+  },
+  "caer-dineval": {
+   "sub": "Lac Dinneshere · západní břeh · 100 obyvatel",
+   "desc": "Domy stojí v půlkruhu na svahu nad zátokou se třemi moly. Na ostrohu na protější straně zátoky stojí kamenný hrádek (caer) s pěti věžemi. Po zrušení přívozu z Easthavenu je město odříznuté."
+  },
+  "caer-konig": {
+   "sub": "Lac Dinneshere · severní břeh · 150 obyvatel",
+   "desc": "Domky sestupují v podkově kolem zátoky, uprostřed podkovy je terasovitý pahorek. Nad severozápadním koncem leží trosky hrádku, který dal městu jméno. Za městem se zvedá Kelvinova mohyla."
+  },
+  "easthaven": {
+   "sub": "Lac Dinneshere · jižní cíp · 750 obyvatel",
+   "desc": "Rozlehlé obchodní město na konci Východní cesty. Nábřeží s řadou dlouhých mol se stáčí k severovýchodu, kde přístav kryje kamenný vlnolam. Přívoz do Caer-Dinevalu a Caer-Konigu stojí zamrzlý u mola na západním konci."
+  },
+  "good-mead": {
+   "sub": "Rudé vody · severozápadní břeh · 100 obyvatel",
+   "desc": "Osada u jehličnatého lesa, známá medovinou, kterou vozí do celého Desetiměstí. Domy stojí podél jediné ulice šikmo k jezeru. Městu dominuje velká medovinová síň nad přístavem s jedním molem."
+  },
+  "dougans-hole": {
+   "sub": "Rudé vody · jihozápadní cíp · 50 obyvatel",
+   "desc": "Nejmenší a nejuzavřenější z měst. Od domu mluvčího vede dřevěný chodník dolů ke dvěma molům. Na pahorku jihozápadně od osady stojí kruh dvaceti menhirů."
+  },
+  "hundelstone": {
+   "sub": "Páteř světa · na Desáté stezce",
+   "desc": "Hornické městečko gnómů, trpaslíků a lidí v průsmyku. Končí tu Severní stezka z Luskanu a karavany tu naposledy doplňují zásoby před cestou do Bryn Shanderu."
+  },
+  "ironmaster": {
+   "sub": "Pobřeží · ústí řeky Shaengarne",
+   "desc": "Uzavřené trpasličí město v údolí u moře. Netrpaslíky sem nepouštějí. Železná stezka, která ho spojuje s Desátou stezkou, v zimě prakticky mizí."
+  },
+  "fireshear": {
+   "sub": "Pobřeží · jižní konec Desáté stezky",
+   "desc": "Hornický přístav na mrazivém pobřeží, kde začíná Desátá stezka. Lodí je to z Luskanu rychlejší než po souši."
+  },
+  "luskan": {
+   "sub": "Město plachet · ústí řeky Mirar",
+   "desc": "Pirátský přístav ovládaný pěti vrchními kapitány a Tajemným bratrstvem z Hostitelské věže. Poslední velké město před cestou na sever – odsud vyrážejí karavany do Desetiměstí."
+  },
+  "mirabar": {
+   "sub": "Hornické město · úpatí Páteře světa",
+   "desc": "Nejbohatší hornické město Severu. Lidé žijí na povrchu, trpaslíci v podzemní části u dolů. Začíná tu Dlouhá cesta do Hlubiny a Blackfordská cesta do Luskanu."
+  },
+  "xantharl": {
+   "sub": "Pevnůstka · Dlouhá cesta",
+   "desc": "Opevněná ves na Dlouhé cestě na okraji Lurkwoodu, první zastávka karavan z Mirabaru."
+  },
+  "port-llast": {
+   "sub": "Pobřeží mečů · Vysoká cesta",
+   "desc": "Malý přístav mezi útesy severně od Letohradu, známý kameníky a lomy."
+  },
+  "neverwinter": {
+   "sub": "Neverwinter · Klenot Severu",
+   "desc": "Město na řece, která díky teplu hory Hotenow nikdy nezamrzá – proto je tu i v lednu mírněji než jinde na Severu. Po zkáze způsobené výbuchem sopky se znovu staví pod vládou lorda Neverembera."
+  },
+  "phandalin": {
+   "sub": "Triboarská stezka · podhůří Mečových hor",
+   "desc": "Znovuosídlená hornická osada na troskách staršího města, východisko mnoha dobrodružství."
+  },
+  "leilon": {
+   "sub": "Pobřeží mečů · Vysoká cesta",
+   "desc": "Obnovované městečko na Vysoké cestě severně od Močálu mrtvých."
+  },
+  "longsaddle": {
+   "sub": "Dlouhá cesta",
+   "desc": "Ospalá ves podél Dlouhé cesty, sídlo čarodějného rodu Harpellů a jejich Břečťanového sídla."
+  },
+  "triboar": {
+   "sub": "Křižovatka Dlouhé cesty a Evermoorské cesty",
+   "desc": "Rušné tržní město karavan, kovářů a koňských handlířů na nejdůležitější křižovatce Severu."
+  },
+  "yartar": {
+   "sub": "Soutok Surbrinu a Dessarinu",
+   "desc": "Opevněné město u mostu přes Dessarin, věčný obchodní rival Triboaru."
+  },
+  "red-larch": {
+   "sub": "Dlouhá cesta · údolí Dessarinu",
+   "desc": "Zastávka karavan na Dlouhé cestě pod Sumber Hills, známá lomy a pekárnami. Odbočuje tu Mohylová cesta k Womfordu."
+  },
+  "womford": {
+   "sub": "Dessarin · Bargewright Inn",
+   "desc": "Vesnice u brodu a přívozu přes Dessarin, hned vedle opevněného hostince Bargewright Inn. Začíná tu Železná cesta na východ."
+  },
+  "goldenfields": {
+   "sub": "Opevněný klášter-statek · obilnice Severu",
+   "desc": "Obrovský opevněný statek zasvěcený Chauntee, bohyni úrody, na západním břehu Dessarinu. Za hradbami leží přes dvacet čtverečních mil polí a sýpek, které živí Hlubinu i půlku Severu. Díky požehnání bohyně tu zlátne obilí i tehdy, když je všude kolem sníh."
+  },
+  "amphail": {
+   "sub": "Dlouhá cesta · severně od Hlubiny",
+   "desc": "Městečko chovatelů koní, kde mají statky hlubinské šlechtické rody."
+  },
+  "thornhold": {
+   "sub": "Pevnost na útesu · Vysoká cesta",
+   "desc": "Šedá kamenná pevnost na útesu nad mořem na jižním konci Močálu mrtvých, dnes v rukou trpaslíků klanu Kamenná šachta."
+  },
+  "waterdeep": {
+   "sub": "Waterdeep · Město nádhery",
+   "desc": "Největší město Pobřeží mečů. Táhne se od severu k jihu mezi mořem a hradbou Trollwall, na jihozápadě ho kryje hora Hlubina s hradem a pod ní leží Velký přístav chráněný ostrovem Deepwater. Na východě je za zdí hřbitov Město mrtvých."
+  },
+  "daggerford": {
+   "sub": "Obchodní cesta · řeka Delimbiyr",
+   "desc": "Opevněné městečko u brodu přes Delimbiyr na Obchodní cestě na jih, pod ochranou vévodského hradu."
+  },
+  "secomber": {
+   "sub": "Delimbiyr · brána do Vysokého hvozdu",
+   "desc": "Městečko zahradníků, rybářů a průvodců na soutoku Delimbiyru a Unicorn Run, na konci Železné cesty."
+  },
+  "auckney": {
+   "sub": "Léno na pobřeží · západní konec Páteře světa",
+   "desc": "Malé odlehlé panství na skalnatém pobřeží severně od Fireshearu, sevřené mezi horami a mořem. Žije z rybolovu a pár políček a cizince tu vidí zřídka."
+  },
+  "golden-cove": {
+   "sub": "Zátoka na pobřeží · Cold Run",
+   "desc": "Osada v chráněné zátoce na mrazivém pobřeží mezi Ironmasterem a Auckney."
+  },
+  "aurilssbarg": {
+   "sub": "Ostrov Ice Peak",
+   "desc": "Největší osada na ostrově Ice Peak v Moři pohyblivého ledu, domov drsných seveřanů, lovců a rybářů."
+  },
+  "svardborg": {
+   "sub": "Ledovec v Moři pohyblivého ledu",
+   "desc": "Pevnost mrazivých obrů vytesaná do obřího plovoucího ledovce, sídlo jarla Storvalda."
+  },
+  "evermelt": {
+   "sub": "Reghedský ledovec",
+   "desc": "Teplé jezírko uprostřed ledovce, které nikdy nezamrzá. Reghedi ho mají za posvátné místo."
+  },
+  "frost-keep": {
+   "sub": "Páteř světa",
+   "desc": "Osamělá tvrz v horách východně od průsmyku."
+  },
+  "raven-rock": {
+   "sub": "Páteř světa · posvátné místo Uthgardtů",
+   "desc": "Skalní mohyla předků uthgardtského kmene Černého havrana vysoko v horách."
+  },
+  "mines-mirabar": {
+   "sub": "Páteř světa · severně od Mirabaru",
+   "desc": "Rozsáhlé doly v horách nad městem, zdroj kovů a drahokamů pro celý Sever."
+  },
+  "eye-allfather": {
+   "sub": "Páteř světa · chrám obrů",
+   "desc": "Prastarý chrám obrů ukrytý v horách, kde věštba odpovídá na otázky těm, kdo se k ní dostanou."
+  },
+  "great-worm": {
+   "sub": "Páteř světa · Uthgardti",
+   "desc": "Jeskyně v horách, posvátné místo a zimoviště uthgardtského kmene Velkého červa."
+  },
+  "morgurs-mound": {
+   "sub": "Skaliska · posvátné místo Uthgardtů",
+   "desc": "Mohyla předků kmene Hromového zvířete uprostřed pahorků Skalisek."
+  },
+  "gauntlgrym": {
+   "sub": "Trpasličí město pod horami",
+   "desc": "Znovudobyté prastaré trpasličí město hluboko pod zemí nedaleko hory Hotenow, kde je v Kovárně spoutaný ohnivý primordiál."
+  },
+  "tower-twilight": {
+   "sub": "Okraj Letohradského hvozdu",
+   "desc": "Věž čaroděje Malchora Harpella na ostrůvku v jezírku."
+  },
+  "grunwald": {
+   "sub": "Dlouhá cesta · okraj Lurkwoodu",
+   "desc": "Srubová osada uthgardtského kmene Hromového zvířete na okraji lesa."
+  },
+  "blasingdell": {
+   "sub": "Ves · podhůří Páteře světa",
+   "desc": "Malá ves severozápadně od Mirabaru, třicet mil jižně od hory Kamenný zub. Je nejbližším sídlem k tajné trpasličí pevnosti Khundrukar."
+  },
+  "stone-tooth": {
+   "sub": "Stone Tooth · hora v Páteři světa",
+   "desc": "Štít na jihu Páteře světa, v jehož nitru leží tajná trpasličí pevnost Khundrukar s bájnou Kovárnou hněvu. Na úpatí se rozkládá močál Dark Mere."
+  },
+  "dungeon-ruins": {
+   "sub": "Zřícenina · trpasličí pevnost a netherská škola",
+   "desc": "Opuštěná trpasličí pevnost, později netherská škola magie, zhruba v půli cesty mezi Mithralovou síní a Nesmé. V jejích sklepeních byl téměř dva tisíce let vězněn slaadský pán Bazim-Gorag."
+  },
+  "icewolf": {
+   "sub": "Osada · Ice Peak",
+   "desc": "Malá pobřežní osada rybářů a lovců kožešin na ostrově Ice Peak. Místní žijí z ryb, tuleňů a velryb."
+  },
+  "bjorns-hold": {
+   "sub": "Osada · Ice Peak",
+   "desc": "Malá pobřežní osada rybářů a lovců kožešin na východě ostrova Ice Peak."
+  },
+  "kuldahar-pass": {
+   "sub": "Brána do Páteře světa · jižně od Easthavenu",
+   "desc": "Úzké sedlo, kterým stezka z Easthavenu vstupuje do hor. Odtud se cesta vine soutěskami na východ ke Kuldaharu."
+  },
+  "kuldahar": {
+   "sub": "Horská osada · Páteř světa",
+   "desc": "Horská ves v chráněném údolí Páteře světa, vyrostlá kolem obrovského posvátného dubu. Teplo stromu drží údolí zelené uprostřed mrazivého kraje."
+  },
+  "iceflow": {
+   "sub": "Přechod přes řeku Iceflow",
+   "desc": "Místo, kde Severní stezka překonává řeku Iceflow. Ta teče ledovou soutěskou z Páteře světa do moře a pro mrazivý prudký proud je nesplavná."
+  },
+  "molinas-keep": {
+   "sub": "Zřícenina · údolí Khedrun",
+   "desc": "Zřícenina tvrze v údolí Khedrun u řeky Mirar na severním okraji Lurkwoodu. Vypálili ji githyankiové, když pátrali po ukradeném stříbrném meči."
+  },
+  "whispering-caverns": {
+   "sub": "Vstup do Podtemna · Skaliska",
+   "desc": "Rozlehlá síť jeskyní v Podtemnu hluboko pod Skalisky. Jméno jim dal tajemný šepot, kvůli kterému je zdejší duergaři mají za prokleté."
+  },
+  "new-leaf": {
+   "sub": "Dřevařské městečko · pod horou Hotenow",
+   "desc": "Malé, ale prosperující městečko dřevařů a truhlářů v podhůří hory Hotenow na břehu Letohradské řeky. Vyváží vzácné dřevo zalantar."
+  },
+  "ember": {
+   "sub": "Vesnice · pod horou Hotenow",
+   "desc": "Malá vesnice severně od Letohradu, na úpatí hory Hotenow."
+  },
+  "new-sharandar": {
+   "sub": "Elfské město · Letohradský hvozd a Feywild",
+   "desc": "Město elfů a eladrinů o dvou polovinách: jedna leží v Letohradském hvozdu, druhá ve Feywildu a spojuje je portál. Jeho obyvatelé jsou potomci elfů z Iliyanbruenu."
+  },
+  "vellosk": {
+   "sub": "Tábor Uthgardtů · kmen Šedého vlka",
+   "desc": "Dočasný tábor uthgardtského kmene Šedého vlka ze stanů a přístřešků na východním okraji Letohradského hvozdu. Jeho středem je Totemová jáma, místo modliteb, obětí a obřadních soubojů."
+  },
+  "gothaladreum": {
+   "sub": "Zpustlý hřbitov · u Port Llastu",
+   "desc": "Prastarý hřbitov, kam kdysi pohřbívali lidé z Port Llastu, na okraji Letohradského hvozdu. Dávno je opuštěný a zarostlý, hrobky se rozpadají a straší tu nemrtví; leží tu i lord Adreum VI."
+  },
+  "windycliffs": {
+   "sub": "Kupecké městečko · Vysoká cesta",
+   "desc": "Malé kupecké městečko a klidná zastávka karavan na Vysoké cestě severně od Letohradu. Jméno má podle silných větrů, které do něj buší pod nevelkým útesem."
+  },
+  "nightsedge": {
+   "sub": "Ves · okraj Letohradského hvozdu",
+   "desc": "Malá ves na severním břehu Letohradské řeky na okraji Letohradského hvozdu, naproti Floodblestu. Blízkost lesa jí často přináší nebezpečí, hlavně nájezdy orků."
+  },
+  "loggers-camp": {
+   "sub": "Tibor Wester's loggers camp",
+   "desc": "Dřevorubecký tábor na řece v Letohradském hvozdu, který vede Tibor Wester."
+  },
+  "circle-thunder": {
+   "sub": "Circle of Thunder",
+   "desc": "Kamenný kruh na vrcholu kopce v jihozápadní části Letohradského hvozdu. Půlorčí vyznavači boha bouří Talose tu krvavými oběťmi přivolávali bouře."
+  },
+  "falcons-lodge": {
+   "sub": "Falcon's hunting lodge",
+   "desc": "Opevněný lovecký srub starého lovce Falcona uprostřed Letohradského hvozdu."
+  },
+  "xinlenal": {
+   "sub": "Zříceniny · padlé netherské město",
+   "desc": "Trosky prvního z létajících měst říše Netheril. Při pádu říše se zřítilo do jihovýchodní části Letohradského hvozdu."
+  },
+  "floodblest": {
+   "sub": "Zemědělská ves · Letohradská řeka",
+   "desc": "Malá zemědělská ves na jižním břehu Letohradské řeky východně od Letohradu. Žije hlavně z polí a slouží pocestným jako zastávka na cestě podél řeky."
+  },
+  "shrine-swords": {
+   "sub": "Svatyně Tempa · jižně od Letohradu",
+   "desc": "Svatyně boha bitev Tempa v lesní rokli východně od Vysoké cesty. Kdo daruje zbraň, dostane přístřeší; svatyni střeží oživlé meče, které napadnou každého, kdo tu prolije krev mimo obřad."
+  },
+  "vilnask": {
+   "sub": "Hornické městečko · Vysoká cesta",
+   "desc": "Malé hornické městečko a zastávka karavan na Vysoké cestě mezi Letohradem a Leilonem. Těží se tu stříbro, železo a mithral a pracují tu kováři."
+  },
+  "cragmaw-castle": {
+   "sub": "Cragmaw Castle · zřícenina",
+   "desc": "Polorozpadlá kamenná pevnost, kterou kdysi postavil lidský čaroděj z říše Phalorm. Dnes ji drží goblinoidi, kteří jí dali jméno svého kmene."
+  },
+  "silverymoon": {
+   "sub": "Klenot Severu · řeka Rauvin",
+   "desc": "Klenot Severu: město proslulé magií a učeností, které stálo v čele Konfederace Stříbrných pochodů. Po staletí mu vládla čarodějka Alustriel Stříbroruká, jedna ze Sedmi sester."
+  },
+  "everlund": {
+   "sub": "Obchodní město · řeka Rauvin",
+   "desc": "Opevněné město na řece Rauvin, kde žije pospolu několik národů. Po staletí mu vládne Rada starších v čele s Prvním starším; vychází odtud Cesta Věčnými blaty k Yartaru a Triboaru."
+  },
+  "rivermoot": {
+   "sub": "Městečko na pilotech · soutok Surbrinu a Rauvinu",
+   "desc": "Maličké městečko mezi řekami Rauvin a Surbrin na úpatí Mrazivých kopců. Kvůli jarním povodním stojí většina domů na pilotech tři metry nad zemí; z východu je chrání palisáda."
+  },
+  "castle-illusion": {
+   "sub": "Tvrz gnómského iluzionisty · Fell Pass",
+   "desc": "Odlehlá tvrz na východním konci průsmyku Fell Pass v Mrazivých kopcích. Postavil ji gnómský iluzionista Fitzmilliyun Sparkledrim a chránil ji iluzemi, pastmi a hádankami; později ji s orky obsadil čaroděj MacBec Maclyon."
+  },
+  "dark-arrow": {
+   "sub": "Orčí pevnost · Páteř světa",
+   "desc": "Opevněné hlavní město orčího Království mnoha šípů na úpatí Páteře světa v horním údolí Surbrinu. Po Válce Stříbrných pochodů ji trpaslíci strhli, aby ji orkové už nemohli obsadit."
+  },
+  "mithral-hall": {
+   "sub": "Mithral Hall · trpasličí pevnost",
+   "desc": "Jedna z nejznámějších trpasličích pevností Faerûnu, pod horou Fourthpeak v Mrazivých kopcích. Původně mithralový důl klanu Battlehammerů, později útočiště mnoha trpasličích rodů."
+  },
+  "settlestone": {
+   "sub": "Osada pod Mithralovou síní",
+   "desc": "Horská ves pod Mithralovou síní, zvaná též Trosky. Založili ji trpaslíci jako obchodní stanici, později zpustla a usadili se v ní barbaři z Údolí ledového větru, spojenci Mithralové síně."
+  },
+  "winter-edge": {
+   "sub": "Osada · u Mithralové síně",
+   "desc": "Osada mezi řekou Surbrin a Měsíčním hvozdem nedaleko Mithralové síně, založená bývalými vojáky ze Zhentilské tvrze. Když Obouldovi orkové ohrožovali Mithralovou síň, tábořilo tu vojsko z Citadely Felbarr."
+  },
+  "quaervarr": {
+   "sub": "Dřevařská ves · okraj Měsíčního hvozdu",
+   "desc": "Nevelká lesní obec na jihu Měsíčního hvozdu. Vyrostla z dřevorubeckého tábora v městečko, které o okolní les pečlivě pečuje."
+  },
+  "claw-hollow": {
+   "sub": "Úkryt Lidu černé krve · Měsíční hvozd",
+   "desc": "Divoká rokle na severu Měsíčního hvozdu, útočiště a shromaždiště lykantropů z Lidu černé krve. Své území značí krvavým vínem."
+  },
+  "one-stone": {
+   "sub": "Mohyla Uthgardtů · Měsíční hvozd",
+   "desc": "Mohyla předků uthgardtského kmene Nebeského poníka na východě Měsíčního hvozdu. Místo oltářního pahorku tu leží jediný obří balvan pokrytý rytinami, na jehož vrchol vedou vytesané schody."
+  },
+  "mouth-song": {
+   "sub": "Svatyně Eilistraee · Měsíční hvozd",
+   "desc": "Skromná svatyně bohyně Eilistraee v jeskyni pod holým kopcem, den cesty severně od Quaervarru. Na vrcholu kopce tančívají její věřící za svitu měsíce."
+  },
+  "methegrist": {
+   "sub": "Zřícenina · sídlo paladinů Helma",
+   "desc": "Zaniklé sídlo Měsíčních strážců, paladinů boha Helma, kteří chránili Měsíční země. Padlo poté, co ďábel lstí přiměl jednoho z rytířů udeřit na spolubratra."
+  },
+  "rauvinwatch": {
+   "sub": "Tvrz Stříbrné legie · řeka Rauvin",
+   "desc": "Hlavní stan Stříbrné legie, společného vojska měst Stříbrných pochodů, asi patnáct mil západně od Silverymoonu. Posádku tvoří kolem čtyř set vojáků."
+  },
+  "olostins-hold": {
+   "sub": "Opevněná osada · okraj Vysokého hvozdu",
+   "desc": "Opevněná tvrz na severozápadním okraji Vysokého hvozdu u Cesty Věčnými blaty. Žije tu asi dvě stě lidí, kteří chrání okolní farmáře a chovatele dobytka."
+  },
+  "calling-horns": {
+   "sub": "Zájezdní hostinec · Cesta Věčnými blaty",
+   "desc": "Zájezdní hostinec, z něhož vyrostla malá osada, jižně od Věčných blat na Cestě Věčnými blaty. Jméno nese po bitvě, v níž lidé a trpaslíci porazili poslední trollí vojsko; odbočuje tu stezka Jundarův průsmyk na jih."
+  },
+  "dead-horse-ford": {
+   "sub": "Brod přes Dessarin · Jundarův průsmyk",
+   "desc": "Brod, kterým stezka Jundarův průsmyk z Calling Horns do Beliardu překonává řeku Dessarin."
+  },
+  "noanars-hold": {
+   "sub": "Lovecká osada · okraj Vysokého hvozdu",
+   "desc": "Lovecká ves na okraji Vysokého hvozdu, která vyrostla kolem slavné lovecké chaty. Vládne jí pětice tajemných Pánů lovu a nejznámější hostinec je U Bílého jelena."
+  },
+  "trollbridge": {
+   "sub": "Ves · okraj Vysokého hvozdu",
+   "desc": "Malá ves u Vysokého hvozdu jižně od Cesty Věčnými blaty a brodu Dead Horse Ford. Necelé dva dny odtud ústí tunel do Podtemna, kterým sem podnikají nájezdy drowové."
+  },
+  "wave-echo": {
+   "sub": "Wave Echo Cave · Mečové hory",
+   "desc": "Rozlehlý jeskynní komplex v hlubokých údolích severních Mečových hor, patnáct mil východně od Phandalinu. Skrývá Kovárnu kouzel a ložiska mithralu a platiny."
+  },
+  "icespire-hold": {
+   "sub": "Pevnost · Icespire Peak",
+   "desc": "Kamenná pevnost na severovýchodním výběžku Icespire Peaku, nejvyšší hory Mečových hor, obklopená strmými ledovými srázy. Od Phandalinu je to přes třicet mil."
+  },
+  "gnawbone": {
+   "sub": "Kryptgarden · zelená dračice",
+   "desc": "Hluboko v Kryptgardenu sídlí prastará zelená dračice Claugiyliamatar, zvaná Stará Hryzalka."
+  },
+  "feathergale": {
+   "sub": "Věž · Sumber Hills",
+   "desc": "Štíhlá věž na okraji Vzdychajícího údolí, sídlo Rytířů pírka, kteří létají na hipogryfech a obřích supech."
+  },
+  "sacred-stone": {
+   "sub": "Sacred Stone Monastery · Sumber Hills",
+   "desc": "Odlehlý klášter v kopcích, jehož mniši nosí masky chrličů a nevítají návštěvy."
+  },
+  "rivergard": {
+   "sub": "Tvrz · řeka Dessarin",
+   "desc": "Opravená tvrz na břehu Dessarinu, kterou obsadila žoldnéřská družina vybírající poplatky od říčních lodí."
+  },
+  "scarlet-moon": {
+   "sub": "Věž · Sumber Hills",
+   "desc": "Polorozpadlá věž na vrcholu kopce, kde se scházejí druidové k obřadu Proutěného obra."
+  },
+  "grandfather-tree": {
+   "sub": "Grandfather Tree · Vysoký hvozd",
+   "desc": "Obrovitý prastarý dub na severu Vysokého hvozdu, posvátné místo uthgardtského kmene Stromového ducha."
+  },
+  "shadowtop": {
+   "sub": "Háj · Vysoký hvozd",
+   "desc": "Háj obrovských stínovrchů, kde se schází Smaragdová enkláva."
+  },
+  "heralds-holdfast": {
+   "sub": "Archiv Heroldů · u Silverymoonu",
+   "desc": "Opevněná knihovna Heroldů západně od Silverymoonu, kde se uchovávají erby, rodokmeny a dějiny Severu."
+  },
+  "griffons-nest": {
+   "sub": "Surbrin Hills · Uthgardti",
+   "desc": "Opevněná osada uthgardtského kmene Gryfa v pahorkatině."
+  },
+  "dungeon-death": {
+   "sub": "Lurkwood",
+   "desc": "Opuštěné trpasličí doly hluboko v lese, o kterých se vyprávějí jen zlé věci."
+  },
+  "shining-white": {
+   "sub": "Posvátné místo Uthgardtů",
+   "desc": "Mohyla předků na okraji Lurkwoodu."
+  },
+  "mornbryns": {
+   "sub": "Řeka Surbrin · okraj Věčných blat",
+   "desc": "Vesnice na západním okraji Věčných blat, zastávka lovců a říčních lodí."
+  },
+  "nesme": {
+   "sub": "Okraj Věčných blat",
+   "desc": "Opevněné obchodní město u Věčných blat, věčně ohrožované trolly."
+  },
+  "flint-rock": {
+   "sub": "Posvátné místo Uthgardtů",
+   "desc": "Skalnatý pahorek, mohyla předků kmene Losa."
+  },
+  "helms-hold": {
+   "sub": "Opevněný klášter · jihovýchodně od Letohradu",
+   "desc": "Opevněné klášterní město zasvěcené Helmovi, s katedrálou a špitálem."
+  },
+  "thundertree": {
+   "sub": "Zřícenina · Letohradský hvozd",
+   "desc": "Vesnice zničená výbuchem hory Hotenow, dnes zarostlé trosky."
+  },
+  "agatha": {
+   "sub": "Letohradský hvozd · u Conyberry",
+   "desc": "Doupě banshee Agathy ukryté v lese severozápadně od Conyberry."
+  },
+  "conyberry": {
+   "sub": "Triboarská stezka",
+   "desc": "Opuštěná vesnice na Triboarské stezce."
+  },
+  "beruns-hill": {
+   "sub": "Dlouhá cesta",
+   "desc": "Osamělý kopec s výhledem daleko do kraje, pojmenovaný po hraničáři Berunovi."
+  },
+  "old-owl-well": {
+   "sub": "Zřícenina strážní věže",
+   "desc": "Trosky prastaré strážní věže u studny v pahorkatině jižně od Triboarské stezky."
+  },
+  "westbridge": {
+   "sub": "Dlouhá cesta · poloha přibližně",
+   "desc": "Ves na Dlouhé cestě mezi Triboarem a Red Larchem."
+  },
+  "beliard": {
+   "sub": "Údolí Dessarinu · poloha přibližně",
+   "desc": "Tržní ves dobytkářů východně od Kamenného mostu."
+  },
+  "stone-bridge": {
+   "sub": "Řeka Dessarin · poloha přibližně",
+   "desc": "Obrovský trpasličí kamenný most klenoucí se vysoko nad Dessarinem."
+  },
+  "kheldell": {
+   "sub": "Okraj Westwoodu · poloha přibližně",
+   "desc": "Dřevařská osada na okraji lesa západně od Red Larche."
+  },
+  "rassalantar": {
+   "sub": "Dlouhá cesta · poloha přibližně",
+   "desc": "Zemědělská osada mezi Hlubinou a Amphailem."
+  },
+  "nightstone": {
+   "sub": "Jižně od Ardeepu · poloha přibližně",
+   "desc": "Opevněná osada na ostrůvku kousek od Obchodní cesty."
+  },
+  "julkoun": {
+   "sub": "Řeka Delimbiyr · poloha přibližně",
+   "desc": "Vesnice na Delimbiyru východně od Daggerfordu."
+  },
+  "uluvin": {
+   "sub": "Železná cesta · poloha přibližně",
+   "desc": "Osada na Železné cestě mezi Womfordem a Secomberem."
+  },
+  "carnath": {
+   "sub": "Vysoká cesta · Močál mrtvých · poloha přibližně",
+   "desc": "Opevněný zájezdní hostinec na Vysoké cestě uprostřed močálu."
+  }
+ },
+ "extra": []
+}

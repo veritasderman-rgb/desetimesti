@@ -1,0 +1,134 @@
+/* Vzhled ovládání: ledové sklo panelů, ikony, kompas, pergamenový rám, časová osa, žetony a úkoly.
+   Ikony se kreslí maskou z SVG (js/ui.js), takže berou barvu textu a nejsou závislé na emoji v systému. */
+:root{ --gold:#d9b877; --gold2:rgba(217,184,119,.38); }
+
+/* ---------- ledové sklo */
+.glass{
+  background:
+    linear-gradient(135deg, rgba(200,230,255,.13) 0%, rgba(200,230,255,0) 34%, rgba(150,195,255,.06) 100%),
+    var(--frost, none),
+    var(--glass) !important;
+  border-color:rgba(200,228,255,.22) !important;
+  box-shadow:0 8px 30px rgba(0,0,0,.38), inset 0 1px 0 rgba(230,244,255,.26), inset 0 0 26px rgba(150,200,255,.07) !important;
+}
+header.top.glass{ border-bottom-color:var(--gold2) !important; }
+header.top .t1{ background:linear-gradient(180deg,#fff,#cfe4fb 70%,#a9cdf2); -webkit-background-clip:text; background-clip:text; color:transparent; text-shadow:none; filter:drop-shadow(0 1px 2px rgba(0,0,0,.6)); }
+.btn{ transition:background .15s, border-color .15s, transform .08s; }
+.btn:active{ transform:translateY(1px); }
+.btn.on{ box-shadow:inset 0 0 12px rgba(159,212,255,.18); }
+#dmPanel h3, #info h2, .sheet h3{ letter-spacing:.01em; }
+#dmPanel h3{ display:flex; align-items:center; gap:8px; }
+#dmPanel h3::after{ content:""; flex:1; height:1px; background:linear-gradient(90deg,var(--gold2),transparent); }
+
+/* ---------- ikony */
+[data-ic]::before{ content:""; display:inline-block; width:1.15em; height:1.15em; margin-right:6px; vertical-align:-.22em; background:currentColor;
+  -webkit-mask:var(--ic) center/contain no-repeat; mask:var(--ic) center/contain no-repeat; }
+[data-ic]:empty::before{ margin-right:0; }
+.roll[data-ic]::before{ width:1.25em; height:1.25em; }
+
+/* ---------- pergamenový rám kolem mapy */
+#frame{ position:fixed; inset:4px; pointer-events:none; z-index:2; border:1px solid rgba(217,184,119,.30); border-radius:12px;
+  box-shadow:inset 0 0 0 3px rgba(8,12,20,.25), inset 0 0 0 4px rgba(217,184,119,.14), inset 0 0 140px rgba(30,18,6,.20); }
+#frame i{ position:absolute; width:46px; height:46px; background:var(--corner) center/contain no-repeat; opacity:.75; }
+#frame i:nth-child(1){ left:-1px; top:-1px; }
+#frame i:nth-child(2){ right:-1px; top:-1px; transform:scaleX(-1); }
+#frame i:nth-child(3){ left:-1px; bottom:-1px; transform:scaleY(-1); }
+#frame i:nth-child(4){ right:-1px; bottom:-1px; transform:scale(-1,-1); }
+body.film #frame, body.film #compass, body.film #tl{ display:none !important; }
+@media (max-width:859px){ #frame{ inset:2px; border-radius:8px; box-shadow:inset 0 0 60px rgba(30,18,6,.16); } #frame i{ width:26px; height:26px; } }
+
+/* ---------- kompas */
+#compass{ position:fixed; top:calc(78px + env(safe-area-inset-top)); right:calc(14px + env(safe-area-inset-right)); width:76px; height:76px; padding:0; border:none; background:none; cursor:pointer; z-index:7;
+  filter:drop-shadow(0 3px 8px rgba(0,0,0,.6)); transition:right .2s, opacity .2s; }
+#compass svg{ width:100%; height:100%; display:block; }
+#compass:hover{ filter:drop-shadow(0 3px 10px rgba(0,0,0,.7)) brightness(1.15); }
+@media (min-width:860px){ body:has(#info:not(.hidden)) #compass{ right:calc(396px + env(safe-area-inset-right)); } }
+@media (max-width:859px){ #compass{ top:calc(116px + env(safe-area-inset-top)); width:54px; height:54px; right:calc(10px + env(safe-area-inset-right)); }
+  body:has(#dmPanel:not(.hidden)) #compass, body:has(#measure:not(.hidden)) #compass{ opacity:0; pointer-events:none; } }
+
+/* ---------- časová osa */
+#tl{ position:fixed; left:calc(10px + env(safe-area-inset-left)); right:calc(10px + env(safe-area-inset-right)); bottom:calc(var(--panelH,150px) + 18px + env(safe-area-inset-bottom));
+  display:flex; align-items:center; gap:10px; padding:8px 10px; z-index:9; border-radius:14px; }
+#tl.hidden{ display:none; }
+#tl .tlb{ width:36px; height:36px; padding:0; border-radius:50%; display:flex; align-items:center; justify-content:center; }
+#tlMid{ flex:1; min-width:0; position:relative; padding-top:16px; }
+#tlTicks{ position:absolute; left:8px; right:8px; top:0; height:16px; }
+#tlTicks .tk{ position:absolute; top:9px; width:2px; height:7px; margin-left:-1px; background:rgba(200,225,255,.45); border-radius:1px; font-style:normal; }
+#tlTicks .tk.st{ top:-1px; width:17px; height:17px; margin-left:-8.5px; border-radius:50%; background:#f2c14e; color:#2a1c05; font:700 10px/17px Inter,sans-serif; text-align:center; cursor:pointer; box-shadow:0 1px 4px rgba(0,0,0,.5); overflow:hidden; }
+#tlTicks .tk.st:hover{ transform:scale(1.2); }
+#tlTicks .tk.nw{ background:var(--ice); height:11px; top:5px; box-shadow:0 0 6px var(--ice); }
+#tlTicks .tk.yr{ background:var(--gold); height:11px; top:5px; }
+#tlR{ -webkit-appearance:none; appearance:none; width:100%; height:18px; margin:0; background:none; cursor:pointer; display:block; }
+#tlR::-webkit-slider-runnable-track{ height:5px; border-radius:3px; background:linear-gradient(90deg,rgba(217,184,119,.55),rgba(159,212,255,.6)); }
+#tlR::-moz-range-track{ height:5px; border-radius:3px; background:linear-gradient(90deg,rgba(217,184,119,.55),rgba(159,212,255,.6)); }
+#tlR::-webkit-slider-thumb{ -webkit-appearance:none; width:16px; height:16px; margin-top:-5.5px; border-radius:50%; background:#fff; border:2px solid #3f7bbf; box-shadow:0 1px 5px rgba(0,0,0,.6); }
+#tlR::-moz-range-thumb{ width:13px; height:13px; border-radius:50%; background:#fff; border:2px solid #3f7bbf; box-shadow:0 1px 5px rgba(0,0,0,.6); }
+#tlLab{ display:flex; flex-direction:column; min-width:150px; max-width:230px; line-height:1.25; }
+#tlLab b{ font:700 16px/1.15 "Cormorant Garamond",serif; white-space:nowrap; }
+#tlLab span{ font-size:11px; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+#tlNow{ visibility:hidden; }
+#tlNow.on{ visibility:visible; background:rgba(242,193,78,.2); border-color:rgba(242,193,78,.7); }
+body.tlpv #tl{ border-color:rgba(242,193,78,.55) !important; }
+body.tlpv header.top .t2::after{ content:" · prohlížíš minulost"; color:#f2c14e; }
+@media (min-width:860px){
+  #tl{ left:calc(432px + env(safe-area-inset-left)); bottom:calc(10px + env(safe-area-inset-bottom)); transition:right .2s; }
+  body:has(#info:not(.hidden)) #tl{ right:calc(396px + env(safe-area-inset-right)); }
+  body.hasTL #hint{ bottom:calc(122px + env(safe-area-inset-bottom)); }
+  body.hasTL #scale{ bottom:calc(84px + env(safe-area-inset-bottom)); }
+  body.hasTL #dmMini{ bottom:calc(190px + env(safe-area-inset-bottom)); }
+  body.hasTL #mstat{ bottom:calc(74px + env(safe-area-inset-bottom)); }
+}
+@media (max-width:859px){ #tlLab{ min-width:104px; max-width:120px; } #tlLab b{ font-size:14px; } #tl{ gap:7px; padding:6px 8px; } #tlNow{ padding:6px 7px; }
+  body:has(#info:not(.hidden)) #tl{ display:none; } }
+
+/* ---------- žetony */
+.lbl.tok{ pointer-events:auto; cursor:pointer; font:600 11.5px/1 Inter,sans-serif; color:#fff; background:rgba(10,18,30,.78); border:1px solid var(--tk,#d8342c); border-left-width:4px; padding:4px 8px 4px 7px; border-radius:6px; text-shadow:0 1px 2px #000; }
+.lbl.off{ display:none !important; }
+#tkList{ display:flex; flex-direction:column; gap:4px; margin:4px 0; }
+.tkr{ display:flex; align-items:center; gap:5px; padding:3px 4px; border-radius:8px; border:1px solid transparent; }
+.tkr.on{ background:rgba(159,212,255,.10); border-color:rgba(159,212,255,.35); }
+.tkr input[type=radio]{ margin:0 2px; accent-color:#9fd4ff; }
+.tkr input[type=color]{ width:22px; height:22px; padding:0; border:1px solid var(--line); border-radius:50%; background:none; cursor:pointer; flex-shrink:0; overflow:hidden; }
+.tkr input[type=color]::-webkit-color-swatch-wrapper{ padding:0; } .tkr input[type=color]::-webkit-color-swatch{ border:none; border-radius:50%; }
+.tkr input[type=text]{ padding:4px 7px !important; }
+#dmPanel .btn.mini{ padding:4px 7px; font-size:11px; min-width:26px; }
+#dmPanel .btn:disabled{ opacity:.35; cursor:default; }
+#dmPanel input[type=number]{ width:58px; background:rgba(255,255,255,.07); border:1px solid var(--line); border-radius:8px; padding:5px 6px; color:inherit; font:inherit; }
+#dmPanel .row > span{ font-size:12px; color:var(--muted); }
+
+/* ---------- úkoly a zvěsti */
+.lbl.quest{ pointer-events:auto; cursor:pointer; width:22px; height:22px; border-radius:50% 50% 50% 2px; font:700 14px/22px "Cormorant Garamond",serif; text-align:center; color:#2a1c05; background:#f2c14e; border:1.5px solid #fff3d0; box-shadow:0 2px 7px rgba(0,0,0,.6); margin-top:-12px; }
+.lbl.quest.rumor{ background:#b9a6f0; border-color:#efe8ff; }
+.lbl.quest.question{ background:#9fd4ff; border-color:#eaf6ff; }
+.lbl.quest.done{ background:#6f7d8c; border-color:#aab6c2; color:#e8eef5; opacity:.75; font:700 12px/22px Inter,sans-serif; }
+.lbl.quest:hover{ transform-origin:center; filter:brightness(1.15); }
+#qList{ display:flex; flex-direction:column; gap:2px; max-height:210px; overflow:auto; margin:4px 0; }
+.qr{ display:flex; align-items:flex-start; gap:6px; padding:4px 4px; border-radius:7px; font-size:12.5px; line-height:1.35; cursor:pointer; }
+.qr:hover{ background:rgba(255,255,255,.06); }
+.qr input{ margin:2px 0 0; accent-color:#9fd4ff; flex-shrink:0; }
+.qr i{ font:700 12px/16px "Cormorant Garamond",serif; width:16px; height:16px; text-align:center; border-radius:50%; background:#f2c14e; color:#2a1c05; flex-shrink:0; font-style:normal; margin-top:1px; }
+.qr.rumor i{ background:#b9a6f0; } .qr.question i{ background:#9fd4ff; }
+.qr span{ flex:1; min-width:0; }
+.qr.done span{ text-decoration:line-through; color:var(--muted); } .qr.done i{ background:#6f7d8c; color:#e8eef5; }
+.qact{ display:flex; gap:6px; flex-wrap:wrap; margin-top:8px; }
+#info.diary .qdone li{ text-decoration:line-through; opacity:.6; }
+
+/* ---------- cestovní kalkulačka */
+table.tc{ width:100%; border-collapse:collapse; font-size:12px; margin:8px 0 6px; font-variant-numeric:tabular-nums; }
+table.tc th{ text-align:left; font-weight:600; color:var(--ice); padding:3px 4px; border-bottom:1px solid var(--line); }
+table.tc td{ padding:3px 4px; border-bottom:1px solid rgba(190,220,255,.08); }
+table.tc tr.est td{ color:var(--muted); font-style:italic; }
+#tcOut p, #tcRes p{ margin:6px 0; font-size:12.5px; line-height:1.45; }
+#tcOut .bad, #tcRes .bad{ color:#ff9c8a; }
+.tcr{ font-size:12.5px; line-height:1.5; margin-top:6px; padding:8px 10px; border-radius:10px; background:rgba(255,255,255,.05); border:1px solid var(--line); }
+
+/* ---------- hlavička: na užším okně zůstanou u méně důležitých tlačítek jen ikony */
+header.top .t1{ white-space:nowrap; }
+@media (min-width:860px) and (max-width:1560px){
+  header.top .t1{ font-size:20px; }
+  #btnSound, #btnFilm, #btnMaps, #btnTop{ font-size:0; padding:7px 9px; }
+  #btnSound::before, #btnFilm::before, #btnMaps::before, #btnTop::before{ font-size:13px; margin-right:0; }
+}
+
+/* panel DM končí nad panelem počasí, ať je ten jakkoli vysoký */
+@media (min-width:860px){ #dmPanel{ max-height:calc(100% - var(--panelH,260px) - 104px) !important; } }
