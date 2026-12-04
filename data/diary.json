@@ -1,0 +1,505 @@
+{
+ "_comment": "Deník družiny. Nový zápis = nová položka ve \"stops\". pos: {place:id města, dx, dz} nebo {route:\"land\"|\"sea\", f:0–1 podíl trasy}. days: [od, do] ve dnech od 1. Hammeru (1. ledna = 0, 3. prosince = −28). timeline: kde byla družina který den (pro časovou osu). weather: {den: id počasí} přepíše počasí na časové ose (clear, flurries, snow, wind, blizzard, whiteout).",
+ "title": "Deník družiny",
+ "author": "Turgen",
+ "wikiBase": "https://forgottenrealms.fandom.com/wiki/",
+ "playAudio": "audio/cesta-na-lodi.mp3",
+ "timeline": [
+  {
+   "day": -28,
+   "at": {
+    "route": "land",
+    "f": 0
+   }
+  },
+  {
+   "day": -27,
+   "at": {
+    "route": "land",
+    "i": 2
+   }
+  },
+  {
+   "day": -26,
+   "at": {
+    "route": "land",
+    "f": 1
+   }
+  },
+  {
+   "day": -24,
+   "at": {
+    "route": "land",
+    "f": 1
+   }
+  },
+  {
+   "day": -23,
+   "at": {
+    "route": "land",
+    "f": 0
+   }
+  },
+  {
+   "day": 2,
+   "at": {
+    "route": "sea",
+    "f": 0
+   }
+  },
+  {
+   "day": 6,
+   "at": {
+    "route": "sea",
+    "f": 0.55
+   }
+  },
+  {
+   "day": 18,
+   "at": {
+    "route": "sea",
+    "f": 1
+   }
+  }
+ ],
+ "weather": {
+  "18": "whiteout"
+ },
+ "stops": [
+  {
+   "n": "①",
+   "title": "Hlubina – verbování",
+   "sub": "Turgenův deník · 3. 12.",
+   "pos": {
+    "place": "waterdeep",
+    "dx": 0.9,
+    "dz": -1.3
+   },
+   "labelDy": 2.6,
+   "camDist": 9,
+   "days": [
+    -28,
+    -28
+   ],
+   "image": "diary/1.jpg",
+   "text": "3. prosince, Hlubina\nRáno u lady Remallie Haventree. Harfeníci hledají lidi na sever a vybrali si nás čtyři: paladina Raye, goliáše Zeka, druidku Niriel, která si říká Niri, a mě.\n\nNejdřív ale Goldenfields. Schovává se tam Semile Southwille, který ze severu utekl. Máme ho najít a zjistit, co tam viděl.",
+   "who": [
+    "Remallia Haventree – agentka Harfeníků, zadala úkol",
+    "Ray – paladin Silvana",
+    "Zek – goliáš, válečník",
+    "Niriel „Niri“ – elfka, druidka",
+    "Turgen – měňavec, pisatel deníku"
+   ]
+  },
+  {
+   "n": "②",
+   "title": "Na cestě – karavana a noční návštěva",
+   "sub": "Turgenův deník · 4.–5. 12.",
+   "pos": {
+    "route": "land",
+    "i": 2
+   },
+   "labelDy": 1.2,
+   "camDist": 9,
+   "days": [
+    -27,
+    -26
+   ],
+   "image": "diary/2.jpg",
+   "text": "4. prosince\nCestou do Goldenfields jsme minuli karavanu. Vozy obyčejné, lidé kolem nich ne. Hlídali si náklad víc, než by kupci museli. Tipuju Zhentarim, ale jistý si nejsem.\n\nNoc na 5. prosince\nU tábora se objevil drow. Nikdo ho neviděl přicházet. Nepředstavil se, ale časem jsme zjistili, že to byl nejspíš Elis Dewin, majitel krčmy Crawling Spider v Hlubině. Co dělal v noci na cestě, neřekl, a odešel dřív, než jsem se stihl zeptat podruhé.\n\nMěl s sebou celkem velkou partu divných lidí.",
+   "who": [
+    "Neznámá karavana – možná Zhentarim",
+    "Drow, nejspíš Elis Dewin – majitel krčmy Crawling Spider",
+    "Jeho početná parta"
+   ]
+  },
+  {
+   "n": "③",
+   "title": "Goldenfields – spiknutí a bitva",
+   "sub": "Turgenův deník · 5.–8. 12.",
+   "pos": {
+    "place": "goldenfields"
+   },
+   "labelDy": 1.6,
+   "camDist": 7,
+   "days": [
+    -26,
+    -23
+   ],
+   "image": "diary/3.jpg",
+   "text": "5. prosince, Goldenfields\nHned u brány jsme každý dostali semeno vlastního stromu. Nevím, co s ním, ale nosím ho u sebe.\n\nSemila Southwilla jsme našli. Pověděl nám, co se na severu děje, a dal nám mapu Severu a Desetiměstí.\n\nHorší zpráva: do Goldenfields se někdo dostal zevnitř, nejspíš Zhentarim. Šli jsme s tím za opatem Ellardinem Darovikem. Vyslechl nás a neudělal nic. Jeho zástupkyně Zi Liang nás brala vážně.\n\n6. prosince\nZaútočili skřeti. Obranu vedla Zi Liang, opat do toho nemluvil.\n\nPomohl nám Lifferlas, zdejší ent. Stáhl na sebe ty největší, co s sebou skřeti přivedli, a držel je, dokud jsme si neporadili se zbytkem. Bez něj bychom to měli o dost těžší.\n\nGoldenfields stojí. Poprvé mi došlo, že chránit něco, co roste, není o tolik jiné než hlídat záda přátelům.\n\nHobit Oren Yogilvy o nás složil píseň.\n\n8. prosince\nNávrat do Hlubiny.",
+   "who": [
+    "Semile Southwille – uprchlík ze severu, dal družině mapu",
+    "Ellardin Darovik – opat, varování nedbal",
+    "Zi Liang – jeho zástupkyně, vedla obranu",
+    "Lifferlas – ent, probuzený strom",
+    "Oren Yogilvy – hobit, složil o družině píseň"
+   ]
+  },
+  {
+   "n": "④",
+   "title": "Hlubina – zimní učení",
+   "sub": "Turgenův deník · 8. 12. – 3. 1.",
+   "pos": {
+    "place": "waterdeep",
+    "dx": 0.9,
+    "dz": -1.3
+   },
+   "labelDy": 2.6,
+   "camDist": 9,
+   "cls": "below",
+   "days": [
+    -23,
+    2
+   ],
+   "image": "diary/4.jpg",
+   "text": "8. prosince\nZpátky v Hlubině. Remallia dostala, co chtěla, a my máme čas do konce měsíce.\n\nProsinec\nKaždý se učí po svém. Niri medituje. Ray slouží ve Městě mrtvých. Zek trénuje. Mě si vzal Haldric, zrzavý půlelf, a honí mě městem po střechách a kanalizací. Střechy mi jdou líp.\n\n29. prosince\nDýchánek u Remallie. Zprávy ze severu jsou horší než před měsícem. Vyrážíme hned po svátcích.\n\n30. prosince\nOslava Nového roku.\n\n3. ledna\nNalodili jsme se. Loď veze zásoby pro Desetiměstí.",
+   "who": [
+    "Haldric „zrzek“ – půlelf, Turgenův učitel",
+    "Remallia Haventree – zprávy ze severu"
+   ]
+  },
+  {
+   "n": "⑤",
+   "title": "Cesta do Fireshearu – mor na lodi",
+   "sub": "Turgenův deník · 3.–7. 1. · s písní",
+   "pos": {
+    "route": "sea",
+    "f": 0.55
+   },
+   "labelDy": 1.2,
+   "camDist": 9,
+   "days": [
+    2,
+    6
+   ],
+   "image": "diary/5.jpg",
+   "audio": "audio/cesta-na-lodi.mp3",
+   "text": "3. ledna\nVypluli jsme z Hlubiny. Loď veze zásoby pro Desetiměstí: mouku, solené maso, sudy. Kapitán kašle do rukávu a prohlíží si na něm krev.\n\nNa palubě s námi jede druid. Starého druida, který by si s morem věděl rady, prý někdo zastrašil, až zalezl a mlčí. Stojí za tím temní druidi. Nevím, jestli k nim ten náš nepatří.\n\n5. ledna\nProhledali jsme náklad. Mezi zásobami byla bedna, která tam neměla co dělat. Blechy nakažené morem. Někdo je zabalil a poslal lidem, kteří na severu i tak hladoví.\n\nKapitán není jediný nemocný. Kašle víc lidí.\n\nRay vzal sud rumu a vydrhl paluby, náklad i posádku. Pak zapálil vykuřovadlo a jednoho po druhém je vyudil jako šunky. Zek se mezitím zhulil s kormidelníkem.\n\nSleduju toho druida. Jak jí, jak se dívá na vodu, jak mluví s Niri. Na nic jsem nepřišel. Katju jsem kdysi taky neprokoukl a stálo to Fenjiho a Truxe.\n\n7. ledna\nMor ustupuje. Rum a kouř zabraly, nikdo další neonemocněl. Ray už plánuje, jakou medovinou to oslavíme.",
+   "who": [
+    "Kapitán – nemocný morem",
+    "Druid na palubě – nejasné, ke komu patří",
+    "Kormidelník – Zekův společník u vykuřovadla"
+   ]
+  },
+  {
+   "n": "⑥",
+   "title": "Fireshear v plamenech",
+   "sub": "Turgenův deník · 19. 1.",
+   "pos": {
+    "place": "fireshear"
+   },
+   "labelDy": 1.6,
+   "camDist": 8,
+   "days": [
+    18,
+    18
+   ],
+   "image": "diary/6.jpg",
+   "text": "19. ledna, Fireshear\nNa palubě už nikdo nekašle krev. Mor jsme porazili.\n\nMěsto hoří. Přepadli ho ledoví obři, podle všeho jen pár hodin před námi. Jejich loď jsme ještě viděli mizet na obzoru. Je obrovská, jako by se ledovec vydal na moře.\n\nJednu pohromu jsme zastavili a druhá nás předběhla. Oslava s medovinou se odkládá.\n\nNa břeh\nVylodili jsme se, abychom zjistili, jestli se odsud dá vypravit karavana. Loďkou nás vezl první důstojník. Šla s námi půlskřetice Bilgir, takže nás bylo pět. Nad městem ležela hustá mlha, mrzlo a dohlédli jsme sotva na padesát metrů. Krátkým vyloděním jsme se dostali ke strážní věži na molu a po molu dál. Ray ještě v přístavu rozdělával oheň, aby tam něco zůstalo hořet.\n\nVlci\nMezi hořícími domy vyběhl muž a za ním pět vlků a jeden obří vlk. Niri a Ray se je snažili přimět, ať to vzdají. Bilgir mezitím několik vlků rozsekala a já jsem jim taky přidal. S přírodou toho tihle vlci moc společného neměli. Pak se ozvalo další vytí. Rayovi a Niri se nakonec povedlo obřího vlka i zbytek odradit. Něco je ale žene sem a dál.\n\nMuže jsme zachránili a vyslechli. Garda Fireshearu přišla o pět set, šest set vojáků.\n\nPřístav\nV přístavu je hospoda plná žen a dětí. Vede ji starší paní, která má respekt. Několik žen chce vědět, jestli pustí jejich muže z dolů, dvojky, trojky, pětky a dalších. Slíbili jsme, že uvidíme.\n\nDál přístavem samí mrtví vojáci. Rozdrcení, zašlápnutí, s rozbitou hrudí. Obři udeřili tvrdě.\n\nHorní město\nZ rozcestí jsme šli nahoru a narazili na trpasličí enklávu. Trpaslíci nad Fireshearem zlomili hůl a na obrněné saně nakládají všechno cenné. Zkoušeli jsme je přemluvit, ať zůstanou a pomůžou lidem. Poslali nás do háje.\n\nDům drakorozené\nV domě, kde bydlela bílá drakorozená, házel nějaký muž do ohně dokumenty, ze kterých jsme se mohli leccos dozvědět. Zastavit bych ho mohl, jen bych na něj musel zaútočit. Nevím, kdo to je, ani jestli je to zloduch. Fireshear mi za rvačku s neznámým nestojí. Nechal jsem ho.\n\nGoliáši\nNa jihu města vykrádali banku goliáši z Losího kmene. Ray jim kázal, jestli je rozumné krást tolik. Rozhodli se to vyřešit soubojem svého nejlepšího válečníka s naším. Šel Zek. Nenápadně jsem mu podal lektvar rychlosti a Ray na něj seslal požehnání. Vyhrál, ale bylo to hodně těsné.\n\nNejvětší důl\nObešli jsme největší důl. Dole stáli dva ledoví obři, žádní obyčejní: výborné zbroje, výborné zbraně. V kleci odnášeli trpaslíka. Prý jednoho z nejlepších kovářů Fireshearu, jednoho z mála na Faerûnu, kdo umí kovat mithril. Ohniví obři prý ledové porážejí právě kvalitou toho, co si ukovají, tak si ledoví shánějí vlastního kováře. Řekli jsme to trpaslíkům v enklávě. Nezajímá je to a na obry útočit nebudou. Pro nás to bylo moc velké sousto, nechali jsme je odejít.\n\nHraničář\nHlavní hraničář Fireshearu nám řekl, že vlky řídí zimní vlk. Magická bestie, přes několik obřích vlků ovládá celé smečky. Chvíli jsme ho stopovali a pak to vzdali. Za obry se vydal hraničář.\n\nZpátky na loď\nOdsud karavanu nevypravíme. Město je zničené a mrtvých jsou stovky. Vrátili jsme se loďkou na loď a s kapitánem se dohodli, že poplujeme do Auckney a karavanu zkusíme vypravit odtamtud.\n\nNemesis, snažím se být trpělivý. Ale seznam dlužníků roste.",
+   "who": [
+    "Bilgir – půlskřetice, šla s námi na břeh",
+    "První důstojník – převezl nás loďkou",
+    "Muž pronásledovaný vlky – zachránili jsme ho",
+    "Starší hostinská – hospoda plná žen a dětí",
+    "Trpaslíci z enklávy – odjíždějí, pomoct nechtějí",
+    "Muž v domě bílé drakorozené – pálil dokumenty",
+    "Goliáši z Losího kmene – vykrádali banku",
+    "Trpasličí kovář – odvlečen ledovými obry",
+    "Hlavní hraničář Fireshearu",
+    "Ledoví obři – vyplenili město",
+    "Zimní vlk – řídí vlčí smečky"
+   ]
+  }
+ ],
+ "questions": [
+  {
+   "id": "q1",
+   "text": "Kdo poslal na sever bednu s morovými blechami?",
+   "pos": {
+    "route": "sea",
+    "f": 0.5
+   }
+  },
+  {
+   "id": "q2",
+   "text": "Kdo jsou temní druidi a co na severu chtějí?"
+  },
+  {
+   "id": "q3",
+   "text": "Kde je starý druid, kterého zastrašili, až zalezl a mlčí?"
+  },
+  {
+   "id": "q4",
+   "text": "Patří druid z lodi k temným druidům, nebo je to jen spolucestující?"
+  },
+  {
+   "id": "q5",
+   "text": "Co dělal drow – nejspíš Elis Dewin – v noci na cestě do Goldenfields a kdo byli lidé s ním?",
+   "pos": {
+    "route": "land",
+    "i": 2,
+    "dx": 1.5,
+    "dz": 1
+   }
+  },
+  {
+   "id": "q6",
+   "text": "Patřila karavana ze 4. prosince k Zhentarimu?",
+   "pos": {
+    "route": "land",
+    "f": 0.3
+   }
+  },
+  {
+   "id": "q7",
+   "text": "Proč ledoví obři přepadli Fireshear a kam jejich loď odplula?",
+   "pos": {
+    "place": "fireshear",
+    "dx": -2.2,
+    "dz": 0.4
+   }
+  },
+  {
+   "id": "q8",
+   "text": "Kam ledoví obři odnesli trpasličího kováře a co mu chtějí dát kovat?",
+   "pos": {
+    "place": "fireshear",
+    "dx": 1.6,
+    "dz": -1.2
+   }
+  },
+  {
+   "id": "q9",
+   "text": "Kdo je muž, který pálil dokumenty v domě bílé drakorozené, a co v nich stálo?",
+   "pos": {
+    "place": "fireshear",
+    "dx": 0.3,
+    "dz": 1.6
+   }
+  },
+  {
+   "id": "q10",
+   "text": "Pustí muže z dolů za jejich ženami v přístavu?",
+   "pos": {
+    "place": "fireshear",
+    "dx": 2.4,
+    "dz": 0.9
+   }
+  },
+  {
+   "id": "q11",
+   "text": "Kde se skrývá zimní vlk?",
+   "pos": {
+    "place": "fireshear",
+    "dx": 3.4,
+    "dz": -3
+   }
+  },
+  {
+   "id": "q12",
+   "text": "Dohnal hraničář obry?"
+  },
+  {
+   "id": "q13",
+   "text": "Co všechno je na mapě Severu od Semila Southwilla?",
+   "pos": {
+    "place": "goldenfields",
+    "dx": 1.2,
+    "dz": 1.2
+   }
+  },
+  {
+   "id": "q14",
+   "text": "Kam na sever odešla Gatria se svitkem z Netherilu?"
+  },
+  {
+   "id": "q15",
+   "text": "Kde je Katja?"
+  }
+ ],
+ "questionsCard": {
+  "title": "Otevřené otázky",
+  "sub": "Deník družiny · nitky, které ještě nikdo nerozpletl"
+ },
+ "npcsCard": {
+  "title": "Postavy, které jsme potkali",
+  "sub": "Deník družiny · kde to bylo a co o nich víme"
+ },
+ "npcs": [
+  {
+   "group": "Hlubina",
+   "list": [
+    {
+     "name": "Remallia Haventree",
+     "where": "Hlubina, její sídlo · 3. a 29. 12.",
+     "desc": "Agentka Harfeníků. Naverbovala družinu kvůli dění na severu a poslala ji do Goldenfields za Semilem. Na dýchánku 29. 12. předala zprávy ze severu.",
+     "wiki": "Remallia_Haventree"
+    },
+    {
+     "name": "Haldric „zrzek“",
+     "where": "Hlubina · prosinec",
+     "desc": "Zrzavý půlelf. Turgen u něj byl celý prosinec ve službě a učil se pohyb městem po střechách a kanalizací."
+    }
+   ]
+  },
+  {
+   "group": "Cesta do Goldenfields",
+   "list": [
+    {
+     "name": "Elis Dewin (nejspíš)",
+     "where": "U nočního tábora · noc na 5. 12.",
+     "desc": "Drow, který se objevil u tábora a nepředstavil se. Časem vyšlo najevo, že jde asi o majitele hlubinské krčmy Crawling Spider. Měl s sebou celkem velkou partu divných lidí.",
+     "wiki": "Crawling_Spider",
+     "wikiLabel": "krčma Crawling Spider"
+    },
+    {
+     "name": "Lidé od karavany",
+     "where": "Na cestě · 4. 12.",
+     "desc": "Podivná skupina s karavanou. Hlídali si náklad víc, než by kupci museli. Možná Zhentarim."
+    }
+   ]
+  },
+  {
+   "group": "Goldenfields",
+   "list": [
+    {
+     "name": "Semile Southwille",
+     "where": "Goldenfields · 5. 12.",
+     "desc": "Uprchl ze severu a schovával se tu. Pověděl družině, co se na severu děje, a dal jí mapu Severu a Desetiměstí."
+    },
+    {
+     "name": "Ellardin Darovik",
+     "where": "Goldenfields, opatství Harvesthome · 5.–6. 12.",
+     "desc": "Opat. Varování před infiltrací vyslechl a neudělal nic.",
+     "wiki": "Ellardin_Darovik"
+    },
+    {
+     "name": "Zi Liang",
+     "where": "Goldenfields · 5.–6. 12.",
+     "desc": "Opatova zástupkyně, původem z východu. Brala družinu vážně a 6. 12. vedla celou obranu.",
+     "wiki": "Zi_Liang"
+    },
+    {
+     "name": "Lifferlas",
+     "where": "Goldenfields · 6. 12.",
+     "desc": "Ent, probuzený strom. V bitvě na sebe stáhl největší nepřátele a držel je.",
+     "wiki": "Lifferlas"
+    },
+    {
+     "name": "Oren Yogilvy",
+     "where": "Goldenfields · po bitvě",
+     "desc": "Hobit a muzikant. Složil o družině píseň.",
+     "wiki": "Oren_Yogilvy"
+    }
+   ]
+  },
+  {
+   "group": "Plavba na sever",
+   "list": [
+    {
+     "name": "Kapitán",
+     "where": "Loď z Hlubiny · 3.–19. 1.",
+     "desc": "Nemocný morem, kašlal krev už při vyplutí."
+    },
+    {
+     "name": "Druid na palubě",
+     "where": "Loď z Hlubiny · 3.–19. 1.",
+     "desc": "Spolucestující. Turgen ho sledoval kvůli temným druidům, ale na nic nepřišel."
+    },
+    {
+     "name": "Kormidelník",
+     "where": "Loď z Hlubiny · 5. 1.",
+     "desc": "Zek se s ním zhulil u vykuřovadla."
+    },
+    {
+     "name": "První důstojník",
+     "where": "Loď z Hlubiny · 19. 1.",
+     "desc": "Převezl družinu loďkou na břeh do Fireshearu a zpátky."
+    }
+   ]
+  },
+  {
+   "group": "Fireshear",
+   "list": [
+    {
+     "name": "Bilgir",
+     "where": "Fireshear · 19. 1.",
+     "desc": "Půlskřetice z lodi. Šla s družinou na břeh a v boji s vlky jich několik rozsekala."
+    },
+    {
+     "name": "Zachráněný muž",
+     "where": "Fireshear, mezi hořícími domy · 19. 1.",
+     "desc": "Utíkal před pěti vlky a obřím vlkem. Řekl družině, že garda přišla o pět set, šest set vojáků."
+    },
+    {
+     "name": "Starší hostinská",
+     "where": "Fireshear, hospoda v přístavu · 19. 1.",
+     "desc": "Vede hospodu plnou žen a dětí. Má respekt. Ženy tam chtějí vědět, jestli pustí jejich muže z dolů."
+    },
+    {
+     "name": "Trpaslíci z enklávy",
+     "where": "Fireshear, horní město · 19. 1.",
+     "desc": "Nakládají cennosti na obrněné saně a odjíždějí. Pomoct městu ani jít po obrech nechtějí."
+    },
+    {
+     "name": "Muž v domě bílé drakorozené",
+     "where": "Fireshear · 19. 1.",
+     "desc": "Házel do ohně dokumenty. Turgen ho nechal být."
+    },
+    {
+     "name": "Goliáši z Losího kmene",
+     "where": "Fireshear, jih města · 19. 1.",
+     "desc": "Vykrádali banku. Jejich nejlepší válečník prohrál souboj se Zekem."
+    },
+    {
+     "name": "Trpasličí kovář",
+     "where": "Fireshear, největší důl · 19. 1.",
+     "desc": "Jeden z nejlepších kovářů Fireshearu, umí kovat mithril. Dva ledoví obři ho odnášeli v kleci."
+    },
+    {
+     "name": "Hlavní hraničář Fireshearu",
+     "where": "Fireshear · 19. 1.",
+     "desc": "Řekl družině o zimním vlkovi. Vydal se za obry."
+    },
+    {
+     "name": "Zimní vlk",
+     "where": "Okolí Fireshearu",
+     "desc": "Magická bestie. Přes obří vlky ovládá vlčí smečky. Družina ho zatím neviděla.",
+     "wiki": "Winter_wolf"
+    }
+   ]
+  },
+  {
+   "group": "Z Turgenovy minulosti",
+   "list": [
+    {
+     "name": "Katja",
+     "where": "Trhov",
+     "desc": "Vůdkyně kultu Masky. Vlákala Turgena a jeho přátele do pasti a zradila je."
+    },
+    {
+     "name": "Fenji a Trux",
+     "where": "Trhov",
+     "desc": "Hobit a trpaslík, Turgenovi nejlepší přátelé. Zemřeli při Katjině zradě."
+    },
+    {
+     "name": "Gatria",
+     "where": "Trhov, pak sever",
+     "desc": "Turgenova matka, drowka a kněžka Eilistraee. Odešla na sever se svitkem z Netherilu."
+    },
+    {
+     "name": "Tamis",
+     "where": "Sigil",
+     "desc": "Turgenův otec, měňavec, zloděj a mág. Dnes slouží Chronosovi jako ochránce jeho bludiště."
+    }
+   ]
+  }
+ ],
+ "story": {
+  "title": "Turgenův příběh",
+  "sub": "Měňavec z Trhova · kněz Masky, dnes služebník Nemesis · s písní Stín Trhova",
+  "audio": "audio/stin-trhova.mp3",
+  "text": "Dítě dvou nocí\nTurgen se narodil roku 1470 jako syn dvou velmi rozdílných rodičů. Otec Tamis je měňavec, zloděj a mocný mág, který zná tajemství sfér a Sigilu. Dnes slouží Chronosovi jako ochránce jeho bludiště. Matka Gatria je drowka a kněžka Eilistraee. Po otci zdědil Turgen schopnost měnit tvář, po matce temnozrak a drowí krev. Nepatří tak úplně do žádného světa.\n\nTrhov\nVyrůstal v Trhově, městě, kde se všechno kupuje a krade. Měl dva nejlepší přátele: chytrého hobita Fenjiho a mlčenlivého trpaslíka Truxe. Všichni tři kradli, protože v Trhově to bylo snadné a protože si mysleli, že jim svět patří.\n\nSvitek a kult Masky\nJednou našli cestu do staré pevnosti a v ní svitek z dob Netherilu. Gatria ho chlapcům vzala, schovala a zakázala jim o něm mluvit. Trhov ale šeptá. Brzy se jim ozvala Katja, vůdkyně kultu Masky, a pozvala je mezi sebe. Turgen se stal knězem Masky a s přáteli plnil jeden úkol za druhým, každý temnější než ten předchozí. Poslední zkouška byla past. Katja je zradila, Fenji a Trux zemřeli a Turgen utekl jen s holým životem.\n\nPřísaha\nNašli ho druidi ze Smaragdové enklávy, napůl mrtvého. Matka mezitím odešla se svitkem na sever, aby ho ochránila. Turgen pak v noci poklekl a přísahal službu Nemesis, bohyni pomsty: jednou se vrátí a Katja zaplatí. Nejdřív ale musí nabrat sílu a znalosti. Proto se vydal do světa.\n\nDružina\nV Hlubině se seznámil s paladinem Rayem, goliášem Zekem a elfskou druidkou Niri. V Goldenfields spolu odhalili spiknutí Zhentarimu, odrazili invazi skřetů a zachránili enta. Za odměnu dostali semena vlastních stromů. Turgen, který se dřív vyznal jen ve stínech a maskách, se tu poprvé přiblížil k ochraně přírody.\n\nPlavba na sever\nZ Hlubiny vypluli lodí se zásobami pro Desetiměstí. Na palubě propukl mor. Někdo do nákladu podstrčil bednu s nakaženými blechami a za vším stáli temní druidi. Ray zachránil posádku rumem a vykuřovadlem a Zek se mezitím zhulil s kormidelníkem. Turgen podezíral druida na lodi, jestli to není jejich člověk. V Katjině případě kdysi zradu přehlédl a podruhé už nechce. Mor porazili, ale když dopluli do Fireshearu, město hořelo. Pár hodin před nimi ho napadli ledoví obři a na obzoru ještě viděli odplouvat jejich obrovskou loď.\n\nFireshear\nDružina se s půlskřeticí Bilgir vylodila v mlze, aby zjistila, jestli se z Fireshearu dá vypravit karavana. Zachránila muže pronásledovaného vlky, slíbila ženám v přístavu, že se poptá po jejich mužích v dolech, a viděla, jak trpaslíci balí a odjíždějí. Zek porazil v souboji nejlepšího válečníka goliášů, kteří vykrádali banku. Turgen nechal být muže, který pálil dokumenty v domě bílé drakorozené. U největšího dolu družina viděla dva ledové obry odnášet v kleci trpasličího kováře, který umí kovat mithril. Vlky podle hlavního hraničáře řídí zimní vlk. Karavana se odtud vypravit nedala, a tak se družina vrátila na loď a zamířila do Auckney."
+ }
+}
