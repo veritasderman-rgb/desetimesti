@@ -1703,11 +1703,12 @@ function updateSound(){ if(!SND.on||!SND.ctx) return; const tx=controls.target.x
   for(const k in SND.g) SND.g[k].gain.setTargetAtTime(tgt[k], SND.ctx.currentTime, 0.8); }
 function showNote(name, sub, desc){ $('infoName').textContent=name; $('infoSub').textContent=sub||''; $('infoDesc').textContent=desc||''; $('infoPoi').style.display='none'; $('infoDist').style.display='none'; $('map2dBtn').style.display='none'; closeProbe(); $('info').classList.remove('hidden'); }
 
-const PAINT_IDS=['dale','region','bryn-shander','targos','bremen','termalaine','lonelywood','caer-dineval','caer-konig','easthaven','good-mead','dougans-hole','waterdeep','luskan','neverwinter','mirabar'];
+const PAINT_IDS=['dale','region','bryn-shander','targos','bremen','termalaine','lonelywood','caer-dineval','caer-konig','easthaven','good-mead','dougans-hole','waterdeep','luskan','neverwinter','mirabar','auckney','hundelstone'];
 // ================================================================ 2D plány: kreslený plán z dat mapy + vlastní mapa nahraná ze zařízení
 const PLAN_LIST=[{id:'dale',name:'Desetiměstí',x:6.5,z:-1.5,half:15.5},{id:'region',name:'Celý Sever',x:(B.x0+B.x1)/2,z:(B.z0+B.z1)/2,half:(B.x1-B.x0)/2+10},
   ...TEN.map(t=>({id:t.id,name:t.name,x:t.x,z:t.z,half:t.r*1.5+0.1,town:t})), {id:'waterdeep',name:'Hlubina',x:296.5,z:WD.O[1]+0.3,half:4.6,town:byId.waterdeep},
-  ...['luskan','neverwinter','mirabar'].map(id=>{ const t=byId[id]; let R=0.5; for(const h of PLANH) if(h.tid===id) R=Math.max(R,Math.hypot(h.x-t.x,h.z-t.z)); t.planR=R; return {id,name:t.name,x:t.x,z:t.z,half:R*1.55,town:t}; })];
+  ...['luskan','neverwinter','mirabar'].map(id=>{ const t=byId[id]; let R=0.5; for(const h of PLANH) if(h.tid===id) R=Math.max(R,Math.hypot(h.x-t.x,h.z-t.z)); t.planR=R; return {id,name:t.name,x:t.x,z:t.z,half:R*1.55,town:t}; }),
+  ...['auckney','hundelstone'].map(id=>{ const t=byId[id]; return {id,name:t.name,x:t.x,z:t.z,half:t.r*2.5,town:t,game:true}; })];   // game: hotová mapa ze hry, nekreslí se přes ni plán ze 3D mapy
 const PLAN_IDS=new Set(PLAN_LIST.map(p=>p.id)); let curPlace=null, planCur=null, planTab='draw';
 function drawPlan(P,mode){ const BASE=mode!=='over', TXT=mode!=='base'; const S=1600, cv=document.createElement('canvas'); cv.width=cv.height=S; const G0=cv.getContext('2d'), rc=document.createElement('canvas'); let g=rc.getContext('2d'); const k=S/(2*P.half), X=x=>(x-P.x+P.half)*k, Z=z=>(z-P.z+P.half)*k;
   const big=P.half>12, N=big?240:420, cs=1; rc.width=rc.height=N;
@@ -1761,9 +1762,10 @@ async function planShow(){ const P=planCur; $('m2sel').value=P.id; inner.innerHT
   if(planTab==='own' && !own) planTab='paint'; if(planTab==='paint' && !PAINT.has(P.id)) planTab='draw';
   $('m2tPaint').classList.toggle('on',planTab==='paint'); $('m2tPaint').style.display=PAINT.has(P.id)?'':'none';
   $('m2tDraw').classList.toggle('on',planTab==='draw'); $('m2tOwn').classList.toggle('on',planTab==='own'); $('m2tOwn').style.display=own?'':'none'; $('m2del').style.display=(own&&planTab==='own')?'':'none';
-  $('m2note').textContent= planTab==='paint' ? (P.town&&P.town.planR?'Ilustrační malovaná mapa – rozvržení města je vymyšlené, není podle oficiální mapy. ':'')+'Malovaná mapa: původní ilustrace vygenerovaná nad plánem z 3D mapy, takže rozvržení ulic, mol a břehů sedí; jednotlivé domy jsou ilustrační. Popisky jsou z dat mapy.' : planTab==='own' ? 'Tvoje mapa. Je uložená jen v tomto prohlížeči, do stránky se nenahrává.' : (P.town&&P.town.planR?'Schematický plán: rozvržení domů je vymyšlené, sedí jen poloha u moře/řeky a hradby. ':P.town?'Kreslený plán podle plánku z modulu: hradby, brány, nábřeží, mola a pojmenované budovy sedí, domy jsou schematicky. ':'Přehledka z dat 3D mapy. ')+'Vlastní mapu z knihy si můžeš nahrát tlačítkem Nahrát.';
+  $('m2tDraw').style.display=P.game?'none':'';
+  $('m2note').textContent= planTab==='paint'&&P.game ? 'Mapa z naší hry, vyfocená z obrazovky. Rozvržení se neshoduje s domky ve 3D mapě.' : planTab==='paint' ? (P.town&&P.town.planR?'Ilustrační malovaná mapa – rozvržení města je vymyšlené, není podle oficiální mapy. ':'')+'Malovaná mapa: původní ilustrace vygenerovaná nad plánem z 3D mapy, takže rozvržení ulic, mol a břehů sedí; jednotlivé domy jsou ilustrační. Popisky jsou z dat mapy.' : planTab==='own' ? 'Tvoje mapa. Je uložená jen v tomto prohlížeči, do stránky se nenahrává.' : (P.town&&P.town.planR?'Schematický plán: rozvržení domů je vymyšlené, sedí jen poloha u moře/řeky a hradby. ':P.town?'Kreslený plán podle plánku z modulu: hradby, brány, nábřeží, mola a pojmenované budovy sedí, domy jsou schematicky. ':'Přehledka z dat 3D mapy. ')+'Vlastní mapu z knihy si můžeš nahrát tlačítkem Nahrát.';
   if(planTab==='paint'){ const key='p:'+P.id; let cv=planCache[key]; if(!cv){ $('m2note').textContent='Načítám malovanou mapu…'; const im=await paintLoad(P.id); if(planCur!==P||planTab!=='paint') return; if(!im){ PAINT.delete(P.id); planTab='draw'; return planShow(); }
-      cv=document.createElement('canvas'); cv.width=cv.height=1600; const g=cv.getContext('2d'); g.drawImage(im,0,0,1600,1600); g.drawImage(drawPlan(P,'over'),0,0); planCache[key]=cv; return planShow(); }
+      cv=document.createElement('canvas'); cv.width=P.game?im.naturalWidth:1600; cv.height=P.game?im.naturalHeight:1600; const g=cv.getContext('2d'); g.drawImage(im,0,0,cv.width,cv.height); if(!P.game) g.drawImage(drawPlan(P,'over'),0,0); planCache[key]=cv; return planShow(); }
     inner.appendChild(cv); pvFit(cv.width,cv.height); }
   else if(planTab==='own'){ const im=new Image(); im.onload=()=>{ inner.appendChild(im); pvFit(im.naturalWidth,im.naturalHeight); }; im.src=URL.createObjectURL(own); }
   else { const cv=planCache[P.id]||(planCache[P.id]=drawPlan(P)); inner.appendChild(cv); pvFit(cv.width,cv.height); } }
@@ -2110,20 +2112,21 @@ function treeLOD(){ const f=camD<320?1:camD<650?0.55:0.32; if(f===TREEM_F[0]) re
 const DIARY = await fetch('data/diary.json').then(r=>r.ok?r.json():null).catch(()=>null);
 let DIARYX=null;
 if(DIARY){ const W=byId['waterdeep'], G=byId['goldenfields'], F=byId['fireshear'];
-  // trasa: Hlubina → Goldenfields → Hlubina → po moři na sever → Fireshear
+  // trasa: Hlubina → Goldenfields → Hlubina → po moři na sever → Fireshear (další úseky: DIARY.routes)
   const land=[[W.x,W.z],[W.x+10,W.z-22],[W.x+20,W.z-50],[G.x-4,G.z+24],[G.x,G.z]];
   const sea=[[W.x-2,W.z],[W.x-12,W.z-4]]; for(let z=W.z-20; z>F.z+14; z-=14) sea.push([coastX(z)-9-3*Math.sin(z*0.04), z]); sea.push([F.x-7,F.z+6],[F.x-1.5,F.z]);
   const dense=(pts,st)=>{ const o=[]; for(let i=0;i<pts.length-1;i++){ const a=pts[i], b=pts[i+1], L=Math.hypot(b[0]-a[0],b[1]-a[1]), n=Math.max(1,Math.round(L/st)); for(let k=0;k<n;k++) o.push([a[0]+(b[0]-a[0])*k/n, a[1]+(b[1]-a[1])*k/n]); } o.push(pts[pts.length-1]); return o; };
-  const dots=[...dense(land,2.2),...dense(sea,2.6)], pos=new Float32Array(dots.length*3); dots.forEach((p,i)=>{ pos[i*3]=p[0]; pos[i*3+1]=Math.max(ground(p[0],p[1]),0)+0.18; pos[i*3+2]=p[1]; });
+  const EXTRA=DIARY.routes||{};   // další úseky výpravy z data/diary.json
+  const dots=[...dense(land,2.2),...dense(sea,2.6),...Object.values(EXTRA).flatMap(r=>dense(r,2.2))], pos=new Float32Array(dots.length*3); dots.forEach((p,i)=>{ pos[i*3]=p[0]; pos[i*3+1]=Math.max(ground(p[0],p[1]),0)+0.18; pos[i*3+2]=p[1]; });
   const tg=new THREE.BufferGeometry(); tg.setAttribute('position',new THREE.BufferAttribute(pos,3));
   const trail=new THREE.Points(tg,new THREE.PointsMaterial({color:0xf2c14e,size:HQ?4.5:3.5,sizeAttenuation:false,transparent:true,opacity:0.95,depthWrite:false,fog:false})); trail.frustumCulled=false; trail.renderOrder=5; scene.add(trail);
-  const ROUTES={land,sea}, rlen=(R)=>{ const A=[0]; for(let i=1;i<R.length;i++) A.push(A[i-1]+Math.hypot(R[i][0]-R[i-1][0],R[i][1]-R[i-1][1])); return A; }, RL={land:rlen(land),sea:rlen(sea)};
+  const ROUTES={land,sea,...EXTRA}, rlen=(R)=>{ const A=[0]; for(let i=1;i<R.length;i++) A.push(A[i-1]+Math.hypot(R[i][0]-R[i-1][0],R[i][1]-R[i-1][1])); return A; }, RL=Object.fromEntries(Object.entries(ROUTES).map(([k,r])=>[k,rlen(r)]));
   const routeAt=(name,f)=>{ const R=ROUTES[name], A=RL[name], d=clamp(f,0,1)*A[A.length-1]; let i=1; while(i<A.length-1&&A[i]<d) i++; const k=(d-A[i-1])/Math.max(1e-6,A[i]-A[i-1]); return [R[i-1][0]+(R[i][0]-R[i-1][0])*k, R[i-1][1]+(R[i][1]-R[i-1][1])*k]; };
   const posOf=(q)=>{ let p; if(q.place&&byId[q.place]) p=[byId[q.place].x,byId[q.place].z]; else if(q.route&&ROUTES[q.route]) p=(q.i!=null)?ROUTES[q.route][q.i].slice():routeAt(q.route,q.f||0); else p=[q.x||0,q.z||0]; return [p[0]+(q.dx||0),p[1]+(q.dz||0)]; };
-  const STOPS=DIARY.stops.map((s,i)=>{ const p=posOf(s.pos); return {n:s.n,t:s.title,sub:s.sub,x:p[0],z:p[1],dy:s.labelDy??1.6,d:s.camDist??9,cls:s.cls,txt:s.text,audio:s.audio,i,who:s.who,img:s.image,days:s.days}; });
+  const STOPS=DIARY.stops.map((s,i)=>{ const p=posOf(s.pos); return {n:s.n,t:s.title,sub:s.sub,x:p[0],z:p[1],dy:s.labelDy??1.6,d:s.camDist??9,cls:s.cls,txt:s.text,audio:s.audio,i,who:s.who,img:s.image,days:s.days,gal:s.gallery}; });
   const QUEST={t:DIARY.questionsCard.title,sub:DIARY.questionsCard.sub,list:DIARY.questions.map(q=>q.text)};
-  const WIKI=DIARY.wikiBase, NPCS=DIARY.npcs.map(g=>[g.group,g.list.map(n=>[n.name,n.where,n.desc,n.wiki,n.wikiLabel])]);
-  const NPC={t:DIARY.npcsCard.title,sub:DIARY.npcsCard.sub,html:NPCS.map(([g,L])=>'<h4>'+g+'</h4>'+L.map(([n,w,d,u,ul])=>'<p><b>'+n+'</b><br><span class="dwhere">'+w+'</span><br>'+d+(u?' <a href="'+WIKI+u+'" target="_blank" rel="noopener">'+(ul?'Wiki: '+ul:'Profil na wiki')+' ↗</a>':'')+'</p>').join('')).join('')};
+  const WIKI=DIARY.wikiBase, NPCS=DIARY.npcs.map(g=>[g.group,g.list.map(n=>[n.name,n.where,n.desc,n.wiki,n.wikiLabel,n.img])]);
+  const NPC={t:DIARY.npcsCard.title,sub:DIARY.npcsCard.sub,html:NPCS.map(([g,L])=>'<h4>'+g+'</h4>'+L.map(([n,w,d,u,ul,im])=>'<p>'+(im?'<img class="dface" src="'+im+'" alt="" loading="lazy">':'')+'<b>'+n+'</b><br><span class="dwhere">'+w+'</span><br>'+d+(u?' <a href="'+WIKI+u+'" target="_blank" rel="noopener">'+(ul?'Wiki: '+ul:'Profil na wiki')+' ↗</a>':'')+'</p>').join('')).join('')};
   const st=document.createElement('style'); st.textContent=`.lbl.diary{font:700 13px/1 Inter,system-ui,sans-serif;color:#2a1c05;background:#f2c14e;border-radius:999px;padding:5px 10px;box-shadow:0 2px 8px rgba(0,0,0,.5);text-shadow:none;cursor:pointer;pointer-events:auto;white-space:nowrap} body.nodiary .lbl.diary{display:none!important} .lbl.diary.below{margin-top:30px}
   #info.diary{background:linear-gradient(180deg,#f4e8cb,#e7d5ab)!important;color:#2b2013!important;border:1px solid #b89b62!important;box-shadow:0 10px 34px rgba(0,0,0,.55),inset 0 0 40px rgba(120,84,30,.18)!important}
   #info.diary #infoName{color:#3a2408!important;font-family:"Cormorant Garamond",Georgia,serif} #info.diary #infoSub{color:#8a5a14!important} #info.diary #infoClose{color:#3a2408!important;background:rgba(90,60,20,.12)!important} #info.diary #dmBox{display:none!important}
@@ -2131,6 +2134,8 @@ if(DIARY){ const W=byId['waterdeep'], G=byId['goldenfields'], F=byId['fireshear'
   #info.diary #infoDesc h4{margin:14px 0 4px;font:700 18px/1.2 "Cormorant Garamond",Georgia,serif;color:#7a3d10!important;border-bottom:1px solid rgba(122,61,16,.3);padding-bottom:3px} #info.diary #infoDesc h4:first-child{margin-top:2px} #info.diary #infoDesc p{margin:0 0 9px}
   #info.diary #infoDesc .dwhere{font:600 12.5px/1.4 Inter,system-ui,sans-serif;color:#8a5a14!important} #info.diary #infoDesc a{color:#1d5a8a!important;font:600 13px/1.4 Inter,system-ui,sans-serif;white-space:nowrap} #info.diary #infoDesc b{color:#2b2013}
   #info.diary #infoDesc ul{margin:6px 0 0;padding-left:20px} #info.diary #infoDesc li{margin-bottom:5px}
+  #info.diary #infoDesc .dface{float:left;width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #b89b62;margin:2px 10px 4px 0} #info.diary #infoDesc p:has(.dface){min-height:72px}
+  #info.diary #infoDesc .dgal{margin:10px 0 0;padding:0;border:0;background:none;width:100%;display:block;text-align:left;font:600 13px/1.4 Inter,system-ui,sans-serif;color:#7a5a24;cursor:pointer} #info.diary #infoDesc .dgal img{display:block;width:100%;border-radius:8px;border:1px solid #b89b62;margin-bottom:4px} #info.diary #infoDesc div.dgal{cursor:default}
   #diaryImg{display:none;width:100%;border-radius:8px;margin:8px 0 6px;border:1px solid #b89b62;aspect-ratio:16/9;object-fit:cover;background:#d9c69a}
   #diaryNav{display:none;align-items:center;justify-content:space-between;gap:8px;margin-top:10px} #diaryNav button{font:600 14px/1 Inter,system-ui,sans-serif;padding:9px 12px;border-radius:9px;border:1px solid #b89b62;background:#fbf3df;color:#3a2408;cursor:pointer} #diaryNav button:disabled{opacity:.35} #diaryNav span{font:600 13px/1 Inter,system-ui,sans-serif;color:#7a5a24}
   @media (max-width:700px){ #info.diary{max-height:64vh!important;overflow-y:auto!important} #info.diary #infoDesc{max-height:none;overflow:visible} #diaryImg{aspect-ratio:2/1} #diaryNav{position:sticky;bottom:-13px;background:#e7d5ab;padding:8px 0 14px;margin:6px 0 -12px;box-shadow:0 -8px 10px -6px rgba(90,60,20,.25)} }`; document.head.appendChild(st);
@@ -2145,7 +2150,8 @@ if(DIARY){ const W=byId['waterdeep'], G=byId['goldenfields'], F=byId['fireshear'
   const fmt=t=>t.split('\n\n').map(b=>{ const L=b.split('\n'), h=L[0]; if(h.length<48 && !/[.!?…]$/.test(h) && (L.length>1 || /^\d|^Noc|^Prosinec/.test(h))) return '<h4>'+esc(h)+'</h4>'+(L.length>1?'<p>'+esc(L.slice(1).join(' '))+'</p>':''); return '<p>'+esc(b)+'</p>'; }).join('');
   const TURGEN={t:DIARY.story.title,sub:DIARY.story.sub,txt:DIARY.story.text,audio:DIARY.story.audio};
   const open=(s,fly)=>{ showNote(s.t,s.sub,''); $('info').classList.add('diary'); cur=s;
-    $('infoDesc').innerHTML=(s.html?s.html:s.list?'<ul>'+s.list.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>':fmt(s.txt))+(s.who?'<h4>Kdo tu byl</h4><ul>'+s.who.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>':''); $('infoDesc').scrollTop=0;
+    $('infoDesc').innerHTML=(s.html?s.html:s.list?'<ul>'+s.list.map(q=>'<li>'+esc(q)+'</li>').join('')+'</ul>':fmt(s.txt))+(s.who?'<h4>Kdo tu byl</h4><ul>'+s.who.map(w=>'<li>'+esc(w)+'</li>').join('')+'</ul>':'')+(s.gal||[]).map(g=>g.plan?'<button class="dgal" data-plan="'+esc(g.plan)+'"><img src="plans/'+esc(g.plan)+'.jpg" alt="" loading="lazy">'+esc(g.cap)+' – otevřít a přiblížit ↗</button>':'<div class="dgal"><img src="'+esc(g.src)+'" alt="" loading="lazy">'+esc(g.cap)+'</div>').join(''); $('infoDesc').scrollTop=0;
+    for(const b of $('infoDesc').querySelectorAll('[data-plan]')) b.onclick=()=>{ stopTour(); aud.pause(); planOpen(b.dataset.plan); };
     if(s.img){ img.src=s.img; img.style.display='block'; }
     if(s.audio&&!tour){ if(!aud.src.endsWith(s.audio)) aud.src=s.audio; aud.volume=DM.vol??0.8; aud.style.display='block'; }
     if(s.i!=null){ nav.style.display='flex'; $('dPos').textContent=(s.i+1)+' / '+STOPS.length; $('dPrev').disabled=s.i===0; $('dNext').disabled=s.i===STOPS.length-1; }
@@ -2170,9 +2176,9 @@ if(DIARY){ const W=byId['waterdeep'], G=byId['goldenfields'], F=byId['fireshear'
     egg(g,G.x+4.4,G.z+1.2,0.16,60,(t)=>{ ent.rotation.y=Math.sin(t*0.25)*0.5; if(ent.userData.aL) ent.userData.aL.rotation.x=Math.sin(t*0.6)*0.3; });
     const c=new THREE.Group(), hide=MAT(0x6a5a44), ash=MAT(0x2b2623); for(let i=0;i<5;i++){ const a=i*1.3; part(c,'cone',hide,Math.cos(a)*1.3,0.3,Math.sin(a)*1.3,0.7,0.6,0.7,0,a,(i%2?0.5:0)); } part(c,'cyl',ash,0,0.03,0,0.7,0.06,0.7);
     egg(c,G.x-5.2,G.z-3.4,0.14,40,null); }
-  // loď družiny na cestě z Hlubiny do Fireshearu
-  { const L=[0]; for(let i=1;i<sea.length;i++) L.push(L[i-1]+Math.hypot(sea[i][0]-sea[i-1][0],sea[i][1]-sea[i-1][1])); const len=L[L.length-1], sh=ship(0xf2c14e,0x3d2a1a);
-    egg(sh,sea[0][0],sea[0][1],1,1e9,(t)=>{ const d=(t*2.2)%(len+40); let i=1; while(i<L.length-1&&L[i]<d) i++; const a=sea[i-1], b=sea[i], k=Math.min(1,(d-L[i-1])/Math.max(1e-6,L[i]-L[i-1])); sh.position.set(a[0]+(b[0]-a[0])*k,Math.sin(t)*0.03,a[1]+(b[1]-a[1])*k); sh.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]); sh.scale.setScalar(clamp(camD*0.022,0.25,3.4)); }); }
+  // loď družiny na cestě z Hlubiny přes Fireshear do Auckney
+  { const way=[...sea,...(EXTRA.north||[])], L=[0]; for(let i=1;i<way.length;i++) L.push(L[i-1]+Math.hypot(way[i][0]-way[i-1][0],way[i][1]-way[i-1][1])); const len=L[L.length-1], sh=ship(0xf2c14e,0x3d2a1a);
+    egg(sh,way[0][0],way[0][1],1,1e9,(t)=>{ const d=(t*2.2)%(len+40); let i=1; while(i<L.length-1&&L[i]<d) i++; const a=way[i-1], b=way[i], k=Math.min(1,(d-L[i-1])/Math.max(1e-6,L[i]-L[i-1])); sh.position.set(a[0]+(b[0]-a[0])*k,Math.sin(t)*0.03,a[1]+(b[1]-a[1])*k); sh.rotation.y=Math.atan2(b[0]-a[0],b[1]-a[1]); sh.scale.setScalar(clamp(camD*0.022,0.25,3.4)); }); }
   // Fireshear: požár v přístavu a odplouvající loď ledových obrů
   { const g=new THREE.Group(), fl=[], sm=[]; for(let i=0;i<6;i++){ const m=new THREE.MeshBasicMaterial({color:i%2?0xff7a1a:0xffc24a,transparent:true,opacity:0.9,fog:false}); const f=part(g,'cone',m,(i%3-1)*0.9+0.2*i,0.5,((i*7)%5-2)*0.5,0.55,1.2,0.55); fl.push(f); }
     for(let i=0;i<7;i++){ const m=new THREE.MeshBasicMaterial({color:0x2a2622,transparent:true,opacity:0.5-i*0.05,depthWrite:false}); sm.push(part(g,'box',m,0.3*i,1.6+i*1.1,-0.4*i,1.2+i*0.5,1.0,1.2+i*0.5)); }

@@ -1,9 +1,75 @@
 {
- "_comment": "Deník družiny. Nový zápis = nová položka ve \"stops\". pos: {place:id města, dx, dz} nebo {route:\"land\"|\"sea\", f:0–1 podíl trasy}. days: [od, do] ve dnech od 1. Hammeru (1. ledna = 0, 3. prosince = −28). timeline: kde byla družina který den (pro časovou osu). weather: {den: id počasí} přepíše počasí na časové ose (clear, flurries, snow, wind, blizzard, whiteout).",
+ "_comment": "Deník družiny. Nový zápis = nová položka ve \"stops\". pos: {place:id města, dx, dz} nebo {route:\"land\"|\"sea\", f:0–1 podíl trasy}. days: [od, do] ve dnech od 1. Hammeru (1. ledna = 0, 3. prosince = −28). timeline: kde byla družina který den (pro časovou osu). weather: {den: id počasí} přepíše počasí na časové ose (clear, flurries, snow, wind, blizzard, whiteout). routes: vlastní trasy navíc (název: [[x,z],…] v mílích od Bryn Shanderu), kreslí se do zlaté stopy. gallery u zastávky: [{src, cap}] nebo [{plan:id města, cap}] otevře mapu města. img u postavy: portrét.",
  "title": "Deník družiny",
  "author": "Turgen",
  "wikiBase": "https://forgottenrealms.fandom.com/wiki/",
  "playAudio": "audio/cesta-na-lodi.mp3",
+ "routes": {
+  "north": [
+   [
+    -52.5,
+    87
+   ],
+   [
+    -58,
+    90
+   ],
+   [
+    -70,
+    87
+   ],
+   [
+    -82,
+    81
+   ],
+   [
+    -87,
+    76
+   ],
+   [
+    -82.5,
+    73.8
+   ]
+  ],
+  "pass": [
+   [
+    -81,
+    73.5
+   ],
+   [
+    -74,
+    69
+   ],
+   [
+    -66,
+    64
+   ],
+   [
+    -57,
+    58
+   ],
+   [
+    -48,
+    53
+   ],
+   [
+    -40,
+    46
+   ],
+   [
+    -32,
+    40
+   ],
+   [
+    -25,
+    35
+   ],
+   [
+    -17.8,
+    30.8
+   ]
+  ]
+ },
  "timeline": [
   {
    "day": -28,
@@ -58,6 +124,34 @@
    "day": 18,
    "at": {
     "route": "sea",
+    "f": 1
+   }
+  },
+  {
+   "day": 18,
+   "at": {
+    "route": "north",
+    "f": 0
+   }
+  },
+  {
+   "day": 20,
+   "at": {
+    "route": "north",
+    "f": 1
+   }
+  },
+  {
+   "day": 21,
+   "at": {
+    "route": "pass",
+    "f": 0
+   }
+  },
+  {
+   "day": 31,
+   "at": {
+    "route": "pass",
     "f": 1
    }
   }
@@ -210,6 +304,98 @@
     "Ledoví obři – vyplenili město",
     "Zimní vlk – řídí vlčí smečky"
    ]
+  },
+  {
+   "n": "⑦",
+   "title": "Gryfí vejce – ještě jednou do Fireshearu",
+   "sub": "Turgenův deník · 19. 1.",
+   "pos": {
+    "place": "fireshear",
+    "dx": 1.6,
+    "dz": -4
+   },
+   "labelDy": 4.2,
+   "camDist": 7,
+   "days": [
+    18,
+    18
+   ],
+   "image": "diary/7.jpg",
+   "text": "19. ledna, přístav ve Fireshearu\nV přístavu k nám přiběhl chlapec. Nahoře u chovatelky gryfů je prý ještě nějaký nepřítel. Šli jsme tam hned, my čtyři a Bilgir.\n\nU chovatelky\nNepřítel byl goliáš. Jmenuje se Kapy a je z klanu Akannathi. S námi nebojoval a my s ním taky ne.\n\nChovatelka po sobě nechala tři gryfí vejce. Dvě se mezitím vylíhla. Našli jsme i truhlu na vyhřívání, takže by nám neměla prochladnout.\n\nNa loď\nVzali jsme gryfy, vejce, truhlu i Kapyho a vrátili se na loď. Vykládat náklad ve Fireshearu nemá smysl. Vozy ani koně tu neseženeme. Plujeme do Auckney.",
+   "who": [
+    "Chlapec z přístavu – poslal nás k chovatelce gryfů",
+    "Kapy z klanu Akannathi – goliáš, jede s námi",
+    "Dvě gryfí mláďata a jedno vejce",
+    "Bilgir – půlskřetice, šla s námi"
+   ]
+  },
+  {
+   "n": "⑧",
+   "title": "Auckney – pět set zlatých za uprchlíky",
+   "sub": "Turgenův deník · 20.–21. 1.",
+   "pos": {
+    "place": "auckney"
+   },
+   "labelDy": 1.6,
+   "camDist": 8,
+   "days": [
+    19,
+    20
+   ],
+   "image": "diary/8.jpg",
+   "gallery": [
+    {
+     "plan": "auckney",
+     "cap": "Mapa Auckney"
+    }
+   ],
+   "text": "20. ledna, na moři\nMoře zamrzá. Niri pomáhá lodnímu druidovi kouzlem nahřívat ocelové pláty na trupu, abychom se ledem protavili.\n\n21. ledna, Auckney\nPřipluli jsme odpoledne. Poslední kus byl snadný, před námi tu proplula jiná loď a nechala v ledu hotovou branku.\n\nNarazili jsme na kapitána Liama, gnóma v plné plátové zbroji. Zdejšímu pánovi se říká lord Gryfon. Je to starší muž v šedém rouchu se zlatým řetězem a poddané drží zkrátka. Podle Liama si nechal svézt všechno jejich dřevo. Na hradě má skoro šestadvacet stupňů a lidé pod hradem mrznou.\n\nUprchlíci\nŘekli jsme Liamovi, že sem jdou uprchlíci z Fireshearu, padesát až šedesát lidí, o kterých víme. Odpověděl, že je tu lord nenechá a dá je vyhnat.\n\nSložili jsme se, my i posádka, a dali dohromady 500 zlatých. Na deset dní to stačí na střechu nad hlavou a na to, aby se po cestě dali do pořádku. Pak se rozhodnou sami: zpátky do Fireshearu, na jih, nebo se nějak domluvit s lordem.\n\nKaravana\nVíc jsme tu udělat nemohli. Sehnali jsme tři vozy a naložili je tak, že sotva jedou. Do Hundelstone to mělo být osm dní. Bude to víc.",
+   "who": [
+    "Kapitán Liam – gnóm v plné plátové zbroji",
+    "Lord Gryfon – pán Auckney, šedé roucho a zlatý řetěz",
+    "Lodní druid – s Niri nahříval pláty na trupu",
+    "Uprchlíci z Fireshearu – padesát až šedesát lidí, teprve dorazí"
+   ]
+  },
+  {
+   "n": "⑨",
+   "title": "Hundelstone – město, které někdo poslouchá",
+   "sub": "Turgenův deník · 1. 2.",
+   "pos": {
+    "place": "hundelstone"
+   },
+   "labelDy": 1.8,
+   "camDist": 8,
+   "days": [
+    31,
+    31
+   ],
+   "image": "diary/9.jpg",
+   "gallery": [
+    {
+     "plan": "hundelstone",
+     "cap": "Mapa Hundelstone"
+    },
+    {
+     "src": "diary/9-rada.jpg",
+     "cap": "Rada pěti a kdo má co na starosti"
+    },
+    {
+     "src": "diary/9-starosta.jpg",
+     "cap": "Starosta Hundelstone"
+    }
+   ],
+   "text": "1. února, Hundelstone\nDorazili jsme krátce po poledni. Po krátké domluvě s hlídkou jsme zamířili do hospody Zlatý potok, kde za námi měl přijít městský úředník.\n\nMísto něj přišel Vaelen Tichý krok, kterému říkají Šedý vlk. Půlelf, bývalý dobrodruh, v radě má na starosti bezpečnost. Průsmyk je zavalený a několik dní se jím neprojede. Spadly dvě laviny. Jedna nejspíš sama, u druhé mají podezření, že ji někdo spustil.\n\nRada pěti\nNechali jsme se dovést před radu a řekli jí, co se doopravdy stalo ve Fireshearu.\n\nVaelen si nás pak vzal stranou. V dolech někdo škodí, ve třetím a v pátém patře. A starosta se chová tak divně, jako by se zbláznil.\n\nGryfy a Kapyho jsme nechali u vejce a šli se ptát.\n\nThraina Železná žíla\nŠtítová trpaslice, vede důlní správu. Do prvního patra se nechodí, je zavalené a vede z něj vstup do Podtemna. Ve druhém se těží mithril, jen výjimečně a s ozbrojeným doprovodem. Běžně se pracuje až ve třetím.\n\nTam je zasypal zával. Šest trpaslíků, kteří byli za ním, zmizelo. Vydali se za nimi tři zkušení dobrodruzi, Vaelenova stará parta. Je to zhruba deset dní a není po nich ani stopa.\n\nBimpnottin Křesadlo\nSkalní gnómka, říká se jí Jiskra a má na starosti kovárny a hutě. V pátém patře měla vrták, se kterým počítala i pro druhé patro. Jednoho dne vybuchl. Kdo to udělal, se nezjistilo.\n\nU vodopádu\nVe čtyři odpoledne nás starosta odvedl k vodopádu. Chvíli jsem si myslel, že se opravdu zbláznil. Nezbláznil. Má za to, že ho někdo sleduje kouzlem, a přes hukot vody není rozumět, co říká. Mluvil schválně divně, aby mu nikdo neodezíral ani ze rtů.\n\nVe městě jsou drowové. Vede je kněžka Solorin a její lidé chodí po Hundelstone nejspíš i neviditelní, protože toho vědí až moc. Drží starostova přítele Henika. Když starosta neposlechne, zabijí ho.\n\nCo teď\nDnes jsme ani jednou nevytáhli zbraň. Teď musíme najít Solorin, podívat se hlouběji do dolů, město při tom uchránit a vrátit ho Radě pěti.",
+   "who": [
+    "Vaelen „Šedý vlk“ Tichý krok – půlelf, bezpečnost a žoldnéři",
+    "Thraina Železná žíla – štítová trpaslice, důlní správa",
+    "Bimpnottin „Jiskra“ Křesadlo – skalní gnómka, kovářství a hutě",
+    "Oakhaven „Medvěd“ Hromotluk – člověk, bývalý hraničář, zásobování a zimní rezervy",
+    "Korin Měděný zub – zlatý trpaslík, obchod a mýtné",
+    "Starosta – hobit, drowové ho vydírají",
+    "Solorin – drowí kněžka",
+    "Henik – starostův přítel, rukojmí"
+   ]
   }
  ],
  "questions": [
@@ -316,6 +502,78 @@
   {
    "id": "q15",
    "text": "Kde je Katja?"
+  },
+  {
+   "id": "q16",
+   "text": "Kde je chovatelka gryfů z Fireshearu?",
+   "pos": {
+    "place": "fireshear",
+    "dx": 1.6,
+    "dz": -3.4
+   }
+  },
+  {
+   "id": "q17",
+   "text": "Co udělá lord Gryfon, až do Auckney dorazí uprchlíci z Fireshearu?",
+   "pos": {
+    "place": "auckney",
+    "dx": 1.2,
+    "dz": 0.8
+   }
+  },
+  {
+   "id": "q18",
+   "text": "Kdo spustil druhou lavinu v průsmyku?",
+   "pos": {
+    "place": "hundelstone",
+    "dx": 2.6,
+    "dz": -2.4
+   }
+  },
+  {
+   "id": "q19",
+   "text": "Kam zmizelo šest trpaslíků za závalem ve třetím patře dolů?",
+   "pos": {
+    "place": "hundelstone",
+    "dx": -1.6,
+    "dz": -1.4
+   }
+  },
+  {
+   "id": "q20",
+   "text": "Co se stalo se třemi dobrodruhy z Vaelenovy staré party?",
+   "pos": {
+    "place": "hundelstone",
+    "dx": -2.6,
+    "dz": -0.2
+   }
+  },
+  {
+   "id": "q21",
+   "text": "Kdo nechal v pátém patře vybuchnout vrták?",
+   "pos": {
+    "place": "hundelstone",
+    "dx": -1.8,
+    "dz": 1.2
+   }
+  },
+  {
+   "id": "q22",
+   "text": "Kde drowové drží Henika?",
+   "pos": {
+    "place": "hundelstone",
+    "dx": 1.4,
+    "dz": 1.6
+   }
+  },
+  {
+   "id": "q23",
+   "text": "Co kněžka Solorin v Hundelstone chce a kde se skrývá?",
+   "pos": {
+    "place": "hundelstone",
+    "dx": 2.6,
+    "dz": 0.4
+   }
   }
  ],
  "questionsCard": {
@@ -467,6 +725,99 @@
      "where": "Okolí Fireshearu",
      "desc": "Magická bestie. Přes obří vlky ovládá vlčí smečky. Družina ho zatím neviděla.",
      "wiki": "Winter_wolf"
+    },
+    {
+     "name": "Chlapec z přístavu",
+     "where": "Fireshear, přístav · 19. 1.",
+     "desc": "Přiběhl k družině se zprávou, že nahoře u chovatelky gryfů je ještě nějaký nepřítel."
+    },
+    {
+     "name": "Kapy z klanu Akannathi",
+     "where": "Fireshear, u chovatelky gryfů · 19. 1.",
+     "desc": "Goliáš. Odplul s družinou a v Hundelstone zůstal s gryfy u vejce.",
+     "wiki": "Akannathi",
+     "wikiLabel": "klan Akannathi"
+    }
+   ]
+  },
+  {
+   "group": "Auckney",
+   "list": [
+    {
+     "name": "Kapitán Liam",
+     "where": "Auckney · 21. 1.",
+     "desc": "Gnóm v plné plátové zbroji. Řekl družině, že lord uprchlíky z Fireshearu vyžene."
+    },
+    {
+     "name": "Lord Gryfon",
+     "where": "Auckney, hrad · 21. 1.",
+     "desc": "Starší muž v šedém rouchu se zlatým řetězem. Nechal poddaným odvézt dřevo a topí si na hradě skoro na 26 stupňů."
+    }
+   ]
+  },
+  {
+   "group": "Hundelstone – Rada pěti",
+   "list": [
+    {
+     "name": "Thraina Železná žíla",
+     "where": "Hundelstone, důlní správa · 1. 2.",
+     "desc": "Štítová trpaslice. Popsala družině patra dolů, zával ve třetím patře a zmizení šesti trpaslíků.",
+     "img": "diary/npc/thraina.jpg"
+    },
+    {
+     "name": "Bimpnottin „Jiskra“ Křesadlo",
+     "where": "Hundelstone, kovářství a hutě · 1. 2.",
+     "desc": "Skalní gnómka. V pátém patře jí vybuchl vrták.",
+     "img": "diary/npc/bimpnottin.jpg"
+    },
+    {
+     "name": "Oakhaven „Medvěd“ Hromotluk",
+     "where": "Hundelstone, zásobování a zimní rezervy · 1. 2.",
+     "desc": "Člověk, bývalý hraničář.",
+     "img": "diary/npc/oakhaven.jpg"
+    },
+    {
+     "name": "Korin Měděný zub",
+     "where": "Hundelstone, obchod a mýtné · 1. 2.",
+     "desc": "Zlatý trpaslík.",
+     "img": "diary/npc/korin.jpg"
+    },
+    {
+     "name": "Vaelen „Šedý vlk“ Tichý krok",
+     "where": "Hundelstone, bezpečnost a žoldnéři · 1. 2.",
+     "desc": "Půlelf, veterán a bývalý dobrodruh. Přišel za družinou do hospody Zlatý potok a řekl jí o lavinách a sabotážích. Jeho stará parta zmizela v dolech.",
+     "img": "diary/npc/vaelen.jpg"
+    }
+   ]
+  },
+  {
+   "group": "Hundelstone – město",
+   "list": [
+    {
+     "name": "Starosta",
+     "where": "Hundelstone, u vodopádu · 1. 2.",
+     "desc": "Hobit. Působí jako blázen, ve skutečnosti ho vydírají drowové a nejspíš ho sledují kouzlem.",
+     "img": "diary/npc/starosta.jpg"
+    },
+    {
+     "name": "Henik",
+     "where": "Neznámo kde",
+     "desc": "Starostův přítel, rukojmí drowů."
+    },
+    {
+     "name": "Solorin",
+     "where": "Hundelstone, družina ji zatím neviděla",
+     "desc": "Drowí kněžka. Její lidé se po městě pohybují nejspíš neviditelní."
+    },
+    {
+     "name": "Šest zmizelých trpaslíků",
+     "where": "Doly, třetí patro",
+     "desc": "Zůstali za závalem a zmizeli."
+    },
+    {
+     "name": "Vaelenova stará parta",
+     "where": "Doly, třetí patro",
+     "desc": "Tři zkušení dobrodruzi. Šli trpaslíky hledat a zhruba deset dní po nich není stopa."
     }
    ]
   },
@@ -500,6 +851,6 @@
   "title": "Turgenův příběh",
   "sub": "Měňavec z Trhova · kněz Masky, dnes služebník Nemesis · s písní Stín Trhova",
   "audio": "audio/stin-trhova.mp3",
-  "text": "Dítě dvou nocí\nTurgen se narodil roku 1470 jako syn dvou velmi rozdílných rodičů. Otec Tamis je měňavec, zloděj a mocný mág, který zná tajemství sfér a Sigilu. Dnes slouží Chronosovi jako ochránce jeho bludiště. Matka Gatria je drowka a kněžka Eilistraee. Po otci zdědil Turgen schopnost měnit tvář, po matce temnozrak a drowí krev. Nepatří tak úplně do žádného světa.\n\nTrhov\nVyrůstal v Trhově, městě, kde se všechno kupuje a krade. Měl dva nejlepší přátele: chytrého hobita Fenjiho a mlčenlivého trpaslíka Truxe. Všichni tři kradli, protože v Trhově to bylo snadné a protože si mysleli, že jim svět patří.\n\nSvitek a kult Masky\nJednou našli cestu do staré pevnosti a v ní svitek z dob Netherilu. Gatria ho chlapcům vzala, schovala a zakázala jim o něm mluvit. Trhov ale šeptá. Brzy se jim ozvala Katja, vůdkyně kultu Masky, a pozvala je mezi sebe. Turgen se stal knězem Masky a s přáteli plnil jeden úkol za druhým, každý temnější než ten předchozí. Poslední zkouška byla past. Katja je zradila, Fenji a Trux zemřeli a Turgen utekl jen s holým životem.\n\nPřísaha\nNašli ho druidi ze Smaragdové enklávy, napůl mrtvého. Matka mezitím odešla se svitkem na sever, aby ho ochránila. Turgen pak v noci poklekl a přísahal službu Nemesis, bohyni pomsty: jednou se vrátí a Katja zaplatí. Nejdřív ale musí nabrat sílu a znalosti. Proto se vydal do světa.\n\nDružina\nV Hlubině se seznámil s paladinem Rayem, goliášem Zekem a elfskou druidkou Niri. V Goldenfields spolu odhalili spiknutí Zhentarimu, odrazili invazi skřetů a zachránili enta. Za odměnu dostali semena vlastních stromů. Turgen, který se dřív vyznal jen ve stínech a maskách, se tu poprvé přiblížil k ochraně přírody.\n\nPlavba na sever\nZ Hlubiny vypluli lodí se zásobami pro Desetiměstí. Na palubě propukl mor. Někdo do nákladu podstrčil bednu s nakaženými blechami a za vším stáli temní druidi. Ray zachránil posádku rumem a vykuřovadlem a Zek se mezitím zhulil s kormidelníkem. Turgen podezíral druida na lodi, jestli to není jejich člověk. V Katjině případě kdysi zradu přehlédl a podruhé už nechce. Mor porazili, ale když dopluli do Fireshearu, město hořelo. Pár hodin před nimi ho napadli ledoví obři a na obzoru ještě viděli odplouvat jejich obrovskou loď.\n\nFireshear\nDružina se s půlskřeticí Bilgir vylodila v mlze, aby zjistila, jestli se z Fireshearu dá vypravit karavana. Zachránila muže pronásledovaného vlky, slíbila ženám v přístavu, že se poptá po jejich mužích v dolech, a viděla, jak trpaslíci balí a odjíždějí. Zek porazil v souboji nejlepšího válečníka goliášů, kteří vykrádali banku. Turgen nechal být muže, který pálil dokumenty v domě bílé drakorozené. U největšího dolu družina viděla dva ledové obry odnášet v kleci trpasličího kováře, který umí kovat mithril. Vlky podle hlavního hraničáře řídí zimní vlk. Karavana se odtud vypravit nedala, a tak se družina vrátila na loď a zamířila do Auckney."
+  "text": "Dítě dvou nocí\nTurgen se narodil roku 1470 jako syn dvou velmi rozdílných rodičů. Otec Tamis je měňavec, zloděj a mocný mág, který zná tajemství sfér a Sigilu. Dnes slouží Chronosovi jako ochránce jeho bludiště. Matka Gatria je drowka a kněžka Eilistraee. Po otci zdědil Turgen schopnost měnit tvář, po matce temnozrak a drowí krev. Nepatří tak úplně do žádného světa.\n\nTrhov\nVyrůstal v Trhově, městě, kde se všechno kupuje a krade. Měl dva nejlepší přátele: chytrého hobita Fenjiho a mlčenlivého trpaslíka Truxe. Všichni tři kradli, protože v Trhově to bylo snadné a protože si mysleli, že jim svět patří.\n\nSvitek a kult Masky\nJednou našli cestu do staré pevnosti a v ní svitek z dob Netherilu. Gatria ho chlapcům vzala, schovala a zakázala jim o něm mluvit. Trhov ale šeptá. Brzy se jim ozvala Katja, vůdkyně kultu Masky, a pozvala je mezi sebe. Turgen se stal knězem Masky a s přáteli plnil jeden úkol za druhým, každý temnější než ten předchozí. Poslední zkouška byla past. Katja je zradila, Fenji a Trux zemřeli a Turgen utekl jen s holým životem.\n\nPřísaha\nNašli ho druidi ze Smaragdové enklávy, napůl mrtvého. Matka mezitím odešla se svitkem na sever, aby ho ochránila. Turgen pak v noci poklekl a přísahal službu Nemesis, bohyni pomsty: jednou se vrátí a Katja zaplatí. Nejdřív ale musí nabrat sílu a znalosti. Proto se vydal do světa.\n\nDružina\nV Hlubině se seznámil s paladinem Rayem, goliášem Zekem a elfskou druidkou Niri. V Goldenfields spolu odhalili spiknutí Zhentarimu, odrazili invazi skřetů a zachránili enta. Za odměnu dostali semena vlastních stromů. Turgen, který se dřív vyznal jen ve stínech a maskách, se tu poprvé přiblížil k ochraně přírody.\n\nPlavba na sever\nZ Hlubiny vypluli lodí se zásobami pro Desetiměstí. Na palubě propukl mor. Někdo do nákladu podstrčil bednu s nakaženými blechami a za vším stáli temní druidi. Ray zachránil posádku rumem a vykuřovadlem a Zek se mezitím zhulil s kormidelníkem. Turgen podezíral druida na lodi, jestli to není jejich člověk. V Katjině případě kdysi zradu přehlédl a podruhé už nechce. Mor porazili, ale když dopluli do Fireshearu, město hořelo. Pár hodin před nimi ho napadli ledoví obři a na obzoru ještě viděli odplouvat jejich obrovskou loď.\n\nFireshear\nDružina se s půlskřeticí Bilgir vylodila v mlze, aby zjistila, jestli se z Fireshearu dá vypravit karavana. Zachránila muže pronásledovaného vlky, slíbila ženám v přístavu, že se poptá po jejich mužích v dolech, a viděla, jak trpaslíci balí a odjíždějí. Zek porazil v souboji nejlepšího válečníka goliášů, kteří vykrádali banku. Turgen nechal být muže, který pálil dokumenty v domě bílé drakorozené. U největšího dolu družina viděla dva ledové obry odnášet v kleci trpasličího kováře, který umí kovat mithril. Vlky podle hlavního hraničáře řídí zimní vlk. Karavana se odtud vypravit nedala, a tak se družina vrátila na loď a zamířila do Auckney.\n\nAuckney a Hundelstone\nZ Fireshearu si družina odvezla dvě gryfí mláďata, jedno vejce a goliáše Kapyho z klanu Akannathi. V Auckney zaplatila s posádkou 500 zlatých, aby měli uprchlíci z Fireshearu kde přečkat deset dní, a s třemi přetíženými vozy vyrazila do Hundelstone. Průsmyk za městem zavalily laviny, v dolech mizí lidé a starostu vydírají drowové vedení kněžkou Solorin."
  }
 }

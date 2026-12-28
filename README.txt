@@ -23,6 +23,8 @@ Novy zapis do deniku (bez zasahu do kodu)
    podle ni jezdi zlaty zeton po casove ose.
 3. Pocasi konkretniho dne jde zadat ve "weather" (napr. "18":"whiteout").
 4. Nove otazky pridej do "questions" s novym id - objevi se v panelu DM v casti Ukoly a zvesti.
+5. Dalsi usek cesty se prida do "routes" (nazev: seznam bodu [x,z]); "gallery" u zastavky prida obrazky
+   nebo mapu mesta, "img" u postavy portret.
 
 Texty mist: data/places.json, klic je id mista. Dalsi mesto pridas do pole "extra"
 (id, name, x, z, sub, desc; souradnice v milich od Bryn Shanderu, x na vychod, z na jih).

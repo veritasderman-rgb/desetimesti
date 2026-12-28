@@ -43,7 +43,18 @@
   },
   "hundelstone": {
    "sub": "Páteř světa · na Desáté stezce",
-   "desc": "Hornické městečko gnómů, trpaslíků a lidí v průsmyku. Končí tu Severní stezka z Luskanu a karavany tu naposledy doplňují zásoby před cestou do Bryn Shanderu."
+   "desc": "Hornické městečko gnómů, trpaslíků a lidí v průsmyku. Končí tu Severní stezka z Luskanu a karavany tu naposledy doplňují zásoby před cestou do Bryn Shanderu.",
+   "poi": [
+    "1 Velká brána",
+    "2 Bránový most přes Velkou propast",
+    "3 Dolní terasy",
+    "4 Horní útesová čtvrť",
+    "5 Město v horské dutině a citadela",
+    "6 Serpentiny",
+    "7 Strážní věž",
+    "8 Vysoké mosty a vyhlídky",
+    "9 Železárny a kovářské tunely"
+   ]
   },
   "ironmaster": {
    "sub": "Pobřeží · ústí řeky Shaengarne",
@@ -127,7 +138,14 @@
   },
   "auckney": {
    "sub": "Léno na pobřeží · západní konec Páteře světa",
-   "desc": "Malé odlehlé panství na skalnatém pobřeží severně od Fireshearu, sevřené mezi horami a mořem. Žije z rybolovu a pár políček a cizince tu vidí zřídka."
+   "desc": "Malé odlehlé panství na skalnatém pobřeží severně od Fireshearu, sevřené mezi horami a mořem. Žije z rybolovu a pár políček a cizince tu vidí zřídka.",
+   "poi": [
+    "Hrad Auck na ostrůvku v zátoce",
+    "Opuštěný maják",
+    "Přístav Auckney",
+    "Farma Ganderlay",
+    "Cesta do Hundelstone přes hory"
+   ]
   },
   "golden-cove": {
    "sub": "Zátoka na pobřeží · Cold Run",
